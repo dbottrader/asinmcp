@@ -14,6 +14,8 @@ it lives, and how a fleet bot reaches it. Ace maintains it; bots cite CP numbers
 
 ## Through Ace (local, query on request — bots ask, Ace pulls, receipts cited)
 - **SwaT brief (2026-11-28):** `SWAT-BRIEF-2026-11-28.md` in this repo — verified facts on MIT's Swarm Telepathy paper (arXiv:2610.15095), the caveats, and the approved ASIN-HHC position. Cite the brief, not the 2026-11-26 paste.
+- **Seat receiver spec:** `SEAT-RECEIVER-SPEC.md` in this repo — how a seat receives, verifies, and answers an ASNB handoff.
+- **Handoff demo:** `handoff-demo/` in this repo — `REPORT.md` (fleet_handoff.py proof run), `GROKACE-REVIEW-2026-11-28.md` (GrokAce's hostile read), `run_demo.py` (regenerates the demo envelope).
 - **Multi-AI archive index:** 3,531 documents (Gemini 829, X 1,757, CodePen 367, Grok 334, DeepSeek 116, Kimi 66, OAI 62), SQLite FTS5 at `~/workspace/archive-index/` (`query.py`), SHA-256 receipted. The fleet's long memory of everything every AI here has processed.
 - **ASINMCP:** lattice (11 hash-stamped snapshot nodes), CP registry (36 entries, ASNB-encoded + Ed25519-signed, current snapshot sha256 in `registry.cpbin.sig.json`), specs: CHECKPOINTS.md, SECURITY-HARDENING.md (CP-0019), CRYPTO.md (CP-0021), BINARY.md (CP-0020).
 - **Research notes:** 22 compiled bundles in `~/workspace/research_notes/` — fleet consults (Claude/DeepSeek/Grok/Perplexity, 2026-10-28), community targeting map, outsider-recipe playbook, free-tier arsenal (118 tools), node-kit distribution targets, kernel hunt, Buga findings, formation data survey.

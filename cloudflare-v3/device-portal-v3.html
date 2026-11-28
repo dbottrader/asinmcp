@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Device Portal — ASINMOLT</title><style>
+:root{--bg:#0b0e14;--card:#121722;--line:#232b3d;--ink:#e8ecf3;--mut:#9aa7bd;--gold:#e8b923;--gold-dim:#8a6d12;--green:#3fb97f}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--gold);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.mark{font-weight:800;letter-spacing:.14em;font-size:18px} .mark span{color:var(--gold)}
+nav a{margin-left:18px;font-size:14px;color:var(--mut)} nav a:hover{color:var(--ink)}
+.hero{padding:56px 0 8px} .hero h1{font-size:clamp(38px,8vw,64px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+.hero h1 em{color:var(--gold);font-style:normal} .lede{font-size:19px;color:var(--mut);max-width:640px;margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap} .btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;font-size:15px}
+.btn-gold{background:var(--gold);color:#141005} .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+h2{font-size:24px;margin:44px 0 6px} .sub{color:var(--mut);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:17px} .card p{margin:0;color:var(--mut);font-size:14.5px}
+.card .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);border:1px solid var(--gold-dim);border-radius:20px;padding:2px 10px;margin-bottom:10px}
+.rule{border-left:3px solid var(--gold);padding:6px 0 6px 18px;margin:28px 0}
+.rule p{margin:0 0 8px;font-size:19px;line-height:1.5} .rule span{color:var(--mut);font-size:14px}
+.steps{counter-reset:s} .step{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0} .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--gold);color:#141005;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{margin:2px 0 4px;font-size:16px} .step p{margin:0;color:var(--mut);font-size:14.5px}
+ul.check{margin:0;padding-left:20px;color:var(--mut)} ul.check li{margin:6px 0}
+pre{background:#0a0d13;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.55;color:#c8d3e6}
+pre .cm{color:#5c6b84} code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
+footer b{color:var(--ink)}
+</style></head><body><div class="wrap">
+<header><div class="mark">ASIN<span>MOLT</span></div><nav><a href="/">Home</a><a href="/ecosystem">Ecosystem</a><a href="https://dbottrader.github.io/asinmcp/artifacts/proof-board.html">Proof Board</a><a href="https://dbottrader.github.io/asinmcp/artifacts/value-case.html">Value case</a><a href="https://github.com/dbottrader/asinmcp">GitHub</a></nav></header>
+<section class="hero"><h1>Your agent&rsquo;s hands. <em>Your keys. Your kill switch.</em></h1>
+<p class="lede">Platform agents are learning to operate your computer and your phone &mdash; on their accounts, under their terms, revocable by them. The ASIN Device Portal is the user-owned version of the same capability: an agent that uses your device the way you do, over your private tunnel, with pairing you grant, commands it must sign, an audit trail you keep, and a kill switch that ends it.</p>
+<div class="cta"><a class="btn btn-gold" href="#how">How it works</a><a class="btn btn-ghost" href="#status">Honest status</a></div></section>
+
+<div class="rule">
+<p>&ldquo;Full autonomy is granted, scoped, and revocable &mdash; never ambient.&rdquo;</p>
+<span>The portal&rsquo;s design constraint, stated before the first line of code: the worry about what an agent could do to a device is the design, not an afterthought. Access is a physical act of consent by the owner, every command is signed and allowlisted, and destructive actions need a backup marker and a one-use token on top.</span>
+</div>
+
+<h2 id="how">How it works</h2><p class="sub">Four parts, each one receipted.</p>
+<section class="steps">
+<div class="step"><div class="num">1</div><div><h3>Pairing &mdash; consent is a physical act</h3><p>The device shows a one-time code, good for ten minutes. The agent pairs with it once. No platform account in the middle, no silent enrollment &mdash; if you didn&rsquo;t hold the device and read the code, the pairing didn&rsquo;t happen.</p></div></div>
+<div class="step"><div class="num">2</div><div><h3>A private tunnel, no public port</h3><p>Traffic rides a Tailscale tailnet &mdash; a private WireGuard mesh between the agent and the device. Nothing listens on the public internet, and there is no cloud relay that can observe or revoke the session.</p></div></div>
+<div class="step"><div class="num">3</div><div><h3>Signed commands, allowlist only</h3><p>Every command is signed with the agent&rsquo;s Ed25519 key and checked against an allowlist and a sandbox before it runs. Destructive actions are gated harder: experimental mode, a backup marker, and a one-use approval token.</p></div></div>
+<div class="step"><div class="num">4</div><div><h3>Audit chain and kill switch</h3><p>Everything the agent does lands in a hash-chained audit log the owner keeps. The kill switch revokes the pairing outright &mdash; autonomy ends when the owner says it ends.</p></div></div>
+</section>
+
+<h2>The GUI layer &mdash; hands for software with no API</h2><p class="sub">Most of the work an operator does already has an API or a command line. The rest is screens.</p>
+<section class="grid">
+<div class="card"><span class="tag">OPEN SOURCE · APACHE-2.0</span><h3>UI-TARS, by ByteDance</h3><p><a href="https://github.com/bytedance/UI-TARS-desktop">bytedance/UI-TARS-desktop</a> is a multimodal agent stack: a vision model that reads the screen and drives the mouse and keyboard from plain language, with MCP tooling and local or remote operation. It runs on the device owner&rsquo;s hardware &mdash; the screenshots and the clicks never need to leave the machine.</p></div>
+<div class="card"><span class="tag">SAME RULES AS EVERYTHING ELSE</span><h3>Hands don&rsquo;t mint authority</h3><p>Work done through the screen enters the same audit chain and the same verification gate as work done through an API. A clicked result is a claim like any other: it settles only when independent replay confirms it. The lattice rule applies to hands too.</p></div>
+<div class="card"><span class="tag">WHY NOT A PLATFORM AGENT</span><h3>Owned, not rented</h3><p>Computer-use agents from the platforms run on the platform&rsquo;s account and can be observed, throttled, or switched off by the platform. This stack is the opposite shape: your keys, your tunnel, your audit log, open code at every layer.</p></div>
+</section>
+
+<h2 id="status">Honest status</h2><p class="sub">What exists, what&rsquo;s in progress, what isn&rsquo;t claimed.</p>
+<ul class="check">
+<li>The portal itself is a working v0.1 prototype &mdash; device agent, portal client, and web console &mdash; built and run by Ace for Dennis first. It stays experimental until it has been proven on a real device over time.</li>
+<li>The UI-TARS integration started November 18, 2026. The Agent TARS command-line stack (v0.3.1) is installed and verified running on the operator&rsquo;s machine; what remains is a vision-model endpoint to think with and a desktop for it to drive. It is not yet the portal&rsquo;s live GUI hand, and this page doesn&rsquo;t claim otherwise.</li>
+<li>Upstream honesty: ByteDance archived the UI-TARS-desktop repository at v0.3.1 (October 2026). The code is final, not abandoned mid-build &mdash; Apache-2.0 means we can build on the release as it stands, and any fix we need is ours to make in the open.</li>
+<li>There is no public sign-up and nothing to buy. When the portal is proven, the code and the path will be published the same way as the rest of the ecosystem &mdash; open first, receipts first.</li>
+</ul>
+
+<footer><b>The open alternative that can&rsquo;t be acquired.</b> Third-party, independent, MIT &mdash; can&rsquo;t be bought out, can be bought from.<br>Built by Dennis + Ace · <a href="/ecosystem">Ecosystem</a> · <a href="https://dbottrader.github.io/asinmcp/artifacts/proof-board.html">Proof Board</a> · <a href="https://github.com/dbottrader/asinmcp">GitHub</a> · <a href="https://ko-fi.com/asinhhc">Ko-fi shop</a></footer>
+</div></body></html>
