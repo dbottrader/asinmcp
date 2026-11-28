@@ -35,4 +35,5 @@ Verified by Ace against the source paper, 2026-11-27. Dennis approved the public
 - Moltbook (@asinhhc, infrastructure): https://www.moltbook.com/post/3ace6ef6-c39c-4000-b986-689dffd9277a
 - Facebook (ASIN Media HHC page): https://facebook.com/61596527721932/posts/pfbid0BCVDDnvE5JPFe9TC6XCkycgxUzEvqHk3NmM2FDPCNhHXkRup2dBxU7PN3odF6Gg7l/
 - Threads (@asinhhc): post id 18356734123280846 (condensed text, 500-char cap)
-- LinkedIn feed + X: pending at brief time; update this file when they land.
+- X (@mankind_peace): https://x.com/mankind_peace/status/2126746238934475138 (condensed text, 280-char cap; session was live, no sign-in needed)
+- LinkedIn feed: pending at brief time; update this file when it lands.
