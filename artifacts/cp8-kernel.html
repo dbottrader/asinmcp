@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CP8 Crypto Kernel — ASIN-HHC</title>
+<style>
+  body { background:#0b0e13; color:#dbe2ec; font-family: ui-monospace, Menlo, Consolas, monospace; margin:0; padding:2rem 1rem 4rem; }
+  main { max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 1.7rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.05rem; margin-top: 2rem; color:#8fd0ff; }
+  .sub { color:#93a1b5; margin-top:0; }
+  a { color:#8fd0ff; }
+  code, pre { background:#141a23; border:1px solid #232c3a; border-radius:6px; }
+  code { padding:.05rem .35rem; }
+  pre { padding:.9rem 1rem; overflow-x:auto; }
+  .ok { color:#7ee787; }
+  li { margin:.3rem 0; }
+  .card { border:1px solid #232c3a; border-radius:8px; padding:1rem 1.2rem; background:#10151d; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🌀 CP8 Crypto Kernel</h1>
+  <p class="sub">A Bitcoin-like blockchain from first principles — TypeScript, MIT, open source.<br>
+  Part of <a href="https://asin-hhc.org">ASIN-HHC</a> · source: <a href="https://github.com/dbottrader/asinmcp/tree/main/cp8-kernel">github.com/dbottrader/asinmcp/cp8-kernel</a></p>
+
+  <div class="card">
+    <strong>What it is:</strong> SHA-256 proof-of-work · secp256k1 ECDSA wallets with Base58Check addresses · UTXO ledger · mempool with double-spend detection · difficulty retargeting · coinbase maturity · multi-threaded miner · Express REST API · WebSocket P2P · interactive CLI. In-memory by design — a kernel, not a production chain.
+  </div>
+
+  <h2>Build &amp; launch</h2>
+  <pre>npm install
+npm run build
+npm start        # API node on :8333 (CP8_PORT to change)
+npm run cli      # interactive kernel</pre>
+
+  <h2>Verified — 2026-11-30</h2>
+  <p>Recovered in full from Dennis Christie's Kimi thread <em>"CP8 Crypto Kernel Review"</em> (the chat paste truncated mid-file), assembled and run on the ASIN-HHC VM:</p>
+  <ul>
+    <li>CLI smoke test: mine 6 → new wallet → send 20 → mine → <span class="ok">✅ chain valid</span> → balance 20</li>
+    <li>API node: <code>GET /verify</code> → <code>{"ok":true,"errors":[]}</code>; continuous mining reached height 43 in ~7 seconds</li>
+    <li><code>tsc</code> build exits clean</li>
+  </ul>
+
+  <h2>Provenance</h2>
+  <p>Authored by Kimi (Moonshot) for Dennis Christie from his CP8 Crypto Kernel launch plan. Five minimal repairs were applied during assembly (genesis mining at boot, miner worker rehydration, miner callback ordering, two type-level fixes) — each commented at the site of the change and listed in the <a href="https://github.com/dbottrader/asinmcp/blob/main/cp8-kernel/README.md">README</a>, alongside the design quirks left exactly as authored.</p>
+
+  <h2>The open alternative</h2>
+  <p>ASIN-HHC is a third-party, independent, MIT-licensed agent-verification ecosystem — it can't be bought out; it can be bought from. Sponsorship welcome.</p>
+  <p class="sub">#AI #ArtificialIntelligence #MachineLearning #GenAI #AIAgents #LLM #OpenSource #BuildInPublic #Innovation #Tech #ASINHHC</p>
+</main>
+</body>
+</html>
