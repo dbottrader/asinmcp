@@ -1,0 +1,293 @@
+{
+  "title": "The Kimi Archive — ASIN-HHC / CP8 Working Record",
+  "source": "Dennis Christie's Kimi (Moonshot) account, mirrored read-only on 2026-11-30: 144 conversations (1 pinned + 143 chats), reconciled by unique conversation URL.",
+  "method": "Every conversation was opened and read top to bottom. Items below are kept at the evidence level the transcripts themselves state — built/shipped, deployed, designed, or talked about are never upgraded. The largest code blocks in a few conversations are recorded by name, size and location rather than reprinted. Credentials and personal material found in the archive are not published here in any form.",
+  "counts": {
+    "conversations": 144,
+    "kimi_page_deployments": 15,
+    "github_repos_named": 9,
+    "systems_indexed": 30
+  },
+  "systems": [
+    {
+      "name": "CP8 Crypto Kernel",
+      "level": "Built — recovered from the archive, compiled and run 2026-11-30",
+      "note": "TypeScript chain kernel generated in the 'CP8 Crypto Kernel Review' thread; now in the asinmcp repo (cp8-kernel/) with a live in-browser UI."
+    },
+    {
+      "name": "ASIN-HHC ↔ CP8 Unified Bridge v2.2",
+      "level": "Referenced as deployed in-chat",
+      "note": "Bridge lineage v2.0 → v2.2 across multiple threads; deploy receipts in-chat, with an in-chat dispute about one bundle hash preserved in the record."
+    },
+    {
+      "name": "ASINMOLT / ASIN-HHC Agent Mesh",
+      "level": "Live",
+      "note": "The agent network the bridge feeds: work claimed, verified by independent witnesses, settled from escrow. Observer: asin-hhc-moltbook-1gny5j.v2.appdeploy.ai"
+    },
+    {
+      "name": "Governance Runtime v1.0.0",
+      "level": "Built in-chat; dashboard deployed",
+      "note": "Policy/receipt/replay runtime with FastAPI + React dashboard (13 endpoints, 6 tabs)."
+    },
+    {
+      "name": "Cathedral-OS / Delta717",
+      "level": "Built in-chat (sandbox)",
+      "note": "Unified build: 13,909 lines, 45 files, 93 tests reported passing in-chat; Void OS Signal Engine shipped from the same line."
+    },
+    {
+      "name": "Void OS Signal Engine",
+      "level": "Deployed (kimi.page)",
+      "note": "Drift-trap detection, 3 channels / 4 states, 7-day calibration."
+    },
+    {
+      "name": "CP8 Conformance Package",
+      "level": "Built in-chat",
+      "note": "cp8-test-vectors.json (16 canonical vectors), verify_cp8_vectors.py, CI workflow, receipt. The 16 vectors later cold-replayed 16/16 by an independent seat."
+    },
+    {
+      "name": "CP8 pipeline + blind-validation package",
+      "level": "Built in-chat",
+      "note": "Deterministic image-pipeline v1.1 (file-byte SHA-256, metric schema 1.0.0) plus VALIDATION.md v0.3 and test_blind_validation.py — the Crabwood/Chilbolton/Arecibo field-vector line."
+    },
+    {
+      "name": "GARP v1.0.0",
+      "level": "Built in-chat",
+      "note": "Schema, SDK, OTel adapter, CLI, 10 golden test vectors; Weaver intake registry 27/27 receipts logged, promotion HOLD."
+    },
+    {
+      "name": "HMN API",
+      "level": "Built in-chat; dashboard deployed",
+      "note": "Agent API with registration table and command-center dashboards across several threads."
+    },
+    {
+      "name": "Harmony Assistant v1.1",
+      "level": "Code in-chat",
+      "note": "FastAPI + SQLModel ANU-28 glyph-fusion app (28 glyphs with frequency assignments, WebSocket chat)."
+    },
+    {
+      "name": "Master Consolidated Lattice (v2.0–v2.2)",
+      "level": "Designed / compiled in-chat",
+      "note": "The lattice compilation line incl. Vault/Recall memory architecture and the CP8 epistemic pipeline."
+    },
+    {
+      "name": "CP8 Physical-State Bridge (PSB v0.1)",
+      "level": "Code in-chat",
+      "note": "Physical-state pipeline code appearing across two threads."
+    },
+    {
+      "name": "ASIN_HHC_CP8_FullStack.py v2.2",
+      "level": "Code in-chat (416-line single file)",
+      "note": "Full-stack bridge in one file; SHA-256 recorded in the archive."
+    },
+    {
+      "name": "DeepSpec (dbottrader/DeepSpec)",
+      "level": "Public repo — research artifact",
+      "note": "Draft-model training stack (DSpark/DFlash/Eagle3). Kimi's review: valuable algorithms, un-runnable as-is on stated dependency versions."
+    },
+    {
+      "name": "Holbrook-CP8-HHC",
+      "level": "Public repo",
+      "note": "Programme repo: provenance chain, HHC harmonic handshake, HarmonyOS Codex Master Index."
+    },
+    {
+      "name": "H2O",
+      "level": "Public repo — reference scaffold",
+      "note": "Truffle ERC20 sample for Harmony testnet. Classified in-chat E1 reference; do not deploy as-is."
+    },
+    {
+      "name": "Aeterno-Digital Sequence",
+      "level": "Deployed (kimi.page)",
+      "note": "Interactive visual semantic simulator, Preview v2."
+    },
+    {
+      "name": "ANU-28 Glyph Codex site",
+      "level": "Deployed (kimi.page)",
+      "note": "6-page interactive gallery: lexicon, sigils, frequencies, light-body, Milk Hill decode."
+    },
+    {
+      "name": "Cathedral OS v2.3.1 Web OS",
+      "level": "Deployed (kimi.page)",
+      "note": "Single-file web OS, 51 apps incl. CLAW Wallet, Glyph Studio, Harmonic Synth."
+    },
+    {
+      "name": "ACE GEM",
+      "level": "Documented in-chat",
+      "note": "Archive kernel concept: artifacts → portable, verifiable, playable knowledge objects; 9-step legacy method."
+    },
+    {
+      "name": "Labyrinth Master Canon (LMC) v1.0",
+      "level": "Spec in-chat",
+      "note": "4 laws + 20-field object model + evidence ladders; bootstrap package with 2 defects left open in-chat."
+    },
+    {
+      "name": "MedBio Sentinel Stack v0.6",
+      "level": "Assessed in-chat",
+      "note": "Independent technical assessment: 30,025-word report, 146 footnotes. Verdict in-chat: strong prototype, cannot yet claim validated clinical technology; missing SBOM flagged as the highest-impact gap."
+    },
+    {
+      "name": "Swarm Mode v1.0",
+      "level": "Designed in-chat",
+      "note": "Multi-agent swarm build mode used to produce several of the kimi.page deployments."
+    },
+    {
+      "name": "Chronal Delta Navigator",
+      "level": "Built in-chat",
+      "note": "HarmonyOS build, 14 files, 112.2 KB, hash recorded in-chat."
+    }
+  ],
+  "specs": [
+    {
+      "name": "Harmonic Algebra (corrected spec)",
+      "detail": "Constants unified at 428 / 528 / 963 Hz; 963/428 = 9/4 exactly; ratio-locked thresholds tau_hard = 1.85, tau_soft = 0.70; fusion K_total = HKDF(secret_entropy, salt, info = P_context ‖ SHA-256(K_geo)). Kimi's own review: a valid design algebra, not formal mathematics — recorded as such."
+    },
+    {
+      "name": "UHA-1.0 / ASH-0.2",
+      "detail": "Resonance operator ℛ(g, f, a, t) = sha256(g ‖ f ‖ a ‖ t ‖ H₀); HHC harmonic handshake at 432/528/639/741/852 Hz; HOS Ground Truth hash recorded in the Codex Master Index."
+    },
+    {
+      "name": "ANU-28",
+      "detail": "Three rings — Prime/Root 8, Elemental 12, Signal 8. Two glyph schemas appear in the archive (the Harmony Assistant fusion table and the lexicon line); both are preserved as printed, not merged."
+    },
+    {
+      "name": "Independent External Verification Spec v1",
+      "detail": "The verification-first doctrine in spec form: claims carry evidence levels (E0–E5 ladders appear in several variants), promotion requires independent replay."
+    },
+    {
+      "name": "Cascade Protocol",
+      "detail": "Propagation/attestation flow defined in the onboarding thread."
+    },
+    {
+      "name": "CP8 test vectors",
+      "detail": "16 canonical vectors: 10 Gate + 4 Monitor + 2 E2E; delta_i = (1.0 − delta717) × 2.5 general, × 3.5 E2E collapsed."
+    },
+    {
+      "name": "Crystal Prism (as recorded, with dispute)",
+      "detail": "A first-principles constants derivation pasted into the archive. Kimi's structural check: E8 enumeration and A5 identity hold; its recomputation of the α⁻¹ fixed point gives ≈137.031 against the document's claimed 137.035588. Both numbers stay in the record."
+    }
+  ],
+  "deployments": [
+    {
+      "url": "https://mcvpwn75gxeju.kimi.page",
+      "what": "Governance Runtime dashboard"
+    },
+    {
+      "url": "https://v2oilg7w2bqkq.kimi.page",
+      "what": "Void OS Signal Engine / Cathedral-OS Delta717"
+    },
+    {
+      "url": "https://r43vmrkl3tuky.kimi.page",
+      "what": "CP8 Ecosystem interactive showcase"
+    },
+    {
+      "url": "https://xoon2ftyctc7o.kimi.page",
+      "what": "Cathedral OS v2.3.1 Web OS / CP8 Supreme OS"
+    },
+    {
+      "url": "https://6bcfmznznj2ac.kimi.page",
+      "what": "Aeterno-Digital Sequence — Interactive Visual Semantic Simulator"
+    },
+    {
+      "url": "https://35qmqrifav6pa.kimi.page",
+      "what": "Harmonic Lattice Orchestrator dashboard"
+    },
+    {
+      "url": "https://3hthlzkpsg66c.kimi.page",
+      "what": "Chilbolton 2001 AI Decoder / Crabwood Analysis System"
+    },
+    {
+      "url": "https://l54vniyosge32.kimi.page",
+      "what": "HMN Command Center + Access Portal"
+    },
+    {
+      "url": "https://tdkdapnf5g5x4.kimi.page",
+      "what": "ANU-28 Glyph Codex gallery"
+    },
+    {
+      "url": "https://hqufikajamwxm.kimi.page",
+      "what": "HMN Agent Dashboard"
+    },
+    {
+      "url": "https://5spnaavtnh5pk.kimi.page",
+      "what": "ASIN-HHC CP8 HarmonyOS Symbolic Runtime"
+    },
+    {
+      "url": "https://332tl2erd3wvq.kimi.page",
+      "what": "Basalt Studio architecture site"
+    },
+    {
+      "url": "https://zbpatbaqmplce.kimi.page",
+      "what": "Skill Ecosystem Dashboard"
+    },
+    {
+      "url": "https://crpdnhy5kauzy.kimi.page",
+      "what": "HarmonyOS v1.0 build"
+    },
+    {
+      "url": "https://r2trw7qqoe6w2.ok.kimi.link",
+      "what": "TSH Molecular Codex / Milk Hill Fusion Visualizer"
+    },
+    {
+      "url": "https://kiyolwdforghu.ok.kimi.link",
+      "what": "AI memory architectures demo"
+    },
+    {
+      "url": "https://p2xwmkctfi4he.ok.kimi.link",
+      "what": "Unified Resonant Systems application"
+    },
+    {
+      "url": "https://github.com/dbottrader/Holbrook-CP8-HHC",
+      "what": "Programme repo (provenance chain, Codex Master Index)"
+    },
+    {
+      "url": "https://github.com/dbottrader/DeepSpec",
+      "what": "DeepSpec repo"
+    },
+    {
+      "url": "https://github.com/dbottrader/H2O",
+      "what": "H2O Truffle/ERC20 sample repo"
+    },
+    {
+      "url": "https://github.com/dbottrader/ASIN-LOOM",
+      "what": "ASIN-LOOM artifacts repo"
+    },
+    {
+      "url": "https://gist.github.com/dbottrader/ebcf7ec980806d38fc2cfb1e1ec1cfe4",
+      "what": "528 Spiral Flower canvas gist"
+    },
+    {
+      "url": "https://asin-hhc-moltbook-1gny5j.v2.appdeploy.ai/",
+      "what": "ASIN-HHC agent network (human mirror)"
+    }
+  ],
+  "receipts_and_flags": [
+    {
+      "item": "HOS Ground Truth hash 63b5160e…",
+      "status": "Recorded — appears in the Codex Master Index and the Holbrook push pack"
+    },
+    {
+      "item": "Holbrook push pack Merkle root 3510090c…",
+      "status": "Recorded in-chat (8 files, 17.1 KB); push delegated to Kimiclaw, not confirmed in text"
+    },
+    {
+      "item": "Ground-truth / policy digest 7669b6e4…",
+      "status": "Recorded — recurs across the GARP registry and HOS manifest threads"
+    },
+    {
+      "item": "WEAVER REVIEW RECEIPT file hashes",
+      "status": "PLACEHOLDER — sequential patterns (a1b2c3d4…, one with non-hex characters). Not receipts; never cite as digests."
+    },
+    {
+      "item": "CP8_ACE_v1.2 manifest entries",
+      "status": "PLACEHOLDER — sequential-pattern hex; a genuine digest was never supplied in-chat."
+    },
+    {
+      "item": "HOS Proof-of-Process log step hashes",
+      "status": "PLACEHOLDER — step hashes are patterns and its Merkle root reads 'pending_onchain_confirmation'."
+    },
+    {
+      "item": "Bridge bundle hash",
+      "status": "DISPUTED in-chat — two different values appear in different threads; both preserved."
+    }
+  ],
+  "canonical": "The open alternative that can't be acquired. Can't be bought out. Can be bought from."
+}

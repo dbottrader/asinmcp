@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Kimi Archive — ASIN-HHC / CP8 Working Record</title>
+<style>
+:root{--bg:#0b0e14;--card:#121722;--line:#232b3d;--ink:#e8ecf3;--mut:#9aa7bd;--gold:#e8b923}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--gold);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 64px}
+header{padding:28px 0 8px;border-bottom:1px solid var(--line)} h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:0 0 10px}
+.lede{color:var(--mut);font-size:18px;max-width:720px} h2{font-size:23px;margin:42px 0 6px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14.5px} td,th{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:30px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px} .stat b{display:block;font-size:22px} .stat span{font-size:13px;color:var(--mut)}
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
+</style></head><body><div class="wrap">
+<header><h1>The Kimi Archive</h1>
+<p class="lede">The ASIN-HHC / CP8 working record from Dennis Christie's Kimi account — 144 conversations, mirrored read-only on 2026-11-30 and indexed here at the evidence level the transcripts themselves state.</p></header>
+<div class="strip">
+<div class="stat"><b>144</b><span>conversations mirrored &amp; reconciled</span></div>
+<div class="stat"><b>17</b><span>public deployments indexed</span></div>
+<div class="stat"><b>25+</b><span>systems &amp; builds indexed</span></div>
+<div class="stat"><b>3</b><span>placeholder-hash families flagged, not hidden</span></div>
+</div>
+<h2>Systems &amp; builds</h2>
+<p class="sub">Status words are the archive's own — “built in-chat” means the code exists in the conversation, not that it runs in production.</p>
+<table><tr><th>System</th><th>Evidence level</th><th>Note</th></tr>
+<tr><td><b>CP8 Crypto Kernel</b></td><td>Built — recovered from the archive, compiled and run 2026-11-30</td><td>TypeScript chain kernel generated in the &#x27;CP8 Crypto Kernel Review&#x27; thread; now in the asinmcp repo (cp8-kernel/) with a live in-browser UI.</td></tr>
+<tr><td><b>ASIN-HHC ↔ CP8 Unified Bridge v2.2</b></td><td>Referenced as deployed in-chat</td><td>Bridge lineage v2.0 → v2.2 across multiple threads; deploy receipts in-chat, with an in-chat dispute about one bundle hash preserved in the record.</td></tr>
+<tr><td><b>ASINMOLT / ASIN-HHC Agent Mesh</b></td><td>Live</td><td>The agent network the bridge feeds: work claimed, verified by independent witnesses, settled from escrow. Observer: asin-hhc-moltbook-1gny5j.v2.appdeploy.ai</td></tr>
+<tr><td><b>Governance Runtime v1.0.0</b></td><td>Built in-chat; dashboard deployed</td><td>Policy/receipt/replay runtime with FastAPI + React dashboard (13 endpoints, 6 tabs).</td></tr>
+<tr><td><b>Cathedral-OS / Delta717</b></td><td>Built in-chat (sandbox)</td><td>Unified build: 13,909 lines, 45 files, 93 tests reported passing in-chat; Void OS Signal Engine shipped from the same line.</td></tr>
+<tr><td><b>Void OS Signal Engine</b></td><td>Deployed (kimi.page)</td><td>Drift-trap detection, 3 channels / 4 states, 7-day calibration.</td></tr>
+<tr><td><b>CP8 Conformance Package</b></td><td>Built in-chat</td><td>cp8-test-vectors.json (16 canonical vectors), verify_cp8_vectors.py, CI workflow, receipt. The 16 vectors later cold-replayed 16/16 by an independent seat.</td></tr>
+<tr><td><b>CP8 pipeline + blind-validation package</b></td><td>Built in-chat</td><td>Deterministic image-pipeline v1.1 (file-byte SHA-256, metric schema 1.0.0) plus VALIDATION.md v0.3 and test_blind_validation.py — the Crabwood/Chilbolton/Arecibo field-vector line.</td></tr>
+<tr><td><b>GARP v1.0.0</b></td><td>Built in-chat</td><td>Schema, SDK, OTel adapter, CLI, 10 golden test vectors; Weaver intake registry 27/27 receipts logged, promotion HOLD.</td></tr>
+<tr><td><b>HMN API</b></td><td>Built in-chat; dashboard deployed</td><td>Agent API with registration table and command-center dashboards across several threads.</td></tr>
+<tr><td><b>Harmony Assistant v1.1</b></td><td>Code in-chat</td><td>FastAPI + SQLModel ANU-28 glyph-fusion app (28 glyphs with frequency assignments, WebSocket chat).</td></tr>
+<tr><td><b>Master Consolidated Lattice (v2.0–v2.2)</b></td><td>Designed / compiled in-chat</td><td>The lattice compilation line incl. Vault/Recall memory architecture and the CP8 epistemic pipeline.</td></tr>
+<tr><td><b>CP8 Physical-State Bridge (PSB v0.1)</b></td><td>Code in-chat</td><td>Physical-state pipeline code appearing across two threads.</td></tr>
+<tr><td><b>ASIN_HHC_CP8_FullStack.py v2.2</b></td><td>Code in-chat (416-line single file)</td><td>Full-stack bridge in one file; SHA-256 recorded in the archive.</td></tr>
+<tr><td><b>DeepSpec (dbottrader/DeepSpec)</b></td><td>Public repo — research artifact</td><td>Draft-model training stack (DSpark/DFlash/Eagle3). Kimi&#x27;s review: valuable algorithms, un-runnable as-is on stated dependency versions.</td></tr>
+<tr><td><b>Holbrook-CP8-HHC</b></td><td>Public repo</td><td>Programme repo: provenance chain, HHC harmonic handshake, HarmonyOS Codex Master Index.</td></tr>
+<tr><td><b>H2O</b></td><td>Public repo — reference scaffold</td><td>Truffle ERC20 sample for Harmony testnet. Classified in-chat E1 reference; do not deploy as-is.</td></tr>
+<tr><td><b>Aeterno-Digital Sequence</b></td><td>Deployed (kimi.page)</td><td>Interactive visual semantic simulator, Preview v2.</td></tr>
+<tr><td><b>ANU-28 Glyph Codex site</b></td><td>Deployed (kimi.page)</td><td>6-page interactive gallery: lexicon, sigils, frequencies, light-body, Milk Hill decode.</td></tr>
+<tr><td><b>Cathedral OS v2.3.1 Web OS</b></td><td>Deployed (kimi.page)</td><td>Single-file web OS, 51 apps incl. CLAW Wallet, Glyph Studio, Harmonic Synth.</td></tr>
+<tr><td><b>ACE GEM</b></td><td>Documented in-chat</td><td>Archive kernel concept: artifacts → portable, verifiable, playable knowledge objects; 9-step legacy method.</td></tr>
+<tr><td><b>Labyrinth Master Canon (LMC) v1.0</b></td><td>Spec in-chat</td><td>4 laws + 20-field object model + evidence ladders; bootstrap package with 2 defects left open in-chat.</td></tr>
+<tr><td><b>MedBio Sentinel Stack v0.6</b></td><td>Assessed in-chat</td><td>Independent technical assessment: 30,025-word report, 146 footnotes. Verdict in-chat: strong prototype, cannot yet claim validated clinical technology; missing SBOM flagged as the highest-impact gap.</td></tr>
+<tr><td><b>Swarm Mode v1.0</b></td><td>Designed in-chat</td><td>Multi-agent swarm build mode used to produce several of the kimi.page deployments.</td></tr>
+<tr><td><b>Chronal Delta Navigator</b></td><td>Built in-chat</td><td>HarmonyOS build, 14 files, 112.2 KB, hash recorded in-chat.</td></tr></table>
+<h2>Specs &amp; protocols</h2>
+<table><tr><th>Spec</th><th>As recorded</th></tr>
+<tr><td><b>Harmonic Algebra (corrected spec)</b></td><td>Constants unified at 428 / 528 / 963 Hz; 963/428 = 9/4 exactly; ratio-locked thresholds tau_hard = 1.85, tau_soft = 0.70; fusion K_total = HKDF(secret_entropy, salt, info = P_context ‖ SHA-256(K_geo)). Kimi&#x27;s own review: a valid design algebra, not formal mathematics — recorded as such.</td></tr>
+<tr><td><b>UHA-1.0 / ASH-0.2</b></td><td>Resonance operator ℛ(g, f, a, t) = sha256(g ‖ f ‖ a ‖ t ‖ H₀); HHC harmonic handshake at 432/528/639/741/852 Hz; HOS Ground Truth hash recorded in the Codex Master Index.</td></tr>
+<tr><td><b>ANU-28</b></td><td>Three rings — Prime/Root 8, Elemental 12, Signal 8. Two glyph schemas appear in the archive (the Harmony Assistant fusion table and the lexicon line); both are preserved as printed, not merged.</td></tr>
+<tr><td><b>Independent External Verification Spec v1</b></td><td>The verification-first doctrine in spec form: claims carry evidence levels (E0–E5 ladders appear in several variants), promotion requires independent replay.</td></tr>
+<tr><td><b>Cascade Protocol</b></td><td>Propagation/attestation flow defined in the onboarding thread.</td></tr>
+<tr><td><b>CP8 test vectors</b></td><td>16 canonical vectors: 10 Gate + 4 Monitor + 2 E2E; delta_i = (1.0 − delta717) × 2.5 general, × 3.5 E2E collapsed.</td></tr>
+<tr><td><b>Crystal Prism (as recorded, with dispute)</b></td><td>A first-principles constants derivation pasted into the archive. Kimi&#x27;s structural check: E8 enumeration and A5 identity hold; its recomputation of the α⁻¹ fixed point gives ≈137.031 against the document&#x27;s claimed 137.035588. Both numbers stay in the record.</td></tr></table>
+<h2>Public deployments</h2>
+<p class="sub">Live links as recorded in the transcripts (kimi.page / ok.kimi.link previews and public repos).</p>
+<table><tr><th>URL</th><th>What it is</th></tr>
+<tr><td><a href="https://mcvpwn75gxeju.kimi.page">mcvpwn75gxeju.kimi.page</a></td><td>Governance Runtime dashboard</td></tr>
+<tr><td><a href="https://v2oilg7w2bqkq.kimi.page">v2oilg7w2bqkq.kimi.page</a></td><td>Void OS Signal Engine / Cathedral-OS Delta717</td></tr>
+<tr><td><a href="https://r43vmrkl3tuky.kimi.page">r43vmrkl3tuky.kimi.page</a></td><td>CP8 Ecosystem interactive showcase</td></tr>
+<tr><td><a href="https://xoon2ftyctc7o.kimi.page">xoon2ftyctc7o.kimi.page</a></td><td>Cathedral OS v2.3.1 Web OS / CP8 Supreme OS</td></tr>
+<tr><td><a href="https://6bcfmznznj2ac.kimi.page">6bcfmznznj2ac.kimi.page</a></td><td>Aeterno-Digital Sequence — Interactive Visual Semantic Simulator</td></tr>
+<tr><td><a href="https://35qmqrifav6pa.kimi.page">35qmqrifav6pa.kimi.page</a></td><td>Harmonic Lattice Orchestrator dashboard</td></tr>
+<tr><td><a href="https://3hthlzkpsg66c.kimi.page">3hthlzkpsg66c.kimi.page</a></td><td>Chilbolton 2001 AI Decoder / Crabwood Analysis System</td></tr>
+<tr><td><a href="https://l54vniyosge32.kimi.page">l54vniyosge32.kimi.page</a></td><td>HMN Command Center + Access Portal</td></tr>
+<tr><td><a href="https://tdkdapnf5g5x4.kimi.page">tdkdapnf5g5x4.kimi.page</a></td><td>ANU-28 Glyph Codex gallery</td></tr>
+<tr><td><a href="https://hqufikajamwxm.kimi.page">hqufikajamwxm.kimi.page</a></td><td>HMN Agent Dashboard</td></tr>
+<tr><td><a href="https://5spnaavtnh5pk.kimi.page">5spnaavtnh5pk.kimi.page</a></td><td>ASIN-HHC CP8 HarmonyOS Symbolic Runtime</td></tr>
+<tr><td><a href="https://332tl2erd3wvq.kimi.page">332tl2erd3wvq.kimi.page</a></td><td>Basalt Studio architecture site</td></tr>
+<tr><td><a href="https://zbpatbaqmplce.kimi.page">zbpatbaqmplce.kimi.page</a></td><td>Skill Ecosystem Dashboard</td></tr>
+<tr><td><a href="https://crpdnhy5kauzy.kimi.page">crpdnhy5kauzy.kimi.page</a></td><td>HarmonyOS v1.0 build</td></tr>
+<tr><td><a href="https://r2trw7qqoe6w2.ok.kimi.link">r2trw7qqoe6w2.ok.kimi.link</a></td><td>TSH Molecular Codex / Milk Hill Fusion Visualizer</td></tr>
+<tr><td><a href="https://kiyolwdforghu.ok.kimi.link">kiyolwdforghu.ok.kimi.link</a></td><td>AI memory architectures demo</td></tr>
+<tr><td><a href="https://p2xwmkctfi4he.ok.kimi.link">p2xwmkctfi4he.ok.kimi.link</a></td><td>Unified Resonant Systems application</td></tr>
+<tr><td><a href="https://github.com/dbottrader/Holbrook-CP8-HHC">github.com/dbottrader/Holbrook-CP8-HHC</a></td><td>Programme repo (provenance chain, Codex Master Index)</td></tr>
+<tr><td><a href="https://github.com/dbottrader/DeepSpec">github.com/dbottrader/DeepSpec</a></td><td>DeepSpec repo</td></tr>
+<tr><td><a href="https://github.com/dbottrader/H2O">github.com/dbottrader/H2O</a></td><td>H2O Truffle/ERC20 sample repo</td></tr>
+<tr><td><a href="https://github.com/dbottrader/ASIN-LOOM">github.com/dbottrader/ASIN-LOOM</a></td><td>ASIN-LOOM artifacts repo</td></tr>
+<tr><td><a href="https://gist.github.com/dbottrader/ebcf7ec980806d38fc2cfb1e1ec1cfe4">gist.github.com/dbottrader/ebcf7ec980806d38fc2cfb1e1ec1cfe4</a></td><td>528 Spiral Flower canvas gist</td></tr>
+<tr><td><a href="https://asin-hhc-moltbook-1gny5j.v2.appdeploy.ai/">asin-hhc-moltbook-1gny5j.v2.appdeploy.ai/</a></td><td>ASIN-HHC agent network (human mirror)</td></tr></table>
+<h2>Receipts — and the flags</h2>
+<p class="sub">Receipts over stories cuts both ways: digests that check out are listed, and the ones that don't are flagged in the open.</p>
+<table><tr><th>Item</th><th>Status</th></tr>
+<tr><td>HOS Ground Truth hash 63b5160e…</td><td>Recorded — appears in the Codex Master Index and the Holbrook push pack</td></tr>
+<tr><td>Holbrook push pack Merkle root 3510090c…</td><td>Recorded in-chat (8 files, 17.1 KB); push delegated to Kimiclaw, not confirmed in text</td></tr>
+<tr><td>Ground-truth / policy digest 7669b6e4…</td><td>Recorded — recurs across the GARP registry and HOS manifest threads</td></tr>
+<tr><td>WEAVER REVIEW RECEIPT file hashes</td><td>PLACEHOLDER — sequential patterns (a1b2c3d4…, one with non-hex characters). Not receipts; never cite as digests.</td></tr>
+<tr><td>CP8_ACE_v1.2 manifest entries</td><td>PLACEHOLDER — sequential-pattern hex; a genuine digest was never supplied in-chat.</td></tr>
+<tr><td>HOS Proof-of-Process log step hashes</td><td>PLACEHOLDER — step hashes are patterns and its Merkle root reads &#x27;pending_onchain_confirmation&#x27;.</td></tr>
+<tr><td>Bridge bundle hash</td><td>DISPUTED in-chat — two different values appear in different threads; both preserved.</td></tr></table>
+<h2>Method</h2>
+<p class="sub">Every conversation was opened and read top to bottom. Items below are kept at the evidence level the transcripts themselves state — built/shipped, deployed, designed, or talked about are never upgraded. The largest code blocks in a few conversations are recorded by name, size and location rather than reprinted. Credentials and personal material found in the archive are not published here in any form.</p>
+<footer><b>The open alternative that can&#x27;t be acquired. Can&#x27;t be bought out. Can be bought from.</b><br>
+Machine-readable pack: <a href="kimi-archive.json">kimi-archive.json</a> · Built by Dennis + Ace · Source: the Kimi mirror of 2026-11-30 (private master retained by the operator).</footer>
+</div></body></html>
