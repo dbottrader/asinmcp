@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CP8 Kernel — Live · ASIN-HHC</title>
+<style>
+  body { background:#0b0e13; color:#dbe2ec; font-family: ui-monospace, Menlo, Consolas, monospace; margin:0; padding:1.2rem 1rem 3rem; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 1.4rem; margin: .2rem 0; }
+  h2 { font-size: .95rem; color:#8fd0ff; margin: 1.4rem 0 .5rem; }
+  .sub { color:#93a1b5; margin:.1rem 0 1rem; font-size:.85rem; }
+  a { color:#8fd0ff; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:.6rem; }
+  .stat { border:1px solid #232c3a; border-radius:8px; background:#10151d; padding:.6rem .8rem; }
+  .stat .k { color:#93a1b5; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; }
+  .stat .v { font-size:1.05rem; word-break:break-all; }
+  .card { border:1px solid #232c3a; border-radius:8px; background:#10151d; padding:.8rem 1rem; margin-top:.6rem; }
+  .row { padding:.25rem 0; border-bottom:1px dashed #1d2531; display:flex; gap:.8rem; flex-wrap:wrap; }
+  .row:last-child { border-bottom:none; }
+  .wname { color:#8fd0ff; min-width:5.5rem; }
+  .addr { color:#c9d4e3; }
+  .bal { margin-left:auto; color:#7ee787; }
+  .bnum { color:#8fd0ff; min-width:3rem; }
+  .dim { color:#93a1b5; }
+  input, select, button { background:#141a23; color:#dbe2ec; border:1px solid #2b3648; border-radius:6px; padding:.45rem .6rem; font:inherit; font-size:.9rem; }
+  button { cursor:pointer; background:#1b2740; }
+  button:hover { background:#24365a; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .controls { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+  #log { background:#07090d; border:1px solid #232c3a; border-radius:8px; padding:.8rem 1rem; height:180px; overflow-y:auto; white-space:pre-wrap; font-size:.82rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🌀 CP8 Kernel — Live</h1>
+  <p class="sub">The real CP8 kernel, running entirely in your browser — no server, no account. Wallets, mining, transactions and chain verification happen on this device. Part of <a href="https://asin-hhc.org">ASIN-HHC</a> · <a href="https://github.com/dbottrader/asinmcp/tree/main/cp8-kernel">source</a></p>
+
+  <div class="grid">
+    <div class="stat"><div class="k">Height</div><div class="v" id="stat-height">0</div></div>
+    <div class="stat"><div class="k">Tip</div><div class="v" id="stat-tip">…</div></div>
+    <div class="stat"><div class="k">Next difficulty</div><div class="v" id="stat-diff">2</div></div>
+    <div class="stat"><div class="k">Mempool</div><div class="v" id="stat-mempool">0</div></div>
+  </div>
+
+  <h2>Wallets</h2>
+  <div class="card" id="wallets"></div>
+  <div class="controls" style="margin-top:.6rem">
+    <input id="wallet-name" placeholder="new wallet name" size="16">
+    <button id="btn-wallet">Create wallet</button>
+  </div>
+
+  <h2>Send</h2>
+  <div class="controls">
+    <select id="send-from"></select> →
+    <select id="send-to"></select>
+    <input id="send-amount" type="number" min="1" step="1" value="20" size="6">
+    <button id="btn-send">Send to mempool</button>
+  </div>
+
+  <h2>Mine</h2>
+  <div class="controls">
+    <input id="mine-n" type="number" min="1" step="1" value="1" size="4">
+    <button id="btn-mine">⛏ Mine blocks</button>
+    <button id="btn-verify">Verify chain</button>
+  </div>
+
+  <h2>Mempool</h2>
+  <div class="card" id="mempool-list"></div>
+
+  <h2>Latest blocks</h2>
+  <div class="card" id="blocks"></div>
+
+  <h2>Console</h2>
+  <div id="log"></div>
+
+  <p class="sub" style="margin-top:1.5rem">In-memory kernel: reload the page and the chain resets — keys and blocks live only in this tab. The node version (REST + WebSocket P2P) is in the <a href="https://github.com/dbottrader/asinmcp/tree/main/cp8-kernel">source repo</a>. ASIN-HHC — the open alternative that can't be acquired.</p>
+</main>
+<script src="bundle.js"></script>
+</body>
+</html>
