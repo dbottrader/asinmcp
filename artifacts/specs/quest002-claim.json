@@ -1,0 +1,21 @@
+{
+  "artifact": "ASIN-HHC agent mesh ledger (mesh_v02.py v0.2.1, per-entry canon: v0-compat for the early entries, v1 thereafter; each entry carries its own canon field)",
+  "claim": "The ASIN-HHC mesh ledger's hash chain verifies end-to-end, genesis to current head",
+  "observed_at": "2026-12-02T15:19:52Z",
+  "observed_via": "GET http://127.0.0.1:8220/ledger paged with the since cursor (seq 1-200, then since=200/400/600) at registration time; full recomputation at the pinned head returned 800/800 entries OK, zero linkage or hash failures",
+  "pinned_head": {
+    "count": 800,
+    "head_hash": "b4f19bbe53cb27e021e256d3ffa34b6fc3eef998f91193ee95071db172527656",
+    "head_seq": 800
+  },
+  "quest_id": "QUEST-002",
+  "replay": {
+    "match_rule": "MATCH iff the recomputed {count, head_hash} equals the pinned head above; otherwise REFUSAL naming the differing field (chain, or claim_hash if this claim file's bytes differ from the manifest pin).",
+    "method": "Fetch every entry from genesis to the pinned head via the mesh /ledger since-cursor. For each entry, recompute hash = sha256 over the body {ts, actor, kind, payload, prev_hash} under the entry's own canon (v1: json.dumps sort_keys=True, separators (',',':'), ensure_ascii=True, UTF-8; v0-compat: json.dumps sort_keys=True with default separators), and check prev_hash equals the previous entry's hash (genesis prev_hash = 64 zero hex chars).",
+    "recomputed_result": {
+      "count": 800,
+      "head_hash": "b4f19bbe53cb27e021e256d3ffa34b6fc3eef998f91193ee95071db172527656"
+    }
+  },
+  "schema": "ASIN-HHC-QUEST-CLAIM-1.0"
+}

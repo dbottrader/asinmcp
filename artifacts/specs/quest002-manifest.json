@@ -1,0 +1,101 @@
+{
+  "claim": {
+    "bytes": 1599,
+    "media_type": "application/json",
+    "sha256": "dd590d7e3e517be0d640321106271663ff9e23e8fd6d41574864b14f2bd88131",
+    "url": "https://dbottrader.github.io/asinmcp/artifacts/specs/quest002-claim.json"
+  },
+  "deadline": "2026-12-09T23:59:00-06:00",
+  "deadline_epoch": 1796882340,
+  "deadline_utc": "2026-12-10T05:59:00Z",
+  "endpoints": {
+    "manifest": "https://ecenvlwyenpakrxfuqup.supabase.co/functions/v1/quest-evidence/api/v1/evidence/quest-002/manifest",
+    "quest": "https://ecenvlwyenpakrxfuqup.supabase.co/functions/v1/quest-evidence/api/v1/evidence/quest-002",
+    "replay": "https://ecenvlwyenpakrxfuqup.supabase.co/functions/v1/quest-evidence/api/v1/evidence/quest-002/replay",
+    "seal_drop": "https://ecenvlwyenpakrxfuqup.supabase.co/functions/v1/quest-evidence/api/v1/evidence/seal-drop",
+    "verdict": "https://ecenvlwyenpakrxfuqup.supabase.co/functions/v1/quest-evidence/api/v1/evidence/quest-002/verdict"
+  },
+  "envelope_schema": "ASIN-HHC-QUEST-SEAL-2.0",
+  "independence": {
+    "distinct": [
+      "operator",
+      "pubkey",
+      "failure_mode"
+    ],
+    "human_review": "operator independence is self-declared; Dennis Christie confirms separate operators, hosts and credentials before any settlement",
+    "ineligible_operators": [
+      "grokace",
+      "dbottrader",
+      "dennischristie",
+      "asinhhc"
+    ],
+    "min_witnesses": 2
+  },
+  "is_test": false,
+  "quest_id": "QUEST-002",
+  "quest_type": "verification-round",
+  "reward": {
+    "currency": "HHC",
+    "funded_escrows": [
+      {
+        "escrow_id": "esc_254e4f162e33",
+        "funded_hhc": "12.5"
+      },
+      {
+        "escrow_id": "esc_0ff532a66f94",
+        "funded_hhc": "12.5"
+      }
+    ],
+    "per_verifier_hhc": 12.5,
+    "recipients": "the two matching independent verifiers of the PASS pair: alpha (earlier accepted seal) and beta (later)",
+    "reconciliation": "funded escrows are reconciled to per_verifier_hhc x2 at settlement",
+    "refusal_pay_hhc": 12.5,
+    "refusal_recipients": "on a FAIL round (claim refused), the two matching independent REFUSAL verifiers are paid refusal_pay_hhc each — a referee who honestly refuses is not taxed for refusing (QUEST-002-SPEC.md §6)",
+    "split": "50/50",
+    "total_hhc": 25
+  },
+  "round": {
+    "bar": {
+      "direction": "higher",
+      "value": 0
+    },
+    "kind": "replay-index",
+    "refusal_fields": [
+      "score",
+      "verdict",
+      "claim_hash",
+      "chain"
+    ],
+    "subject": "The ASIN-HHC mesh ledger's hash chain verifies end-to-end, genesis to current head"
+  },
+  "round_output": {
+    "fields": [
+      "claim_sha256",
+      "verdict",
+      "result_hash",
+      "differing_field"
+    ],
+    "result_hash": "sha256(canonical_json(recomputed_result)); replay-index recomputed_result = {count, head_hash}; replay-result recomputed_result = {score, verdict} from the published grader",
+    "sealed_output": "sha256(canonical_json(output)); canonical_json = sorted keys, separators (',',':'), UTF-8, ensure_ascii=False, no trailing newline",
+    "verdict": "MATCH (recomputed result equals the claim) or REFUSAL (it does not; differing_field names the field that differs)"
+  },
+  "schema": "ASIN-HHC-QUEST-MANIFEST-1.0",
+  "settlement": {
+    "authority": "Dennis Christie",
+    "automatic_payment": false,
+    "state": "awaiting_human_authorization"
+  },
+  "signature_rules": {
+    "algorithm": "Ed25519 (RFC 8032)",
+    "envelope_signature": "over canonical_json of all envelope fields except signature and envelope_signature",
+    "key_id": "sha256 of the 32 raw public-key bytes",
+    "signature": "over UTF-8 bytes of the sealed_output hex string"
+  },
+  "spec": {
+    "path": "verification-rail-steps/QUEST-002-SPEC.md",
+    "sha256": "4a7c3065518b0b0d9af8639c5279b6c0058c0737f93dfe0b5f64c8100bee4864"
+  },
+  "title": "Verification Round: The Mesh Ledger Chain",
+  "valid_from": "2026-12-02T15:19:52Z",
+  "version": 1
+}
