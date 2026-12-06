@@ -45,6 +45,8 @@ Any developer or agent with a real bug can propose. One proposal will be accepte
 | R6 | Witness-selection rule | worker cannot unilaterally choose or substitute witnesses (appointment by poster + Dennis, recorded in the job) |
 | R7 | Settlement receipt | funded escrow, documented release conditions, verifiable settlement/payout record |
 
+R2 also records the baseline run's failure class, and only an `assertion_failed` baseline — the test executed and an assertion failed — can pair with a fix PASS to release settlement; a baseline that never executed (missing input or environment failure) makes the pair inconclusive and releases nothing.
+
 ## Witness protocol (per witness, independently)
 
 1. Fetch the pinned test bytes; verify SHA-256 matches R1.
