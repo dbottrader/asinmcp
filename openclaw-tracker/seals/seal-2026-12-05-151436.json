@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-12-05T15:14:36-06:00",
+  "deals": [
+    {
+      "id": "deal-001",
+      "item": "Insulation - R-19 batts",
+      "last_reply_at": "",
+      "listed_price": 180,
+      "project": "Insulation / air-seal",
+      "seller": "",
+      "status": "watching",
+      "target_price": 150
+    },
+    {
+      "id": "deal-002",
+      "item": "Instant Pot 8qt",
+      "last_reply_at": "",
+      "listed_price": 0,
+      "project": "Kitchen / Instant Pot + storage",
+      "seller": "",
+      "status": "watching",
+      "target_price": 60
+    }
+  ],
+  "deals_sha256": "386127d5bbb7ab96bdf04a425b3f3960da52d3a3dc53770d806b656f1bb91402",
+  "kind": "marketplace-tracker-seal",
+  "receipt_chain_head": "GENESIS",
+  "seal_sha256": "35a61678ecf01d13ee20ae5cc0d37e2ca414fd4cf7e03437b48fb1ca0574d6d9"
+}

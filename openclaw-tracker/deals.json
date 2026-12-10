@@ -1,0 +1,34 @@
+[
+  {
+    "id": "deal-001",
+    "item": "Insulation - R-19 batts",
+    "project": "Insulation / air-seal",
+    "target_price": 150,
+    "listed_price": 180,
+    "seller": "",
+    "url": "",
+    "location": "Springfield, MO",
+    "condition": "",
+    "date_first_seen": "",
+    "last_reply": "",
+    "last_reply_at": "",
+    "status": "watching",
+    "notes": ""
+  },
+  {
+    "id": "deal-002",
+    "item": "Instant Pot 8qt",
+    "project": "Kitchen / Instant Pot + storage",
+    "target_price": 60,
+    "listed_price": 0,
+    "seller": "",
+    "url": "",
+    "location": "Springfield, MO",
+    "condition": "",
+    "date_first_seen": "",
+    "last_reply": "",
+    "last_reply_at": "",
+    "status": "watching",
+    "notes": ""
+  }
+]
