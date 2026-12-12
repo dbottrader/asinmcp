@@ -1,0 +1,22 @@
+# ASIN-HHC validation dashboard — static UI over live public APIs.
+# No secrets, no env vars: the page polls https://asin-hhc.org/dashboard/api/status
+# (CORS-open) plus /glyph-engine/api and /mcp. Nothing to configure.
+services:
+  dashboard:
+    build: .
+    image: asin-hhc-validation-dashboard:local
+    container_name: asin-hhc-validation-dashboard
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
