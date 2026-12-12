@@ -1,0 +1,5 @@
+include LICENSE README.md vectors.json
+recursive-include tests *.py
+recursive-include examples *.py
+global-exclude *.pyc
+global-exclude __pycache__

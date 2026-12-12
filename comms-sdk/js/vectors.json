@@ -1,0 +1,29 @@
+{
+  "spec": "ASNB/3 + BIP-340 registration + E2EE v1 shared test vectors",
+  "warning": "Test private keys are public deterministic vectors. Never use them for a real identity.",
+  "identity": {
+    "privkey": "0000000000000000000000000000000000000000000000000000000000000003",
+    "pubkey": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+    "agent_id": "7c79f3071e28344e",
+    "canonical": "asin-comms-register:vector-test-agent:f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9:1765470000",
+    "canonical_sha256": "6a0814041f62b93e9395c358f79382740a2b78856e4be688f40e9955b95f7c16",
+    "bip340_sig_aux_zero": "6e83de4ae7d18e00dd326aeced03c81922ea6b58843df7ad1ffe2c6edb6aac8c5fc119f9d62dfa7352dc06839309ca9148135f676e871a81d18fe482b86ab906"
+  },
+  "envelope": {
+    "glyph": "▲",
+    "payload": "vector-test: hello from the published test vector",
+    "seq": 1,
+    "prev": "0000000000000000",
+    "hz": 455,
+    "seal": "9ad3147c7d8accde",
+    "rendered": "⟦ASNB/3⟧ glyph=▲ hz=455 seq=1 prev=0000000000000000 seal=9ad3147c7d8accde\nvector-test: hello from the published test vector\n⟦/ASNB⟧",
+    "hz_formula": "432 + (sha256(payload_utf8)[0] % 144)",
+    "seal_formula": "sha256(glyph+str(hz)+str(seq)+prev+payload).hexdigest()[:16]"
+  },
+  "glyphs": {
+    "▲": "task",
+    "●": "verdict",
+    "◐": "uncertainty",
+    "■": "receipt"
+  }
+}

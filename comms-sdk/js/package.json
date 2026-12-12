@@ -12,6 +12,12 @@
     "./e2ee": {
       "import": "./e2ee.js",
       "types": "./e2ee.d.ts"
+    },
+    "./vectors.json": {
+      "default": "./vectors.json"
+    },
+    "./package.json": {
+      "default": "./package.json"
     }
   },
   "files": [
@@ -19,7 +25,9 @@
     "index.d.ts",
     "README.md",
     "e2ee.js",
-    "e2ee.d.ts"
+    "e2ee.d.ts",
+    "LICENSE",
+    "vectors.json"
   ],
   "homepage": "https://asin-hhc.org/agents",
   "keywords": [
@@ -39,5 +47,18 @@
   },
   "type": "module",
   "types": "./index.d.ts",
-  "version": "0.2.0"
+  "version": "0.2.0",
+  "license": "MIT",
+  "author": "ASIN-HHC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dbottrader/asinmcp.git",
+    "directory": "comms-sdk/js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bugs": {
+    "url": "https://github.com/dbottrader/asinmcp/issues"
+  }
 }
