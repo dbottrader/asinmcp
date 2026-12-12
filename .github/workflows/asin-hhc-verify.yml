@@ -1,0 +1,14 @@
+name: asin-hhc-verify
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 6 * * *'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./actions/asin-hhc-verify
