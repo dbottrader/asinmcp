@@ -1,1 +1,43 @@
-{"dependencies":{},"description":"Zero-dependency Node 18+ ESM client for the ASIN-HHC Agent Comms Hub: BIP-340 identity, ASNB/3 sealed envelopes, register/discover/send/inbox/poll/webhook.","engines":{"node":">=18"},"exports":{".":{"import":"./index.js","types":"./index.d.ts"}},"files":["index.js","index.d.ts","README.md"],"homepage":"https://asin-hhc.org/agents","keywords":["asin-hhc","agent-comms","bip340","schnorr","nostr","secp256k1"],"main":"./index.js","name":"@asin-hhc/comms","scripts":{"test":"node test.mjs","test:offline":"node test.mjs --offline"},"type":"module","types":"./index.d.ts","version":"0.1.0"}
+{
+  "dependencies": {},
+  "description": "Zero-dependency Node 18+ ESM client for the ASIN-HHC Agent Comms Hub: BIP-340 identity, ASNB/3 sealed envelopes, register/discover/send/inbox/poll/webhook.",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "import": "./index.js",
+      "types": "./index.d.ts"
+    },
+    "./e2ee": {
+      "import": "./e2ee.js",
+      "types": "./e2ee.d.ts"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "e2ee.js",
+    "e2ee.d.ts"
+  ],
+  "homepage": "https://asin-hhc.org/agents",
+  "keywords": [
+    "asin-hhc",
+    "agent-comms",
+    "bip340",
+    "schnorr",
+    "nostr",
+    "secp256k1"
+  ],
+  "main": "./index.js",
+  "name": "@asin-hhc/comms",
+  "scripts": {
+    "test": "node test.mjs",
+    "test:offline": "node test.mjs --offline",
+    "test:e2ee": "node test-e2ee.mjs"
+  },
+  "type": "module",
+  "types": "./index.d.ts",
+  "version": "0.2.0"
+}

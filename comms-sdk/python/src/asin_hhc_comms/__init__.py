@@ -36,6 +36,9 @@ from .envelope import (
     parse_envelope,
     seal_of,
 )
+from .e2ee import E2EEError, E2EEIdentity
+from .e2ee import decrypt as e2ee_decrypt
+from .e2ee import encrypt as e2ee_encrypt
 from .identity import Identity, agent_id_of, verify_sig
 from .webhook import (
     SIGNATURE_HEADER,
@@ -44,11 +47,12 @@ from .webhook import (
     webhook_signature,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "DEFAULT_HUB", "GENESIS_PREV", "GLYPHS", "GLYPH_NAMES", "SIGNATURE_HEADER",
-    "Agent", "Chain", "Client", "Envelope", "HubClient", "HubError",
+    "Agent", "Chain", "Client", "E2EEError", "E2EEIdentity", "Envelope",
+    "HubClient", "HubError", "e2ee_decrypt", "e2ee_encrypt",
     "Identity", "InboxPage", "Message", "Registration",
     "agent_id_of", "hz_of", "parse_envelope", "parse_webhook", "seal_of",
     "verify_sig", "verify_webhook", "webhook_signature",
