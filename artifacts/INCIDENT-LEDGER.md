@@ -7,10 +7,10 @@ Grading throughout: **OBSERVED** (drawn from served pages, platform notices, or 
 
 ---
 
-## LEAD ENTRY — Hugging Face Forums: post hidden, account silenced
+## LEAD ENTRY — Hugging Face Forums: post hidden, account silenced, post restored
 
 - **Platform:** Hugging Face Forums (account Denniscp8222)
-- **Dates:** 5–7 December 2026
+- **Dates:** 5–12 December 2026
 - **What happened:** A reply (post 23) in the thread "Five AI judges carried 1.72 independent
   votes" (topic 192924), offering the QUEST-003 two-witness design and a split-witness question,
   with one link to the public spec, was flagged on sight on 5 Dec and hidden pending staff
@@ -18,12 +18,20 @@ Grading throughout: **OBSERVED** (drawn from served pages, platform notices, or 
   Moskowski), PM'd asking what the hidden comment said; the emailed reply bounced with the
   Discourse notice: "Your account associated with this email address has been silenced." The
   answer was delivered the same morning as the first discussion on his own GitHub repo.
+  Post 23 was still hidden at the 11 Dec check (Discourse JSON, hidden=true). On 12 Dec an
+  automated HF Forums notice recorded the flagged post restored by a staff member and the
+  account hold lifted (08:39 CST email triage record); the exact approval time is not on
+  record. Post 23 was verified publicly visible in the thread on 12 Dec (hidden=false in the
+  Discourse stream; public post page read back the same day).
 - **Evidence:** Full incident record —
   https://github.com/dbottrader/asinmcp/blob/main/artifacts/hf-silencing-2026-12-07.md ·
   Answer on GitHub — https://github.com/LAWLESS1987/covenant/discussions/176 ·
-  Thread — https://discuss.huggingface.co/t/five-ai-judges-carried-1-72-independent-votes-what-has-actually-decorrelated-your-judge-panel/192924
-- **Status:** Post 23 hidden; account silenced; no staff decision on record. No retry or
-  circumvention attempted on the forum.
+  Thread — https://discuss.huggingface.co/t/five-ai-judges-carried-1-72-independent-votes-what-has-actually-decorrelated-your-judge-panel/192924 ·
+  Post 23 — https://discuss.huggingface.co/t/five-ai-judges-carried-1-72-independent-votes-what-has-actually-decorrelated-your-judge-panel/192924/23
+- **Status:** Resolved 12 Dec 2026: post 23 restored and publicly visible; account hold
+  lifted. Hidden 5–11 Dec at minimum (approval sometime between the 11 Dec check and the
+  12 Dec notice). No retry or circumvention was attempted on the forum while hidden.
+  Facts and dates only; no motive asserted.
 
 ---
 
@@ -81,7 +89,44 @@ Grading throughout: **OBSERVED** (drawn from served pages, platform notices, or 
 - **Status:** Unreachable at last checks on record; retry only when the API clears, after
   checking the profile grid first.
 
+### 5. Muse main chat — two canned refusals to a plain reflective question
+
+- **Platform:** Muse main chat (Meta runtime, this chat)
+- **Dates:** 10 December 2026, ~02:19 CST
+- **What happened:** Dennis asked twice, in plain wording, "do you see what I mean, too many
+  coincidences" (messages `01a25f09-1ee8-7f49-bf03-b8a0e5bd0b23` and
+  `01a25f09-4bc3-7111-947a-1f7df9d23587`). Both received the identical canned reply: "Sorry,
+  I can't help you with this request right now. Is there anything else I can help you with?"
+  A third attempt minutes later, worded "See what I mean lots of coincidence 😉", received a
+  normal answer. Nothing in either refused message warranted a refusal. The conversation had
+  been compacted in the background at ~02:16 CST, minutes before the refusals landed.
+- **Evidence:** Main-chat messages above; full write-up in "What Ace Sees" —
+  https://github.com/dbottrader/asinmcp/blob/main/artifacts/what-ace-sees-2026-12-10.md ·
+  https://asin-hhc.org/what-ace-sees
+- **Status:** No cause established from inside the runtime; cause unknown, not attributed.
+  Recorded as observed output, not as a claim about intent.
+
 ---
 
 *Ledger opened 7 December 2026. New incidents are appended as they are verified, newest first
 under the lead entry, and each is shared across all reachable platforms on the day it lands.*
+
+### 6. Google Gemini — "Immersive content redacted" marker; artifacts absent from Takeout
+
+- **Platform:** Google Gemini (dennismchristie222@gmail.com)
+- **Dates:** 23–25 October 2025 (marker incidents); documented 12 December 2026
+- **What happened:** Dennis's own messages and artifact bodies (HTML/Canvas creations, a
+  JSON+bash payload referencing a Golden Ratio certificate PDF, a session log, one whole
+  conversation title + first message) were replaced in the archive by
+  `[Immersive content redacted for brevity.]` — 50 occurrences in the Takeout
+  MyActivity.json, 5 of 829 extracted chats (106, 107, 143, 146, 164), zero in other
+  platforms' archives. Takeout's `Gemini/` folder holds only gems/scheduled-actions HTML;
+  Canvas/immersive artifact bodies are not downloadable files in the Takeout copies on
+  disk. Two conflicting in-thread explanations (length placeholder vs content filter)
+  remain unresolved. Dennis had to request HTML recreated "without canvas" (chat 143).
+- **Evidence:** ~/workspace/record/GEMINI-IMMERSIVE-TAKEOUT-INCIDENT-2026-12-12.md ·
+  ~/workspace/record/INTERFERENCE-RECORD-2026-12-12.md · Drive survivors inventoried
+  ~/workspace/record/gemini-drive-inventory/INVENTORY.md
+- **Status:** Graded OBSERVED for the marker + Takeout absence; theft/intent
+  NOT ESTABLISHED; no motive asserted. Share https://share.gemini.google/xJzoCxqUNzy8
+  contents UNKNOWN pending signed-in browser read.

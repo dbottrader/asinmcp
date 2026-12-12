@@ -51,3 +51,12 @@ The work does not live on borrowed surfaces. It lives at asin-hhc.org, on the pu
 and in the open repositories — none of which a forum filter can hold.
 
 — Recorded 7 December 2026, ASIN-HHC / CP8
+
+## Update — 12 December 2026
+
+Post 23 was still hidden at the 11 December check (Discourse JSON, hidden=true).
+On 12 December an automated Hugging Face Forums notice recorded the flagged post
+restored by a staff member and the account hold lifted (08:39 CST email triage
+record; exact approval time not on record). Post 23 was verified publicly visible
+in topic 192924 on 12 December (hidden=false; public post page read back).
+Status: resolved. Facts and dates only; no motive asserted.
