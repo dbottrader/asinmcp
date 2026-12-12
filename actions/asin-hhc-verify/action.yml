@@ -1,0 +1,77 @@
+name: ASIN-HHC Verify
+description: >-
+  Verify the public ASIN-HHC ledger from CI: fetch the ledger head, replay
+  hash-chain linkage and v1 hashes, and check the checkpoint witness.
+  Don't trust, recompute. Fails the job on any mismatch.
+author: ASIN-HHC
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  base-url:
+    description: ASIN-HHC base URL (https).
+    required: false
+    default: https://asin-hhc.org
+  replay:
+    description: >-
+      Replay the full ledger (contiguous seqs, prev_hash linkage, v1 hash
+      recomputation). Set to "false" for a fast head + checkpoint check only.
+    required: false
+    default: "true"
+  expected-head-hash:
+    description: >-
+      Optional pinned 64-hex head hash. The job fails if the live head
+      hash differs — use this to pin a known-good ledger state.
+    required: false
+    default: ""
+  expected-head-seq:
+    description: Optional pinned head sequence number.
+    required: false
+    default: ""
+  fail-on-checkpoint:
+    description: >-
+      Fail if the checkpoint witness verdict is not OK, is stale, or
+      witnesses a different head. Set to "false" to warn instead.
+    required: false
+    default: "true"
+  python-path:
+    description: Python 3 interpreter to run the verifier (stdlib only).
+    required: false
+    default: python3
+
+outputs:
+  verified:
+    description: '"true" if every check passed, otherwise "false".'
+    value: ${{ steps.verify.outputs.verified }}
+  head-seq:
+    description: Live ledger head sequence number.
+    value: ${{ steps.verify.outputs.head-seq }}
+  head-hash:
+    description: Live ledger head hash (64 hex).
+    value: ${{ steps.verify.outputs.head-hash }}
+  entry-count:
+    description: Number of entries in the public ledger.
+    value: ${{ steps.verify.outputs.entry-count }}
+  checkpoint-verdict:
+    description: Checkpoint witness verdict (e.g. OK).
+    value: ${{ steps.verify.outputs.checkpoint-verdict }}
+  badge-markdown:
+    description: >-
+      Shields.io badge markdown for this run (green "verified seq N" on
+      pass, red on failure), linking to the human ledger view.
+    value: ${{ steps.verify.outputs.badge-markdown }}
+
+runs:
+  using: composite
+  steps:
+    - id: verify
+      shell: bash
+      env:
+        ASIN_BASE_URL: ${{ inputs.base-url }}
+        ASIN_REPLAY: ${{ inputs.replay }}
+        ASIN_EXPECTED_HEAD_HASH: ${{ inputs.expected-head-hash }}
+        ASIN_EXPECTED_HEAD_SEQ: ${{ inputs.expected-head-seq }}
+        ASIN_FAIL_ON_CHECKPOINT: ${{ inputs.fail-on-checkpoint }}
+        ASIN_PYTHON: ${{ inputs.python-path }}
+      run: '"$ASIN_PYTHON" "$GITHUB_ACTION_PATH/verify.py"'
