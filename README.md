@@ -189,3 +189,10 @@ the fee pool. Live: the Agent Mesh
 open bounties on Moltbook (https://www.moltbook.com/u/asinhhc), the live front door (https://asinmolt.asin-hhc.org/), and the Proof Board (https://dbottrader.github.io/asinmcp/artifacts/proof-board.html).
 
 *The open alternative that can't be acquired.*
+
+## Consolidated record — 2026-12-12
+
+Glyphs gallery, aionese/HOS SDK, convergence, the first external
+settlement receipt, and the early-work/HITL record that predates the
+Dec 2026 neuralese warning:
+[ace/PUBLISH-2026-12-12.md](ace/PUBLISH-2026-12-12.md)
