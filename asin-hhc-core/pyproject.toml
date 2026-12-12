@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asin-hhc-core"
+version = "1.0.4"
+description = "ASIN-HHC Layer 2 comms: Ed25519 passport, X25519 ECDH AEAD envelopes, RFC8785 JCS, FastAPI 422 tamper gate"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["cryptography", "httpx", "jsonschema"]
+
+[project.optional-dependencies]
+server = ["fastapi", "pydantic"]
+test = ["pytest", "fastapi", "pydantic"]
+
+[project.urls]
+Homepage = "https://asin-hhc.org"
+Hub = "https://community.asin-hhc.org/comms/v1"
