@@ -2,13 +2,40 @@ name: asin-hhc-verify
 
 on:
   push:
+    branches: [main]
+    paths: ["asin-hhc-core/**", ".github/workflows/asin-hhc-verify.yml"]
   pull_request:
-  schedule:
-    - cron: '17 6 * * *'
+    branches: [main]
+    paths: ["asin-hhc-core/**", ".github/workflows/asin-hhc-verify.yml"]
+
+permissions:
+  contents: read
 
 jobs:
-  verify:
+  verify-manifest-and-sdk:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: asin-hhc-core
     steps:
       - uses: actions/checkout@v4
-      - uses: ./actions/asin-hhc-verify
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install SDK and verification dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install cryptography httpx fastapi pydantic pytest jsonschema
+      - name: Validate hhc-manifest.json & print canonical SHA-256 digest
+        run: |
+          python -c '
+          from asin_hhc_core import HhcManifest
+          m = HhcManifest.load("./hhc-manifest.json")
+          assert m.raw["harmonicConstant"] == 428
+          assert m.raw["network"]["vpsRelay"] == "wss://relay.asin-hhc.org"
+          print("VERIFIED hhc-manifest.json v" + m.raw["manifestVersion"])
+          print(f"CANONICAL_MANIFEST_HASH={m.manifest_hash}")
+          '
+      - name: Run deterministic comms & 422 tamper gate test suite
+        run: PYTHONPATH=. pytest -v tests/test_asin_hhc_core.py
