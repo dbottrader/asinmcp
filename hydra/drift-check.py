@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """Hydra drift check: probe every head, compare live vs hydra.json pins.
 Exit 0 = zero drift. Exit 1 = drift or unreachable head. Stdlib only."""
-import json, sys, urllib.request
+import json, sys, time, urllib.request
 
 MANIFEST = json.load(open(__file__.rsplit("/", 1)[0] + "/hydra.json"))
 fails = []
 
 def fetch(url, data=None):
-    req = urllib.request.Request(url, data=data, headers={"user-agent": "asin-hydra-drift/0.1", "content-type": "application/json"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return r.status, r.read().decode("utf-8", "replace")
+    last = None
+    for attempt in range(3):  # egress flakes are not drift; retry before failing
+        try:
+            req = urllib.request.Request(url, data=data, headers={"user-agent": "asin-hydra-drift/0.1", "content-type": "application/json"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.status, r.read().decode("utf-8", "replace")
+        except Exception as e:
+            last = e; time.sleep(2 * (attempt + 1))
+    raise last
 
 def check(name, url, expect_status=200, expect_json=None):
     try:
