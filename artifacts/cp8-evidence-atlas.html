@@ -187,7 +187,7 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding-top:20px}
 
 <nav class="nav"><div class="nav-in">
 <span class="brand">CP8 // EVIDENCE ATLAS</span>
-<a href="#questions">8 Questions</a><a href="#implementation">Implementation</a><a href="#ccd9">CCD-9</a><a href="#formations">Formations</a><a href="#replay">Replay</a><a href="#findings">Findings</a><a href="#convergence">Convergence</a><a href="#legitimacy">Legitimacy</a><a href="#unresolved">Unresolved</a><a href="#ledger">Ledger</a><a href="#timeline">Timeline</a>
+<a href="#questions">8 Questions</a><a href="#implementation">Implementation</a><a href="#ccd9">CCD-9</a><a href="#formations">Formations</a><a href="#replay">Replay</a><a href="#findings">Findings</a><a href="#convergence">Convergence</a><a href="#legitimacy">Legitimacy</a><a href="#unresolved">Unresolved</a><a href="#ledger">Ledger</a><a href="#timeline">Timeline</a><a href="#aims11">AIMS §11</a>
 </div></nav>
 
 <div class="wrap">
@@ -577,7 +577,40 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding-top:20px}
   </div>
 </section>
 
-<!-- 12 ECOSYSTEM -->
+<!-- 12 AIMS SECTION 11 -->
+<section id="aims11">
+  <div class="sec-head">
+    <div class="kicker">Section · Standards mapping / E1 proposal</div>
+    <h2>WIMSE AIMS §11 — CP8 receipt mapping</h2>
+    <p>This is an implementation proposal and evidence-gap assessment, not an AIMS conformance claim or IETF endorsement. The repository review distinguishes existing CP8 components from the proposed receipt profile.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>What is present</h3>
+      <ul>
+        <li>CP8 identity records distinguish registry identity, UUID, platform attribution, and unsigned-key status.</li>
+        <li>DAR-P includes a real detached Ed25519 verification and gate-validation component.</li>
+        <li>CP8 maintains receipt and provenance artifacts with explicit evidence tiers.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What is not yet demonstrated</h3>
+      <ul>
+        <li>A single authorization event binding an authenticated WIMSE/SPIFFE identifier to all seven AIMS minimum fields.</li>
+        <li>Complete delegated-subject, request-correlation, posture/risk, and remediation linkage.</li>
+        <li>Independent replay of a real AIMS-shaped CP8 event.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="next">
+    <div class="kicker" style="color:var(--amber)">Current gate · E1 / HOLD</div>
+    <h2>Proposal is published for review, not promoted as compliance</h2>
+    <p>The proposed producer receipt and separate consumer-verification schemas, field mapping, test vector, and verifier are in <a href="https://github.com/dbottrader/Holbrook-CP8-HHC/pull/68">Holbrook-CP8-HHC PR #68</a>. The sample digest is a deterministic test vector, not a live production receipt. The producer record remains immutable; later verifier observations are linked separately.</p>
+    <p>Related artifacts: <a href="https://github.com/dbottrader/Holbrook-CP8-HHC/blob/work/aims11-mapping-2026-12-16/docs/AIMS11_CP8_MAPPING.md">field mapping and evidence gaps</a> · <a href="https://github.com/dbottrader/Holbrook-CP8-HHC/blob/work/aims11-mapping-2026-12-16/specs/aims11-cp8-receipt.schema.json">producer receipt schema</a> · <a href="https://github.com/dbottrader/Holbrook-CP8-HHC/blob/work/aims11-mapping-2026-12-16/specs/aims11-cp8-verification.schema.json">consumer verification schema</a> · <a href="https://github.com/dbottrader/Holbrook-CP8-HHC/blob/work/aims11-mapping-2026-12-16/docs/AIMS11_WIMSE_MAILING_LIST_DRAFT.md">mailing-list draft (not sent)</a>.</p>
+  </div>
+</section>
+
+<!-- 13 ECOSYSTEM -->
 <section id="ecosystem">
   <div class="sec-head">
     <div class="kicker">Section · Ecosystem context</div>
