@@ -203,6 +203,13 @@ settlement receipt, and the early-work/HITL record that predates the
 Dec 2026 neuralese warning:
 [ace/PUBLISH-2026-12-12.md](ace/PUBLISH-2026-12-12.md)
 
+## Public discovery and participation — 2026-12-17
+
+[**Dennis M. Christie — ASIN-HHC / CP8 original work and public source archive**](artifacts/dennis-christie-asin-hhc-publication-2026-12-17.md)
+
+- [Public artifact hub entry](https://dbottrader.github.io/asinmcp/artifacts/dennis-christie-asin-hhc-publication-2026-12-17.md)
+- [Original CCD-9 Decode HTML prototype](artifacts/source/prototypes/CCD-9_Decode_791.html)
+
 ## CP8 / ACE original source documents — 2026-12-17
 
 The following source documents are published in full, preserving their filenames and version labels:
