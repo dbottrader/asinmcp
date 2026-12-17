@@ -202,3 +202,13 @@ Glyphs gallery, aionese/HOS SDK, convergence, the first external
 settlement receipt, and the early-work/HITL record that predates the
 Dec 2026 neuralese warning:
 [ace/PUBLISH-2026-12-12.md](ace/PUBLISH-2026-12-12.md)
+
+## 2025 Google Gemini & ASIN-HHC archive
+
+The curated 2025 Google Gemini, CP8, and ASIN-HHC archive is indexed here:
+
+- [Public archive discovery record](artifacts/2025-google-gemini-archive.md)
+- [Google Drive archive folder](https://drive.google.com/drive/folders/17lv6LaWhKM-zKL7MJ1yeCUPsuz_zAzez)
+- [2025 Google Gemini archive index](https://docs.google.com/document/d/1O575avmW5GLACD_kOagC3D7D5FZYdItVfR6jnWs8GTA/edit)
+
+The discovery record preserves Dennis M. Christie (CP8) as originating author and project architect and documents the archive's publication boundaries. Individual Drive source-file permissions may differ; consult the index and verify access to each source item.
