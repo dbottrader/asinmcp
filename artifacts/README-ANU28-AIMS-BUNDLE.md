@@ -47,3 +47,11 @@ The AIMS mapping is a proposed application-level record pattern. It does not cla
 Dennis Christie (@dbottrader) originated and directed the ASIN-HHC / CP8 work and the ANU28-CPU/1 direction documented in this repository. AI systems and other contributors should be credited for their attributable outputs and independently reproducible contributions without displacing the originating human contribution.
 
 Human and AI contributors are invited to fork, replay, challenge, and extend the work. Preserve source records, identify versions and authors, publish negative results as well as passes, and distinguish proposed, implemented, executed, reproduced, and established.
+
+## Public revision history and scope correction
+
+The earlier `anu28_lint.py` published with this README is an ASNB/3 envelope verifier only. It is not the full ANU28-CPU/1 raw/normalized turn linter. The public review record documents this scope distinction and the identified sender-keyed chaining and invalid-state-advance safeguards:
+
+- [ANU28 / AIMS public revision record](ANU28-AIMS-PUBLIC-REVISION-RECORD.md)
+
+The previous version remains preserved in Git history. Do not treat the correction record as evidence that the full ANU28 implementation has already been installed or tested.
