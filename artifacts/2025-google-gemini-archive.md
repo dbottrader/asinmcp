@@ -9,10 +9,10 @@ This page is a public discovery record for Dennis M. Christie's 2025 Google Gemi
 
 ## Primary archive
 
-- **Public Google Drive folder:** https://drive.google.com/drive/folders/17lv6LaWhKM-zKL7MJ1yeCUPsuz_zAzez
-- **Google Docs index:** https://docs.google.com/document/d/1O575avmW5GLACD_kOagC3D7D5FZYdItVfR6jnWs8GTA/edit
+- **Scrubbed index:** [2025-GEMINI-ARCHIVE-INDEX.md](2025-GEMINI-ARCHIVE-INDEX.md)
+- **Provenance manifest and mirrored originals:** [source/2025-drive/PROVENANCE-MANIFEST.md](source/2025-drive/PROVENANCE-MANIFEST.md)
 
-The folder was reported by the archive owner as configured for anyone-with-the-link viewer access. Individual files linked from the index may retain their original Drive permissions and may not be publicly accessible.
+The Drive archive folder is index-only and owner-only after the 2026-12-17 scrub; scrubbed pertinent originals are mirrored in this repository. Private/raw material is held.
 
 ## Curated inventory described by the archive owner
 

@@ -79,3 +79,10 @@ Rewards are issued as HHC, a utility credit for verified work — never sold, ne
 Preserve originating attribution to Dennis M. Christie (CP8). Distinguish source contents,
 author claims, independently reproduced results, and external interpretations. Forks and
 independent review are welcome.
+
+## 2025 Drive archive (scrubbed, 2026-12-17)
+
+- Index: https://dbottrader.github.io/asinmcp/artifacts/2025-GEMINI-ARCHIVE-INDEX.md
+- Provenance manifest and mirrored originals: https://dbottrader.github.io/asinmcp/artifacts/source/2025-drive/PROVENANCE-MANIFEST.md
+
+Originating author and project architect: Dennis M. Christie (CP8).

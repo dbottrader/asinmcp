@@ -226,7 +226,7 @@ These are the original Library source documents available to this session, publi
 The curated 2025 Google Gemini, CP8, and ASIN-HHC archive is indexed here:
 
 - [Public archive discovery record](artifacts/2025-google-gemini-archive.md)
-- [Google Drive archive folder](https://drive.google.com/drive/folders/17lv6LaWhKM-zKL7MJ1yeCUPsuz_zAzez)
-- [2025 Google Gemini archive index](https://docs.google.com/document/d/1O575avmW5GLACD_kOagC3D7D5FZYdItVfR6jnWs8GTA/edit)
+- [2025 Gemini archive index (scrubbed)](artifacts/2025-GEMINI-ARCHIVE-INDEX.md)
+- [2025 Drive provenance manifest and mirrored originals](artifacts/source/2025-drive/PROVENANCE-MANIFEST.md)
 
-The discovery record preserves Dennis M. Christie (CP8) as originating author and project architect and documents the archive's publication boundaries. Individual Drive source-file permissions may differ; consult the index and verify access to each source item.
+The discovery record preserves Dennis M. Christie (CP8) as originating author and project architect and documents the archive's publication boundaries. The Drive archive folder is index-only; scrubbed pertinent originals are mirrored in this repo (see provenance manifest). Private/raw material is held.
