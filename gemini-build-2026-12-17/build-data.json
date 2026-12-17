@@ -1,0 +1,83 @@
+{
+  "attribution": "Originating author and project architect: Dennis M. Christie (CP8).",
+  "audio": {
+    "original_labeled": {
+      "auto_transcript_bound": "Finding aid only; names and glyph terms may be misheard. The audio and its SHA-256 are the record. Read with the corrections in README.md.",
+      "auto_transcript_tool": "faster-whisper base.en int8 VAD, local",
+      "bytes": 2637514,
+      "duration_seconds": 328.68,
+      "sha256": "b1de8efc68c2cd3e907283685f26cc5848a6e218a9c4bc031305b7537961fce1",
+      "url": "https://asin-hhc.org/media/gemini-audio/a8fdf768.mp3"
+    },
+    "updated_main": {
+      "bytes": 2937188,
+      "duration_seconds": 182.24,
+      "script_sha256": "de37abf302121d7a21dacfaaacb901396c23745539431d0bd5df13c19769472f",
+      "sha256": "37b032bfec22e67be114ae88172b1efed08c126bb8e26049ce6502db5846bc26",
+      "url": "https://asin-hhc.org/media/gemini-audio/updated20261217.mp3"
+    }
+  },
+  "base_worker_version": "3.637",
+  "bounds": [
+    "Receipts are unsigned KV registrations, not ledger entries, on-chain records, or settlements.",
+    "Rate limits are per-isolate; KV is eventually consistent; the dashboard ledger is a snapshot.",
+    "Model chat needs a verified backend; no fake chat is shipped.",
+    "NCEA encryption is not shipped as working crypto; ANU-28 remains fixture-scope and a canonical 28 is NOT ESTABLISHED.",
+    "ASNB's 16-hex unkeyed seal is tamper-evident only, not unforgeable, authentication, encryption, or proof of work.",
+    "No compression gain, latent channel, or Hz physics is established. Encoding is not encryption.",
+    "PWA manifest only; no installable-app claim.",
+    "Nothing here invents a customer, pilot, adoption, or outsider result."
+  ],
+  "build_time_verification": {
+    "bound": "Build-time numbers. Check the live site and recompute the ledger for current state. The receipt above is an operator test, not an outsider result.",
+    "head_hash_prefix": "e5ba78fe",
+    "head_seq": 807,
+    "ledger_entries": 807,
+    "ledger_legacy_disclosed": 15,
+    "ledger_linkage_breaks": 0,
+    "ledger_match": 792,
+    "ledger_refusal": 0,
+    "operator_test_receipt": "https://asin-hhc.org/gem-dashboard/api/receipts/9fab97d2e29261b9fcdf3c24d6b4edfd41a9e32061bf391bc1d59cb8d31caae7.json",
+    "quest_004_max_claims": 50,
+    "quest_004_slots_left": 48,
+    "settled_quest_004_claims": 2,
+    "snapshot_exported_at_utc": "2026-12-17T08:15:06Z"
+  },
+  "code": {
+    "backend_excerpt_bound": "Genuine shipped receipt, recompute, audio, and route logic with build-assembler placeholders, plus a header and an async wrapper. Page-wrapping tail, local-path build assembler, and deployment/upload helpers excluded. Not a standalone Worker.",
+    "backend_excerpt_source_lines": "backend.js lines 1-155",
+    "backend_excerpt_source_lines_sha256": "18ea2b8e9dce69c8caae92fd4e2c7cc0cc6996c0dbb6640976f2c2c6f3c41eac",
+    "client_js_sha256": "7f5df550f4e1b95afe6a57d06ca0b56e355d9e239d7b8210d77831c42899a17c"
+  },
+  "date": "2026-12-17",
+  "live": {
+    "evidence": "https://asin-hhc.org/evidence",
+    "evidence_json": "https://asin-hhc.org/evidence.json",
+    "gem_dashboard": "https://asin-hhc.org/gem-dashboard",
+    "gem_dashboard_json": "https://asin-hhc.org/gem-dashboard.json",
+    "gemini_audio": "https://asin-hhc.org/gemini-audio",
+    "gemini_audio_json": "https://asin-hhc.org/gemini-audio.json",
+    "ledger_recompute": "https://asin-hhc.org/gem-dashboard/api/ledger/recompute.json",
+    "manifest": "https://asin-hhc.org/gem-dashboard/manifest.json",
+    "quest_004_check": "POST https://asin-hhc.org/gem-dashboard/api/quest-004/check",
+    "receipt_read": "GET https://asin-hhc.org/gem-dashboard/api/receipts/{id}.json",
+    "receipts_api": "POST https://asin-hhc.org/gem-dashboard/api/receipts",
+    "site": "https://asin-hhc.org/",
+    "verify_api": "POST https://asin-hhc.org/gem-dashboard/api/verify"
+  },
+  "one_body_of_work": "ANU-28, ASNB, aionese, and ASIN-HHC are one body of work by Dennis M. Christie (CP8). ASNB is his verification layer for his own agent-communication work, not an outside production protocol or another creator's system.",
+  "rooms": [
+    "Vault",
+    "Resonance",
+    "Workshop",
+    "Bridge",
+    "Expansion",
+    "Archive"
+  ],
+  "schema": "asin-hhc/gemini-build-distribution/1",
+  "test_vectors": {
+    "binary_key_2025_09_21": "11111101001.1001.10101",
+    "ncea_t0_byte": 213
+  },
+  "worker_version": "3.638"
+}
