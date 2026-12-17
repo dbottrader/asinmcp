@@ -1,0 +1,18 @@
+{
+  "_attribution": "Originating author and project architect: Dennis M. Christie (CP8)",
+  "jsonj_version": "1.0",
+  "artifact_id": "ASIN_Max_Packet_0001",
+  "anchor": {
+    "date_iso": "2025-09-22",
+    "location": "Codex/Vault"
+  },
+  "intention": "Provide counsel with a clean packet to seal legal Bridge for HarmonyOS.",
+  "binary_date_key": "[REDACTED:long_identifier].1001.10110",
+  "signed_by": "CP8",
+  "fingerprint": "sha256:PUBLISH_YOUR_CP8_PUBLIC_FINGERPRINT_HERE",
+  "media": {
+    "business_plan": "HarmonyOS_Living_Business_Plan.md",
+    "questions": "Questions_for_Max.md",
+    "email": "Email_to_Max.txt"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "_attribution": "Originating author and project architect: Dennis M. Christie (CP8).",
+  "name": "ASIN HHC GEM Dashboard",
+  "short_name": "GEMDashboard",
+  "start_url": "/public/index.html",
+  "display": "standalone",
+  "background_color": "#000",
+  "description": "Internal harmonic monitoring dashboard"
+}
