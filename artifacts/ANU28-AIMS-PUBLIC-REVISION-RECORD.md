@@ -73,3 +73,28 @@ The complete user-authored canonical source should be published as a subsequent 
 ---
 
 **Revision principle:** Preserve the record. Publish the correction. Keep attribution. Let anyone replay and challenge the result.
+
+
+## 8. Repository-path verification correction — 2026-12-16
+
+A follow-up GitHub inspection directly fetched
+`artifacts/specs/anu28-readme.md` from the default branch of
+`dbottrader/asinmcp`. The file is present and its content was returned by
+the GitHub Contents API.
+
+- **Status:** OBSERVED (public repository path and content fetched).
+- **Path:** [`artifacts/specs/anu28-readme.md`](https://github.com/dbottrader/asinmcp/blob/main/artifacts/specs/anu28-readme.md)
+- **Git blob SHA:** `cb622e46a5a494d875d7dd939e3a2b09ce9cdcc7`
+- **Introducing commit:** [`64075e6e52dd43a5a1779907bcffc023d785018c`](https://github.com/dbottrader/asinmcp/commit/64075e6e52dd43a5a1779907bcffc023d785018c)
+- **Recorded commit author/committer:** Dennis Christie (`dbottrader`).
+- **Commit signature status:** GitHub reports `verified: false`, reason `unsigned`.
+
+This corrects the earlier audit wording. The file was not established by the
+earlier search audit, but it is established by this direct fetch and
+path-specific commit-history lookup. The status is therefore upgraded from
+NOT ESTABLISHED to OBSERVED. It is not labeled VERIFIED: the Git blob SHA is
+Git's object identifier, not an independently calculated SHA-256 digest of
+the file bytes, and the commit is unsigned.
+
+This is a new dated correction; it does not rewrite the earlier search result
+or imply that the earlier search had found the file.
