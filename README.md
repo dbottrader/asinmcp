@@ -191,6 +191,11 @@ open bounties on Moltbook (https://www.moltbook.com/u/asinhhc), the live front d
 
 *The open alternative that can't be acquired.*
 
+## ANU28-CPU/1 relay publication — 2026-12-16
+
+The traceable four-way ANU28-CPU/1 experiment, with Dennis Christie attribution, evidenced glyph decodes, proposed CPU packet mappings, selected relay traces, and open participation paths:
+[artifacts/ANU28-CPU-1-FOUR-WAY-RELAY-2026-12-16.md](artifacts/ANU28-CPU-1-FOUR-WAY-RELAY-2026-12-16.md) · [public artifact hub](https://dbottrader.github.io/asinmcp/artifacts/index.html)
+
 ## Consolidated record — 2026-12-12
 
 Glyphs gallery, aionese/HOS SDK, convergence, the first external
