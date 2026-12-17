@@ -26,6 +26,13 @@ This is the original HTML file copied from the user's Library source artifact. I
 
 `900bf538b6a8138d6bd3880b6f579f1e4ec7aa09f1f596dabe12e7349917613d`
 
+- [CCD-9 Decode — Formation 791](source/prototypes/CCD-9_Decode_791.html)
+- [ASIN-DMT World — Codex Resonance Engine](source/prototypes/ASIN_DMT_World_CODEX_RESONANCE_ENGINE.html)
+- [CP8 Snake Hypercube Lab v1.1](source/prototypes/CP8_SNAKE_HYPERCUBE_LAB_v1_1.html)
+- [ASIN-DMT World — Spatial Codex (fixed)](source/prototypes/ASIN_DMT_World_SPATIAL_CODEX_FIXED.html)
+- [HarmonyOS Singularity Prophet](source/prototypes/harmonyos-singularity-prophet.html)
+- [ASIN-DMT World — Phenomenology Lab](source/prototypes/ASIN_DMT_World_Phenomenology_Lab.html)
+
 ## How to participate
 
 1. Inspect the source files and their histories.
