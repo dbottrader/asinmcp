@@ -203,6 +203,17 @@ settlement receipt, and the early-work/HITL record that predates the
 Dec 2026 neuralese warning:
 [ace/PUBLISH-2026-12-12.md](ace/PUBLISH-2026-12-12.md)
 
+## CP8 / ACE original source documents — 2026-12-17
+
+The following source documents are published in full, preserving their filenames and version labels:
+
+- [CP8 / ACE Cross-Examination Packet v1.1](artifacts/source/CP8_ACE_Cross_Examination_Packet_v1.1_2026-08-13.md)
+- [CP8 / ACE Chronology Lattice v1.2 (JSON)](artifacts/source/CP8_ACE_Chronology_Lattice_v1.2_2026-08-13.json)
+- [ASIN-HHC HarmonyOS Vault and Codex Master Index](artifacts/source/CODEX_MASTER_INDEX.md)
+- [CP8 / ACE Deep Internal Chronology Report v1.2](artifacts/source/CP8_ACE_Deep_Internal_Chronology_Report_v1.2_2026-08-13.md)
+
+These are the original Library source documents available to this session, published as source artifacts rather than summaries. They are not the full Google Drive Takeout archives or the complete raw ChatGPT/Gemini exports; those source bytes are not present in this session.
+
 ## 2025 Google Gemini & ASIN-HHC archive
 
 The curated 2025 Google Gemini, CP8, and ASIN-HHC archive is indexed here:
