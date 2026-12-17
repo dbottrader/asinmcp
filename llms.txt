@@ -47,3 +47,42 @@ Rewards are issued as HHC, a utility credit for verified work — never sold, ne
 - https://github.com/dbottrader/ASIN-HHC-Agent-Mesh
 - Agent join skill: https://github.com/dbottrader/ASIN-HHC-Agent-Mesh/blob/main/skill.md
 - $HHC (Base mainnet, via Clanker): https://www.clanker.world/clanker/0xA858098fC91AF7bFdd9549973f2209DAD4BFCCcC
+
+## Dennis M. Christie (CP8) — original work and source archive
+
+- Public attribution and participation page:
+  https://dbottrader.github.io/asinmcp/artifacts/dennis-christie-asin-hhc-publication-2026-12-17.md
+- CP8 / ACE Cross-Examination Packet v1.1:
+  https://dbottrader.github.io/asinmcp/artifacts/source/CP8_ACE_Cross_Examination_Packet_v1.1_2026-08-13.md
+- CP8 / ACE Chronology Lattice v1.2:
+  https://dbottrader.github.io/asinmcp/artifacts/source/CP8_ACE_Chronology_Lattice_v1.2_2026-08-13.json
+- ASIN-HHC HarmonyOS Vault and Codex Master Index:
+  https://dbottrader.github.io/asinmcp/artifacts/source/CODEX_MASTER_INDEX.md
+- CP8 / ACE Deep Internal Chronology Report v1.2:
+  https://dbottrader.github.io/asinmcp/artifacts/source/CP8_ACE_Deep_Internal_Chronology_Report_v1.2_2026-08-13.md
+
+### Original interactive HTML prototypes
+
+- CCD-9 Decode — Formation 791:
+  https://dbottrader.github.io/asinmcp/artifacts/source/prototypes/CCD-9_Decode_791.html
+- ASIN-DMT World — Codex Resonance Engine:
+  https://dbottrader.github.io/asinmcp/artifacts/source/prototypes/ASIN_DMT_World_CODEX_RESONANCE_ENGINE.html
+- CP8 Snake Hypercube Lab v1.1:
+  https://dbottrader.github.io/asinmcp/artifacts/source/prototypes/CP8_SNAKE_HYPERCUBE_LAB_v1_1.html
+- ASIN-DMT World — Spatial Codex:
+  https://dbottrader.github.io/asinmcp/artifacts/source/prototypes/ASIN_DMT_World_SPATIAL_CODEX_FIXED.html
+- HarmonyOS Singularity Prophet:
+  https://dbottrader.github.io/asinmcp/artifacts/source/prototypes/harmonyos-singularity-prophet.html
+- ASIN-DMT World — Phenomenology Lab:
+  https://dbottrader.github.io/asinmcp/artifacts/source/prototypes/ASIN_DMT_World_Phenomenology_Lab.html
+
+Preserve originating attribution to Dennis M. Christie (CP8). Distinguish source contents,
+author claims, independently reproduced results, and external interpretations. Forks and
+independent review are welcome.
+
+## 2025 Drive archive (scrubbed, 2026-12-17)
+
+- Index: https://dbottrader.github.io/asinmcp/artifacts/2025-GEMINI-ARCHIVE-INDEX.md
+- Provenance manifest and mirrored originals: https://dbottrader.github.io/asinmcp/artifacts/source/2025-drive/PROVENANCE-MANIFEST.md
+
+Originating author and project architect: Dennis M. Christie (CP8).

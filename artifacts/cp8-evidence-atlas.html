@@ -560,6 +560,37 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding-top:20px}
   <p class="small" style="margin-top:10px">Local source documents (goal files, <span class="mono">asin-hhc-cp8-public-launch/files/</span>): <span class="mono">docs/CP8_CORE_EVIDENCE_MAP_2026-10-07.md</span> · <span class="mono">docs/CP8_REPLAY_GUIDE_2026-10-07.md</span> · <span class="mono">docs/CP8_REPLAY_SPECIMEN_2026-10-07.md</span> · <span class="mono">manifests/cp8-core-index-2026-10-07.json</span> · <span class="mono">manifests/cp8-replay-receipt-2026-10-07.json</span></p>
 </section>
 
+<!-- AIMS / ANU28 public contribution -->
+<section id="aims-s11">
+  <div class="sec-head">
+    <div class="kicker">Section · External implementation mapping · 2026-12-16</div>
+    <h2>ANU28-CPU/1 and AIMS-01 §11</h2>
+    <p>New public implementation artifacts under Dennis Christie's direction: a runnable ASNB/3 vector linter, a CP8 receipt-field mapping to AIMS-01 §11, and exact replay instructions. These are implementation contributions and discussion material, not a claim of IETF endorsement or AIMS conformance.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>CP8 receipt → AIMS-01 §11 mapping</h3>
+      <p>Maps the seven minimum audit-event attributes to a proposed CP8 receipt schema, with identity, delegation, correlation, posture, remediation, and explicit implementation gaps.</p>
+      <p><a href="aims-s11-mapping.md">Read aims-s11-mapping.md</a></p>
+    </div>
+    <div class="card">
+      <h3>Runnable ASNB/3 fixture</h3>
+      <p>Dependency-free Python linter checks the published shared vector (hz 455; seal 9ad3147c7d8accde) and rejects payload/header tampering.</p>
+      <p><a href="../anu28_lint.py">Open anu28_lint.py</a> · <a href="README-ANU28-AIMS-BUNDLE.md">Replay instructions</a></p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:10px">Attribution: Dennis Christie (@dbottrader), originating author and project architect, ASIN-HHC / CP8. The ASNB/3 seal is tamper-evidence only; it is not authentication, encryption, or proof of execution.</p>
+</section>
+
+<section id="anu28-revision-record">
+  <div class="sec-head">
+    <div class="kicker">Section · Public correction history · 2026-12-16</div>
+    <h2>ANU28 / AIMS revision record</h2>
+    <p>Corrections and review findings are preserved as public history. The earlier ASNB/3-only linter remains in Git history; it is not represented as the full ANU28-CPU/1 raw/normalized linter. Sender identity and trusted chain-state advancement are explicitly recorded as implementation requirements.</p>
+    <p><a href="ANU28-AIMS-PUBLIC-REVISION-RECORD.md">Read the public revision record</a></p>
+  </div>
+</section>
+
 <!-- 11 TIMELINE -->
 <section id="timeline">
   <div class="sec-head">
