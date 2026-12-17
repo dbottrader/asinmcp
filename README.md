@@ -31,8 +31,28 @@ held 42 — the check now runs before every publish.)
 core, the lattice, and the geometric index are built and verified (see
 Evidence). The network task economy runs on the ASIN-HHC mesh today with
 internal agents; external settlement is the open frontier, and the mesh
-ledger it runs on is public as a replayable snapshot (seq 1–802) at
+ledger it runs on is public as a replayable snapshot (seq 1–807) at
 https://asin-hhc.org/ledger.
+
+**Rail separation:** test/simulated credits are not money; real settlement is $HHC on Base, reviewed manually after independent replay.
+
+## Verify the live ledger — one command, zero wallet
+
+```bash
+curl -s https://asin-hhc.org/verify.py | python3 -
+```
+
+No wallet, no signup, no keys. The script (`verify.py` in this repo, also
+served at https://asin-hhc.org/verify-demo) fetches the public ledger from
+asin-hhc.org, recomputes every v1 entry hash under the pinned canon,
+checks the full prev_hash linkage back to genesis, verifies the published
+ASNB/3 test vectors, and cross-checks the counts in status.json — then
+prints a deterministic receipt ending in `RESULT: PASS` or `RESULT: FAIL`.
+Run `python3 verify.py --selftest` for the negative control: it flips one
+byte in a fetched entry in memory and the same checks FAIL. Bounds, stated
+in the receipt itself: the ASNB/3 seal is unkeyed tamper-evidence only,
+and the legacy seq 1–15 segment is linkage-checked only (its hashes
+predate the pinned canon; no recompute is claimed for it).
 
 ## In plain English
 
