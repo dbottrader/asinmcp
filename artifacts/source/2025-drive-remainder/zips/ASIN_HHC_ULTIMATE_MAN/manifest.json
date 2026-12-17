@@ -1,0 +1,8 @@
+{
+  "name": "ASIN-HHC Ultimate Man",
+  "short_name": "ASIN-HHC",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0a0e17",
+  "theme_color": "#00d4ff"
+}

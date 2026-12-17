@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANU28 Kaleidoscope</title>
+<style>
+body{margin:0;background:#050913;color:#eaf2ff;font-family:system-ui}
+header{text-align:center;padding:20px}
+canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<header>
+<h2>𓀀 ANU28 Glyph Kaleidoscope</h2>
+<p>Offline visual shell</p>
+</header>
+<canvas id="c"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+function resize(){c.width=innerWidth;c.height=innerHeight}
+window.onresize=resize;resize();
+let t=0;
+function draw(){
+x.clearRect(0,0,c.width,c.height);
+x.translate(c.width/2,c.height/2);
+for(let i=0;i<12;i++){
+x.rotate(Math.PI*2/12);
+x.strokeStyle=`hsla(${(t*40+i*30)%360},100%,70%,.7)`;
+x.beginPath();x.moveTo(0,0);
+x.lineTo(0,c.height/3*Math.sin(t));x.stroke();
+}
+x.setTransform(1,0,0,1,0,0);
+t+=0.01;requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

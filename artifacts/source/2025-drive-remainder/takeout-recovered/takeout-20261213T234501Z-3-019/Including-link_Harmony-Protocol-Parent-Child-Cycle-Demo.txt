@@ -1,0 +1,69 @@
+Originating author and project architect: Dennis M. Christie (CP8).
+Source: Takeout/Drive/Including link__.txt (screened text derivative, 2026-12-17; raw archive held private)
+
+---
+
+"Harmony Protocol â€” Parent/Child Cycle Demo
+
+from dataclasses import dataclass
+
+HARMONY, LATENCY, NEGATIVITY = "harmony", "latency", "negativity"
+
+@dataclass
+class Step:
+    actor: str
+    says: str
+
+def parent_response(mode):
+    if mode == HARMONY:
+        return Step("Dad", "Got it, buddy. Let me finish this task and I'll get your water next.")
+    if mode == LATENCY:
+        return Step("Dad", "...One sec... (gets distracted, forgets, cycle stalls)")
+    if mode == NEGATIVITY:
+        return Step("Dad", "Not now! Stop asking.")
+    return Step("Dad", "...(undefined mode)")
+
+def give_water(mode):
+    if mode == HARMONY:
+        return Step("Dad", "Hereâ€™s your water. Thanks for asking respectfully.")
+    if mode == LATENCY:
+        return Step("System", "No water delivered yet â†’ frustration rises.")
+    if mode == NEGATIVITY:
+        return Step("System", "Connection drops â†’ kid upset, repair needed.")
+    return Step("System", "N/A")
+
+def shoes_instruction():
+    return Step("Dad", "Shoes on, please â€” weâ€™re leaving for school.")
+
+def kid_response_to_shoes(parent_mode):
+    if parent_mode == HARMONY:
+        return Step("Kid", "Okay!")
+    if parent_mode == LATENCY:
+        return Step("Kid", "...(distracted/slow)")
+    if parent_mode == NEGATIVITY:
+        return Step("Kid", "No!")
+    return Step("Kid", "â€¦")
+
+def cycle(parent_mode=HARMONY):
+    log = []
+    log.append(Step("Kid", "Dad, Iâ€™m thirsty."))
+    log.append(parent_response(parent_mode))
+    log.append(give_water(parent_mode))
+    log.append(shoes_instruction())
+    log.append(kid_response_to_shoes(parent_mode))
+
+    if parent_mode == HARMONY:
+        outcome = "Cycle complete â†’ hydrated + shoes on â†’ on time."
+    elif parent_mode == LATENCY:
+        outcome = "Cycle incomplete â†’ water/shoes delayed â†’ risk of late."
+    else:
+        outcome = "Cycle broken â†’ repair needed before leaving."
+
+    log.append(Step("System", outcome))
+    return log
+
+if __name__ == "__main__":
+    for mode in (HARMONY, LATENCY, NEGATIVITY):
+        print(f"\n=== MODE: {mode.upper()} ===")
+        for s in cycle(mode):
+            print(f"{s.actor}: {s.says}")"

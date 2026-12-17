@@ -1,0 +1,21 @@
+/* Originating author and project architect: Dennis M. Christie (CP8). Source: style.css (screened, 2026-12-17) */
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;background:#0f172a;color:#e2e8f0}
+#app{display:flex;min-height:100vh}
+.panel{width:360px;max-width:40vw;background:#111827;padding:16px;border-right:1px solid #1f2937}
+.panel h2{margin:0 0 8px 0}
+#protocol{width:100%;height:220px;background:#0b1220;color:#cbd5e1;border:1px solid #1f2937;border-radius:10px;padding:10px;resize:vertical}
+.config{margin-top:12px}
+.config label{display:block;margin:8px 0;font-size:14px}
+.config input{width:100%;padding:8px;border-radius:8px;border:1px solid #1f2937;background:#0b1220;color:#cbd5e1}
+.config button{margin-top:6px;padding:8px 10px;border-radius:10px;border:0;background:#22c55e;color:#051b10;font-weight:700;cursor:pointer}
+.config .hint{font-size:12px;color:#94a3b8;margin-top:6px}
+.chat{flex:1;display:flex;flex-direction:column}
+.msgs{flex:1;overflow:auto;padding:16px}
+.msg{padding:10px 12px;margin:8px 0;max-width:80%;white-space:pre-wrap;border-radius:12px}
+.msg.user{background:#1d4ed8;color:#e2e8f0;margin-left:auto}
+.msg.assistant{background:#0b1220;border:1px solid #1f2937;color:#cbd5e1;margin-right:auto}
+.input{display:flex;gap:8px;padding:12px;border-top:1px solid #1f2937;background:#0b1324}
+.input input{flex:1;padding:10px 12px;border-radius:12px;border:1px solid #1f2937;background:#0b1220;color:#e2e8f0}
+.input button{padding:10px 16px;border-radius:12px;border:0;background:#22c55e;color:#051b10;font-weight:800;cursor:pointer}
+footer{padding:6px 12px;border-top:1px solid #1f2937;background:#0b1324;color:#94a3b8;text-align:center}
+code{background:#0b1220;padding:2px 6px;border-radius:6px;border:1px solid #1f2937;color:#cbd5e1}

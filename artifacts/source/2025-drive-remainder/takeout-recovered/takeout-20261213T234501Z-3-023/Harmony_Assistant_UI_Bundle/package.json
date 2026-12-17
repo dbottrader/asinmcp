@@ -1,0 +1,13 @@
+{
+  "_attribution": "Originating author and project architect: Dennis M. Christie (CP8).",
+  "_source": "harmony_assistant_ui/package.json",
+  "name": "harmony-assistant-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "node-fetch": "^3.3.2"
+  }
+}

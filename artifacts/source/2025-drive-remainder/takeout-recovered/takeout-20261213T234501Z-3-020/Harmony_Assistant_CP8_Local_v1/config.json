@@ -1,0 +1,9 @@
+{
+  "_attribution": "Originating author and project architect: Dennis M. Christie (CP8).",
+  "_source": "config.json",
+  "backend": "ollama",
+  "url": "http://localhost:11434",
+  "model": "phi3:mini",
+  "title": "Harmony Assistant \u2014 CP8",
+  "protocol_readonly": true
+}

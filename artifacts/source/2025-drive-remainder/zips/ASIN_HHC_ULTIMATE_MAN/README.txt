@@ -1,0 +1,1 @@
+Unzip → open index.html → optional Add to Home Screen

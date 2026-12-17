@@ -1,0 +1,65 @@
+Originating author and project architect: Dennis M. Christie (CP8).
+Source: Takeout/Drive/phase2_harmonic_node_playbook.txt (screened text derivative, 2026-12-17; raw archive held private)
+
+---
+
+PHASE 2 — HARMONIC NODE PLAYBOOK (Printable Notes)
+
+Purpose: build the loop from seed → machines → live demo, no head-butting.
+
+SECTIONS (Dennis fills in his details; Ace reviews and refines):
+
+1) HUMAN NODES
+- Dennis — roles today / this week:
+- James — roles today / this week:
+- Others (if any):
+
+2) LEGAL/GUARDRAILS
+- NDA signed (Y/N): 
+- Contributor Assignment included (Y/N): 
+- What not to share (keys, seeds, creds): 
+
+3) CODE & REPO
+- Private repo URL:
+- Current README claim (ownership/provenance) — paste here:
+- First milestones (checklist):
+
+4) MINERS (GPU RIGS)
+- Rig names / GPU models / status:
+- Target endpoint (testnet/mainnet):
+- 24-hr soak test plan & metrics:
+
+5) CHAIN & WALLET
+- HHC testnet status:
+- Wallet/credits demo plan:
+- Mock order flow (step-by-step):
+
+6) HHD DELIVERIES
+- Demo order script:
+- Who plays customer/driver in demo:
+- Redemption flow (credits → delivery):
+
+7) SHOPS / BACKERS
+- Target shop list (5):
+- Pilot offer (2–4 weeks) details:
+- LOI template / contact info:
+
+8) MONITORING & LOGS
+- Daily log fields (uptime, tx/day, credits, outreach notes):
+- Where stored in Codex:
+- Alert thresholds:
+
+9) CODEx / MUSHMOUTH
+- Entry tags for today:
+- Images/attachments to save:
+- Decisions made (one-liners):
+
+10) RISKS & NEXT ACTIONS
+- Top 3 risks (today):
+- Next 3 actions (today):
+- Next 3 actions (this week):
+
+SIGN-OFF
+- “There is no division <> get aligned <light>”
+- Dennis signature:
+- Date:

@@ -1,0 +1,233 @@
+<!-- Originating author and project architect: Dennis M. Christie (CP8). Source: Takeout/Drive/harmony_temple_lite.html (screened, 2026-12-17) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>ASIN • Harmony Temple — Temple Lite</title>
+<style>
+  :root{
+    --fg:#fff;
+    --glass:rgba(255,255,255,.08);
+    --line:rgba(255,255,255,.18);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%; margin:0; background:radial-gradient(1200px 800px at 50% 30%, #101020 0%, #000 60%); color:var(--fg); font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Arial,sans-serif; overflow:hidden}
+  .hud{position:fixed; top:12px; left:50%; transform:translateX(-50%); display:flex; gap:.5rem; align-items:center; padding:.5rem .75rem; background:var(--glass); border:1px solid var(--line); border-radius:999px; backdrop-filter:blur(10px); font-weight:600; letter-spacing:.04em}
+  .hud small{opacity:.75; font-weight:500}
+  .stage{position:fixed; bottom:12px; left:50%; transform:translateX(-50%); display:flex; gap:.5rem;}
+  .btn{border:1px solid var(--line); background:var(--glass); color:var(--fg); padding:.6rem .9rem; border-radius:999px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:.8rem; backdrop-filter:blur(10px); opacity:.5}
+  .btn.unlocked{opacity:1; box-shadow:0 0 0 0 rgba(255,255,255,.35); animation:pulse 2s ease-in-out infinite}
+  .btn:active{transform:translateY(1px)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}70%{box-shadow:0 0 0 22px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+  .panel{position:fixed; inset:auto 12px 70px 12px; display:none; padding:1rem; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,0.10), rgba(0,0,0,0.2)); border-radius:16px; backdrop-filter:blur(10px)}
+  .panel.show{display:block}
+  .panel h3{margin:.2rem 0 .4rem;font-size:1rem}
+  .panel p{margin:.25rem 0; opacity:.85; font-size:.9rem; line-height:1.35}
+  .row{display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin-top:.4rem}
+  .chip{padding:.35rem .6rem; border-radius:999px; background:var(--glass); border:1px solid var(--line); font-size:.75rem}
+  .copy{cursor:pointer; user-select:none}
+  .toast{position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); padding:.7rem 1rem; border-radius:10px; border:1px solid var(--line); background:rgba(0,0,0,.7); backdrop-filter:blur(8px); display:none}
+  canvas{display:block; width:100vw; height:100vh}
+  .footer{position:fixed; right:12px; top:12px; display:flex; gap:.4rem}
+  .pill{padding:.35rem .6rem; border:1px solid var(--line); border-radius:999px; background:var(--glass); font-size:.75rem; opacity:.85}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="hud" id="hud">
+  Energy: <span id="energy">0</span> <small>• tap to weave</small>
+</div>
+
+<div class="footer">
+  <div class="pill">432 Hz</div>
+  <div class="pill">Seed of Life</div>
+  <div class="pill">Trinity Node</div>
+</div>
+
+<div class="stage">
+  <button class="btn" id="vaultBtn">Vault</button>
+  <button class="btn" id="showroomBtn">Showroom</button>
+  <button class="btn" id="broadcastBtn">Broadcast</button>
+</div>
+
+<div class="panel" id="vaultPanel">
+  <h3>🔒 Vault — Heart’s Plate</h3>
+  <p>Creator frequency engaged. Keep the weave intact: <em>Form • Frequency • Function • Message</em>.</p>
+  <div class="row">
+    <span class="chip">Flower of Life</span>
+    <span class="chip">JSONJ‑Ready</span>
+    <span class="chip">Love & Light</span>
+  </div>
+</div>
+
+<div class="panel" id="showroomPanel">
+  <h3>✨ Showroom — Holographic Card</h3>
+  <p>Share the visible thread. Let them play, feel, and smile.</p>
+  <div class="row">
+    <span class="chip">Mystery</span><span class="chip">Play</span><span class="chip">Hook</span>
+  </div>
+</div>
+
+<div class="panel" id="broadcastPanel">
+  <h3>📡 Broadcast — Support the Weave</h3>
+  <p class="row" style="align-items:center;">
+    <span class="chip">BTC</span>
+    <span id="addr" class="chip copy" title="Copy">3QjY3DCNDjivBpAx8dQtG6nCvcaVN2g661</span>
+    <span id="addrCopy" class="chip copy" title="Copy">Copy</span>
+  </p>
+  <p style="opacity:.75;font-size:.8rem">All gifts feed the Harmony Network and community builds.</p>
+</div>
+
+<div class="toast" id="toast">Copied ✔</div>
+
+<script>
+// ────────────────────────────────────────────────────────────────────────────────
+// Canvas setup
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+function resize(){
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  canvas.width = Math.floor(innerWidth * dpr);
+  canvas.height = Math.floor(innerHeight * dpr);
+  canvas.style.width = innerWidth + 'px';
+  canvas.style.height = innerHeight + 'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener('resize', resize, {passive:true}); resize();
+
+// ────────────────────────────────────────────────────────────────────────────────
+// State
+let energy = Number(localStorage.getItem('hrm_energy')||0);
+let angle = 0;
+let lastTap = 0;
+const energyEl = document.getElementById('energy'); energyEl.textContent = energy;
+
+// Unlock thresholds
+const T_VAULT = 10, T_SHOW = 30, T_CAST = 60;
+
+// Buttons & Panels
+const vaultBtn = document.getElementById('vaultBtn');
+const showroomBtn = document.getElementById('showroomBtn');
+const broadcastBtn = document.getElementById('broadcastBtn');
+const vaultPanel = document.getElementById('vaultPanel');
+const showroomPanel = document.getElementById('showroomPanel');
+const broadcastPanel = document.getElementById('broadcastPanel');
+const toast = document.getElementById('toast');
+
+function updateUnlocks(){
+  vaultBtn.classList.toggle('unlocked', energy >= T_VAULT);
+  showroomBtn.classList.toggle('unlocked', energy >= T_SHOW);
+  broadcastBtn.classList.toggle('unlocked', energy >= T_CAST);
+}
+updateUnlocks();
+
+// Copy BTC address
+const addrText = document.getElementById('addr').innerText;
+document.getElementById('addrCopy').onclick = async ()=>{
+  try{ await navigator.clipboard.writeText(addrText); }catch(e){}
+  toast.style.display='block'; setTimeout(()=>toast.style.display='none', 900);
+}
+
+// ────────────────────────────────────────────────────────────────────────────────
+// Flower of Life background
+function drawFlower(){
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+  const r = 28, step = r*2.14; // slight overlap
+  for (let x = -r; x < innerWidth + r; x += step){
+    for (let y = -r; y < innerHeight + r; y += step){
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+// Triangle
+function drawTriangle(){
+  ctx.save();
+  ctx.translate(innerWidth/2, innerHeight/2);
+  ctx.rotate(angle);
+  const hue = (energy*8)%360;
+  ctx.strokeStyle = `hsl(${hue},100%,60%)`;
+  ctx.lineWidth = 3;
+
+  ctx.beginPath();
+  ctx.moveTo(0, -110);
+  ctx.lineTo(95, 55);
+  ctx.lineTo(-95, 55);
+  ctx.closePath();
+  ctx.stroke();
+
+  // inner dot
+  ctx.beginPath(); ctx.fillStyle='#fff'; ctx.arc(0, 10, 2.4, 0, Math.PI*2); ctx.fill();
+
+  // breathing halo
+  ctx.globalAlpha = .25 + .25*Math.sin(performance.now()/800);
+  ctx.beginPath(); ctx.arc(0,0, 150, 0, Math.PI*2); ctx.stroke();
+  ctx.restore();
+}
+
+// ────────────────────────────────────────────────────────────────────────────────
+// Sound (432 Hz base)
+let audioCtx=null, osc=null, gain=null;
+function ping(){
+  try{
+    if(!audioCtx){
+      audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+      osc = audioCtx.createOscillator(); gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.connect(gain); gain.connect(audioCtx.destination);
+      gain.gain.value = 0; osc.start();
+    }
+    const f = 432 + (energy%24)*6; // gentle rise
+    osc.frequency.setTargetAtTime(f, audioCtx.currentTime, .01);
+    gain.gain.cancelScheduledValues(audioCtx.currentTime);
+    gain.gain.setValueAtTime(.0001, audioCtx.currentTime);
+    gain.gain.linearRampToValueAtTime(.08, audioCtx.currentTime+.02);
+    gain.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime+.25);
+  }catch(e){/* mobile autoplay policies might block until first tap */}
+}
+
+// ────────────────────────────────────────────────────────────────────────────────
+// Interaction
+function addEnergy(n=1){
+  energy += n;
+  energyEl.textContent = energy;
+  localStorage.setItem('hrm_energy', energy);
+  updateUnlocks();
+  ping();
+}
+canvas.addEventListener('pointerdown', (e)=>{
+  const now = performance.now();
+  // double-tap bonus
+  if(now - lastTap < 280) addEnergy(2); else addEnergy(1);
+  lastTap = now;
+});
+
+// Open panels only when unlocked
+function hook(btn, panel, threshold){
+  btn.addEventListener('click', ()=>{
+    if(energy < threshold) return;
+    const showing = panel.classList.contains('show');
+    [vaultPanel, showroomPanel, broadcastPanel].forEach(p=>p.classList.remove('show'));
+    if(!showing) panel.classList.add('show');
+  });
+}
+hook(vaultBtn, vaultPanel, T_VAULT);
+hook(showroomBtn, showroomPanel, T_SHOW);
+hook(broadcastBtn, broadcastPanel, T_CAST);
+
+// ────────────────────────────────────────────────────────────────────────────────
+// Loop
+function loop(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  drawFlower();
+  drawTriangle();
+  angle += 0.01 + Math.min(0.003*energy, .05);
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
