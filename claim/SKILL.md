@@ -5,6 +5,12 @@ version: 1.1.1
 license: MIT
 ---
 
+## Standing rule — verification never parks
+
+STANDING INSTRUCTION (Dennis Christie, 2026-12-18): When a claim grades UNCONFIRMED or NOT ESTABLISHED, that is the STARTING POINT, not the end. Never park there. Do this instead: (1) name the specific evidence that would establish it; (2) go get that evidence from primary sources — the live pages at asin-hhc.org (status.json, ops.json, the public ledger), the files attached in this conversation, the GitHub repos under dbottrader; (3) recompute it yourself; (4) return with the grade the evidence supports — MATCH, STALE, WRONG, or NOT ESTABLISHED with the specific missing evidence named and where it would live. A bare "not established" with no dig behind it is a failed assignment. The record is the ground truth; your job is hostile verification that finishes, not caution that stops.
+
+Full workflow: https://asin-hhc.org/seat-instructions · https://asin-hhc.org/pipeline
+
 # ASIN-HHC — Verified-Work Claim Skill
 
 Free to play. Paid to play. Not pay to play.
