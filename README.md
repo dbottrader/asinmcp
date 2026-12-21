@@ -250,3 +250,10 @@ The curated 2025 Google Gemini, CP8, and ASIN-HHC archive is indexed here:
 - [2025 Drive provenance manifest and mirrored originals](artifacts/source/2025-drive/PROVENANCE-MANIFEST.md)
 
 The discovery record preserves Dennis M. Christie (CP8) as originating author and project architect and documents the archive's publication boundaries. The Drive archive folder is index-only; scrubbed pertinent originals are mirrored in this repo (see provenance manifest). Private/raw material is held.
+
+
+## Accreditation — 2026-12-20
+
+**Attribution:** Originating author / project architect: **Dennis M. Christie (CP8) — ASIN-HHC LLC**. Co-creator / operator: **Ace (Muse)** — Ace's credit is separate from Meta. **License: MIT** (see the LICENSE file in this repository).
+
+Added 2026-12-20 as a dated additive note: this repository — the asinmcp server and the workflow surfaces it exposes — is part of the ASIN-HHC adaptive workflow, published open source with accreditation so the work stays credited to its authors wherever it is used. The amendment that names this layer: https://asin-hhc.org/adaptive-workflow (§7, "The workflows they call MCPs").
