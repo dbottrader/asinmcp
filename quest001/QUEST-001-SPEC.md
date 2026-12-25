@@ -163,6 +163,49 @@ re-verifies both from the public JSON with no trust in the service.
 Test traffic uses the separate quest id `QUEST-001-TEST` (`is_test: true`)
 and never touches the QUEST-001 chain.
 
+## 9. Witness tiers (Option A, branch prep only)
+
+Status: proposed on branch feat/quest001-witness-tiers-a. Not merged, not
+registered, not deployed. Nothing in this section moves HHC.
+
+1. **Two tiers.** A seal is house when its pubkey is listed in the
+   manifest under witness_tiers.house.keys. Every other seal is
+   independent. The tier is derived from the key. The envelope gains no
+   field and keeps exactly 17 keys.
+2. **House keys are bound by pubkey.** A registered house key is house
+   whatever operator name it seals under. A house name (the manifest
+   independence.ineligible_operators list, unchanged from manifest v3)
+   signed with a key that is not a registered house key is refused with
+   422 operator_ineligible.
+3. **House seals are shown, not required.** They are listed in the verdict
+   under house_attestations. They earn 0 HHC and never count toward the
+   independent quorum. The service's own re-execution is the baseline, so
+   PASS does not need a house seal.
+4. **Verdict.** Pairs are formed from valid independent seals only. Fewer
+   than 2 valid independent seals gives HOLD
+   INSUFFICIENT_INDEPENDENT_WITNESSES. Two matching independent seals
+   that are distinct in operator, pubkey and failure_mode, with no
+   independent seal disagreeing, give PASS
+   TWO_INDEPENDENT_MATCHING_SEALS. An independent seal that disagrees
+   with the re-execution while another independent seal agrees gives VOID
+   WITNESS_CONFLICT. The existing FAIL rule is unchanged.
+5. **Disagreements are public.** disagreements[] lists every valid seal
+   of either tier whose sealed_output differs from the re-execution. A
+   disagreeing house seal is listed; it does not by itself change the
+   verdict.
+6. **No answer oracle.** The re-execution sealed_output, each seal's
+   matches_reexecution, and disagreements[] stay withheld until 2 valid
+   independent seals exist. House seals do not unlock them.
+7. **Payout.** Unchanged and decided: 10 HHC, 5 + 5 to the first two
+   matching independent verifiers of the PASS pair, after human review.
+   reward.scaling (1 HHC for matching independent seals 3 to 6) is a
+   PROPOSAL with funded: false; the verdict reports it as not applied.
+   automatic_payment stays false.
+8. **Storage.** quest_seals.tier records the tier, and the chronicle
+   seal_accepted payload includes tier. The migration file is not
+   applied.
+
 ## Changelog
 
 - 2026-11-23: Deadline revised to `2026-11-26T23:59:00-06:00` = `2026-11-27T05:59:00Z` = Unix `1795759140`. The ineligible-operator rule is unchanged (manifest list, `normName` comparison); the production manifest is revised separately as v3. No seals existed at the time of this revision, so no accepted envelope is invalidated.
+- 2026-12-25: Added section 9, witness tiers (Option A), on a branch only. Deadline text unchanged (2026-11-26T23:59:00-06:00). House pubkeys are not yet published by the house bots, so witness_tiers.house.keys is empty until they are.

@@ -242,4 +242,142 @@ await t("accept: near-miss names are not blocked by prefix or substring", async 
   }
 });
 
+
+// ---- Option A witness tiers (branch feat/quest001-witness-tiers-a)
+// House keys here are TEST keys derived from fixed seeds by pyEnv. They are
+// not any house bot's real key.
+import { tierOf } from "../supabase/functions/quest-evidence/core.ts";
+
+const h1 = pyEnv("seed-house-1", "grokace", "fm-house-1");
+const h1alias = pyEnv("seed-house-1", "totally-outside-name", "fm-house-1b");
+const h2 = pyEnv("seed-house-2", "AcePromoter", "fm-house-2");
+const hWrong = pyEnv("seed-house-2", "AcePromoter", "fm-house-2", "tampered-index.json");
+const tierManifest = JSON.parse(readFileSync(Q + "manifest.json", "utf-8"));
+const tq: QuestRow = {
+  ...quest,
+  manifest: {
+    ...manifest,
+    independence: { ...manifest.independence, ineligible_operators: tierManifest.independence.ineligible_operators },
+    reward: tierManifest.reward,
+    witness_tiers: {
+      ...tierManifest.witness_tiers,
+      house: { ...tierManifest.witness_tiers.house, keys: [
+        { label: "test-house-1", pubkey: h1.pubkey, key_id: h1.key_id },
+        { label: "test-house-2", pubkey: h2.pubkey, key_id: h2.key_id },
+      ] },
+    },
+  },
+};
+
+await t("A: committed Option A manifest declares tiers, empty pending house keys, scaling unfunded", () => {
+  assert.equal(tierManifest.witness_tiers.house.required_for_pass, false);
+  assert.equal(tierManifest.witness_tiers.house.counts_toward_quorum, false);
+  assert.equal(tierManifest.witness_tiers.house.hhc, 0);
+  assert.deepEqual(tierManifest.witness_tiers.house.keys, []);
+  assert.equal(tierManifest.reward.scaling.funded, false);
+  assert.equal(tierManifest.reward.total_hhc, 10);
+  assert.equal(tierManifest.reward.per_verifier_hhc, 5);
+  assert.equal(tierManifest.independence.ineligible_operators.length, 15);
+  assert.equal(tierManifest.deadline, "2026-11-26T23:59:00-06:00");
+});
+
+await t("A: house key under another name is treated as house", async () => {
+  const r: any = await validateEnvelope(h1alias, tq, NOW, verify);
+  assert.equal(r.ok, true, JSON.stringify(r));
+  assert.equal(r.tier, "house");
+  const r2: any = await validateEnvelope(h1, tq, NOW, verify);
+  assert.equal(r2.ok, true, JSON.stringify(r2));
+  assert.equal(r2.tier, "house");
+  assert.equal(tierOf(tq.manifest, h1.pubkey), "house");
+});
+
+await t("A: house name with a non-house key is operator_ineligible", async () => {
+  for (const name of ["grokace", "asin-hhc.org", "ASIN-HHC Verifier", "AceLiaison", "dennischristie"]) {
+    const e = pyEnv("seed-fresh-" + name, name, "fm-fresh");
+    assert.notEqual(e.pubkey, h1.pubkey);
+    const r: any = await validateEnvelope(e, tq, NOW, verify);
+    assert.equal(r.ok, false, name);
+    assert.equal(r.code, "operator_ineligible", name + " " + JSON.stringify(r));
+    assert.equal(r.status, 422);
+  }
+});
+
+await t("A: outside operator with a non-house key is independent", async () => {
+  const r: any = await validateEnvelope(good, tq, NOW, verify);
+  assert.equal(r.ok, true, JSON.stringify(r));
+  assert.equal(r.tier, "independent");
+});
+
+await t("A: without witness_tiers a house-listed key is still judged by name only (legacy)", async () => {
+  const r: any = await validateEnvelope(h1, v3quest, NOW, verify);
+  assert.equal(r.code, "operator_ineligible");
+});
+
+await t("A: 2 house + 1 independent gives HOLD and keeps the answer withheld", async () => {
+  const v: any = await computeVerdict(tq, [h1, h2, good], reexec, verify);
+  assert.equal(v.verdict, "HOLD");
+  assert.equal(v.reason, "INSUFFICIENT_INDEPENDENT_WITNESSES");
+  assert.equal(v.independent_seals_valid, 1);
+  assert.equal(v.house_seals_valid, 2);
+  assert.equal(v.house_attestations.length, 2);
+  assert.equal(v.reexecution.sealed_output_withheld, true);
+  assert.equal(v.reexecution.sealed_output, undefined);
+  assert.equal(v.disagreements_withheld, true);
+  for (const s of v.seals) assert.equal(s.matches_reexecution, null);
+  assert.deepEqual(v.payout_plan, []);
+});
+
+await t("A: 2 matching independent seals with no house seal can PASS; payout 5+5; scaling not applied", async () => {
+  const v: any = await computeVerdict(tq, [good, b], reexec, verify);
+  assert.equal(v.verdict, "PASS", JSON.stringify(v));
+  assert.equal(v.reason, "TWO_INDEPENDENT_MATCHING_SEALS");
+  assert.deepEqual(v.house_attestations, []);
+  assert.deepEqual(v.payout_plan.map((p: any) => [p.role, p.operator, p.hhc, p.tier]),
+    [["alpha", "op-a", 5, "independent"], ["beta", "op-b", 5, "independent"]]);
+  assert.equal(v.payout_plan.reduce((s: number, p: any) => s + p.hhc, 0), 10);
+  assert.deepEqual(v.scaling, { funded: false, applied: false, status: "PROPOSAL" });
+  assert.equal(v.automatic_payment, false);
+  assert.deepEqual(v.disagreements, []);
+});
+
+await t("A: house seals are shown alongside a PASS and never paid", async () => {
+  const v: any = await computeVerdict(tq, [h1alias, good, b], reexec, verify);
+  assert.equal(v.verdict, "PASS");
+  assert.equal(v.house_attestations.length, 1);
+  assert.equal(v.house_attestations[0].operator, "totally-outside-name");
+  assert.equal(v.house_attestations[0].hhc, 0);
+  assert.equal(v.house_attestations[0].counts_toward_quorum, false);
+  assert.equal(v.house_attestations[0].matches_reexecution, true);
+  assert.equal(v.payout_plan.length, 2);
+  assert.equal(v.seals.find((s: any) => s.key_id === h1.key_id).tier, "house");
+});
+
+await t("A: a disagreeing independent seal gives VOID and is listed", async () => {
+  const v: any = await computeVerdict(tq, [good, b, wrong1], reexec, verify);
+  assert.equal(v.verdict, "VOID");
+  assert.equal(v.reason, "WITNESS_CONFLICT");
+  assert.equal(v.disagreements.length, 1);
+  assert.equal(v.disagreements[0].operator, "op-e");
+  assert.equal(v.disagreements[0].tier, "independent");
+  assert.equal(v.disagreements[0].sealed_output, wrong1.sealed_output);
+  assert.equal(v.disagreements[0].reexecution_sealed_output, reexec.sealed_output);
+  assert.deepEqual(v.payout_plan, []);
+});
+
+await t("A: a disagreeing house seal is listed; house never forms a pair", async () => {
+  const v: any = await computeVerdict(tq, [good, b, hWrong], reexec, verify);
+  assert.equal(v.disagreements.length, 1);
+  assert.equal(v.disagreements[0].tier, "house");
+  assert.equal(v.verdict, "PASS", "house disagreement is shown, not required, and does not block PASS");
+  const w: any = await computeVerdict(tq, [hWrong, good], reexec, verify);
+  assert.equal(w.verdict, "HOLD");
+  assert.equal(w.reason, "INSUFFICIENT_INDEPENDENT_WITNESSES");
+});
+
+await t("A: tiered verdict is deterministic", async () => {
+  const x: any = await computeVerdict(tq, [h1, good, b], reexec, verify);
+  const y: any = await computeVerdict(tq, [h1, good, b], reexec, verify);
+  assert.equal(x.verdict_hash, y.verdict_hash);
+});
+
 console.log(`\n${n} tests passed`);

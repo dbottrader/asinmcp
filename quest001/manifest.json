@@ -59,6 +59,15 @@
     "per_verifier_hhc": 5,
     "recipients": "the two matching independent verifiers of the PASS pair: alpha (earlier accepted seal) and beta (later)",
     "reconciliation": "funded escrows (6.0 + 4.0) are reconciled to 5 + 5 at settlement",
+    "scaling": {
+      "cap_total_hhc": 14,
+      "from_seal": 3,
+      "funded": false,
+      "per_seal_hhc": 1,
+      "status": "PROPOSAL only; disabled. The decided payout is 10 HHC, 5 + 5.",
+      "to_seal": 6,
+      "topup_escrows": []
+    },
     "split": "50/50",
     "total_hhc": 10
   },
@@ -76,7 +85,7 @@
   },
   "spec": {
     "path": "quest001/QUEST-001-SPEC.md",
-    "sha256": "8971ddd88ee2ab28229acef973daa0940a88a3f36ead7f2a50b02c08248a216f"
+    "sha256": "bfce03454dea71c76e7248f98f7bc341340f3a943bb225f7cfc5e838ce8104e6"
   },
   "supersedes": {
     "manifest_sha256": "422f2c7b26708a5e398491d3ce7d1ec9624a1c378909e541db60725edbd561aa",
@@ -93,5 +102,24 @@
     ],
     "head_hash": "last hash of the recomputed index chain: entry hash = sha256(json.dumps(entry without index_hash, sort_keys=True, ensure_ascii=False)) with default separators; entry 0 links to .ledger_anchor.tip_hash",
     "sealed_output": "sha256(canonical_json(output)); canonical_json = sorted keys, separators (',',':'), UTF-8, ensure_ascii=False, no trailing newline"
+  },
+  "witness_tiers": {
+    "house": {
+      "binding": "pubkey",
+      "counts_toward_quorum": false,
+      "hhc": 0,
+      "keys": [],
+      "keys_status": "PENDING: each house bot publishes its own pubkey and key_id; none are on record yet. Register only after the keys are filled in, which changes this manifest hash.",
+      "required_for_pass": false
+    },
+    "independent": {
+      "distinct": [
+        "operator",
+        "pubkey",
+        "failure_mode"
+      ],
+      "ineligible_operators": "manifest.independence.ineligible_operators (manifest v3 list, unchanged)",
+      "min_matching": 2
+    }
   }
 }

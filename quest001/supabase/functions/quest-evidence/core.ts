@@ -135,7 +135,37 @@ export interface QuestRow {
 }
 
 export interface Rejection { ok: false; status: number; code: string; detail: string }
-export interface Acceptance { ok: true; env: any; operator_norm: string; failure_mode_norm: string }
+export interface Acceptance { ok: true; env: any; operator_norm: string; failure_mode_norm: string; tier: Tier }
+
+// ---------------------------------------------------------------- tiers
+// Witness tiers (Option A). The tier is derived from the envelope pubkey and
+// the manifest's witness_tiers.house.keys list. There is no envelope field for
+// it, so the 17-key envelope schema is unchanged. A manifest without
+// witness_tiers keeps the pre-tier behaviour exactly.
+export type Tier = "house" | "independent";
+
+export function tiersEnabled(manifest: any): boolean {
+  const wt = manifest?.witness_tiers;
+  return wt !== null && typeof wt === "object" && !Array.isArray(wt);
+}
+
+export function housePubkeys(manifest: any): Set<string> {
+  const keys = manifest?.witness_tiers?.house?.keys;
+  const out = new Set<string>();
+  if (Array.isArray(keys)) {
+    for (const k of keys) {
+      const pk = typeof k === "string" ? k : k?.pubkey;
+      if (isHex(pk, 64)) out.add(pk);
+    }
+  }
+  return out;
+}
+
+/** Tier of a pubkey under a manifest. Always "independent" when tiers are off. */
+export function tierOf(manifest: any, pubkey: unknown): Tier {
+  return tiersEnabled(manifest) && typeof pubkey === "string" && housePubkeys(manifest).has(pubkey)
+    ? "house" : "independent";
+}
 
 const rej = (status: number, code: string, detail: string): Rejection => ({ ok: false, status, code, detail });
 
@@ -193,8 +223,13 @@ export async function validateEnvelope(
   if (expires > deadline) return rej(422, "bad_window", "expires_at is after the quest deadline");
 
   const opNorm = normName(env.operator);
-  const inel: string[] = (quest.manifest?.independence?.ineligible_operators ?? []).map(normName);
-  if (!opNorm || inel.includes(opNorm)) return rej(422, "operator_ineligible", "coordinator/publisher operators cannot witness this quest");
+  // A registered house pubkey is always house, whatever name it seals under.
+  // House seals are shown, earn 0 HHC and never count toward the independent quorum.
+  const tier: Tier = tierOf(quest.manifest, env.pubkey);
+  if (tier !== "house") {
+    const inel: string[] = (quest.manifest?.independence?.ineligible_operators ?? []).map(normName);
+    if (!opNorm || inel.includes(opNorm)) return rej(422, "operator_ineligible", "coordinator/publisher operators cannot witness this quest");
+  }
 
   if (!(await verify(env.pubkey, utf8(env.sealed_output), env.signature))) return rej(422, "bad_signature", "signature does not verify over the sealed_output hex string");
   const signed: Record<string, unknown> = {};
@@ -203,7 +238,7 @@ export async function validateEnvelope(
   try { signedBytes = utf8(canonicalJson(signed)); } catch (e) { return rej(422, "bad_envelope", String(e)); }
   if (!(await verify(env.pubkey, signedBytes, env.envelope_signature))) return rej(422, "bad_signature", "envelope_signature does not verify over canonical_json(signed fields)");
 
-  return { ok: true, env, operator_norm: opNorm, failure_mode_norm: env.failure_mode.trim().toLowerCase().replace(/\s+/g, " ") };
+  return { ok: true, env, operator_norm: opNorm, failure_mode_norm: env.failure_mode.trim().toLowerCase().replace(/\s+/g, " "), tier };
 }
 
 // ---------------------------------------------------------------- chronicle
@@ -234,6 +269,7 @@ export interface Reexec { ok: boolean; reason?: string; claim_sha256?: string; s
 /** Deterministic verdict over stored envelopes (in chronicle order) and the
  * service's own re-execution of the claim. Never pays. */
 export async function computeVerdict(quest: QuestRow, envelopes: any[], reexec: Reexec, verify: Verify) {
+  if (tiersEnabled(quest.manifest)) return await computeTieredVerdict(quest, envelopes, reexec, verify);
   const per: any[] = [];
   const valid: any[] = [];
   for (const env of envelopes) {
@@ -299,6 +335,116 @@ export async function computeVerdict(quest: QuestRow, envelopes: any[], reexec: 
     seals_valid: valid.length,
     seals: per,
     payout_plan,
+    settlement_state: SETTLEMENT_STATE,
+    automatic_payment: false,
+  };
+  return { ...body, verdict_hash: await seal(body) };
+}
+
+/** Verdict for a manifest that declares witness_tiers (Option A).
+ *
+ * - Tier comes from the pubkey (witness_tiers.house.keys), never from a field.
+ * - Pairs (PASS / VOID / FAIL) are formed from valid INDEPENDENT seals only.
+ *   House seals are listed in house_attestations, earn 0 HHC and never count
+ *   toward the independent quorum.
+ * - House seals are shown but NOT required: the service's own re-execution is
+ *   the baseline, so two matching independent seals PASS with no house seal.
+ * - The expected answer stays withheld until 2 valid independent seals exist,
+ *   so house seals cannot unlock it.
+ * - disagreements[] lists every valid seal, of either tier, whose sealed_output
+ *   differs from the re-execution. It is withheld under the same rule.
+ * - An independent seal that disagrees with the re-execution while another
+ *   independent seal agrees makes the verdict VOID (as before). A disagreeing
+ *   house seal is listed and does not by itself change the verdict.
+ * - payout_plan is the decided floor only: 5 + 5 HHC to the PASS pair.
+ *   reward.scaling (seals 3-6) is a proposal and is never paid here.
+ */
+async function computeTieredVerdict(quest: QuestRow, envelopes: any[], reexec: Reexec, verify: Verify) {
+  const per: any[] = [];
+  const validInd: any[] = [];
+  const validHouse: any[] = [];
+  for (const env of envelopes) {
+    const signed: Record<string, unknown> = {};
+    for (const k of SIGNED_FIELDS) signed[k] = env[k];
+    const ok = (await seal(env.output)) === env.sealed_output &&
+      (await verify(env.pubkey, utf8(env.sealed_output), env.signature)) &&
+      (await verify(env.pubkey, utf8(canonicalJson(signed)), env.envelope_signature));
+    const tier = tierOf(quest.manifest, env.pubkey);
+    const rec: any = {
+      operator: env.operator, key_id: env.key_id, pubkey: env.pubkey, failure_mode: env.failure_mode,
+      sealed_output: env.sealed_output, signatures_valid: ok, tier,
+      matches_reexecution: reexec.ok ? env.sealed_output === reexec.sealed_output : null,
+    };
+    per.push(rec);
+    if (ok) (tier === "house" ? validHouse : validInd).push({ env, rec });
+  }
+  const quorum = validInd.length >= 2;
+  if (!quorum) for (const r of per) r.matches_reexecution = null; // no answer oracle before independent quorum
+  const indep = (a: any, b: any) =>
+    normName(a.env.operator) !== normName(b.env.operator) && a.env.pubkey !== b.env.pubkey &&
+    a.env.failure_mode.trim().toLowerCase().replace(/\s+/g, " ") !== b.env.failure_mode.trim().toLowerCase().replace(/\s+/g, " ");
+
+  let verdict = "HOLD", reason = "INSUFFICIENT_INDEPENDENT_WITNESSES", pair: any[] | null = null;
+  if (!reexec.ok) {
+    verdict = "HOLD"; reason = reexec.reason ?? "REEXECUTION_UNAVAILABLE";
+  } else if (quorum) {
+    const agree = validInd.filter((v) => v.env.sealed_output === reexec.sealed_output);
+    const disagree = validInd.filter((v) => v.env.sealed_output !== reexec.sealed_output);
+    const findPair = (xs: any[], ys: any[] = xs) => {
+      for (let i = 0; i < xs.length; i++) for (let j = 0; j < ys.length; j++) {
+        if (xs[i] !== ys[j] && indep(xs[i], ys[j])) return [xs[i], ys[j]];
+      }
+      return null;
+    };
+    const passPair = findPair(agree);
+    const conflict = findPair(agree, disagree);
+    const failPair = (() => {
+      for (let i = 0; i < disagree.length; i++) for (let j = i + 1; j < disagree.length; j++) {
+        if (disagree[i].env.sealed_output === disagree[j].env.sealed_output && indep(disagree[i], disagree[j])) return [disagree[i], disagree[j]];
+      }
+      return null;
+    })();
+    if (passPair && !conflict) { verdict = "PASS"; reason = "TWO_INDEPENDENT_MATCHING_SEALS"; pair = passPair; }
+    else if (conflict) { verdict = "VOID"; reason = "WITNESS_CONFLICT"; }
+    else if (failPair) { verdict = "FAIL"; reason = "INDEPENDENT_WITNESSES_REPRODUCE_DIFFERENT_RESULT"; }
+    else { verdict = "HOLD"; reason = "NO_INDEPENDENT_PAIR"; }
+  }
+  const reward = quest.manifest?.reward ?? null;
+  const payout_plan = verdict === "PASS" && reward && pair
+    ? pair.map((p, i) => ({ role: i === 0 ? "alpha" : "beta", tier: "independent", operator: p.env.operator, key_id: p.env.key_id, hhc: reward.per_verifier_hhc }))
+    : [];
+  const revealed = reexec.ok && quorum;
+  const disagreements = revealed
+    ? per.filter((r) => r.signatures_valid && r.sealed_output !== reexec.sealed_output).map((r) => ({
+        operator: r.operator, key_id: r.key_id, tier: r.tier,
+        sealed_output: r.sealed_output, reexecution_sealed_output: reexec.sealed_output,
+      }))
+    : [];
+  const house_attestations = validHouse.map((v) => ({
+    operator: v.env.operator, key_id: v.env.key_id, pubkey: v.env.pubkey, tier: "house",
+    sealed_output: v.env.sealed_output, matches_reexecution: v.rec.matches_reexecution,
+    counts_toward_quorum: false, hhc: 0,
+  }));
+  const scaling = reward?.scaling ?? null;
+  const body = {
+    schema: VERDICT_SCHEMA,
+    quest_id: quest.quest_id,
+    manifest_sha256: quest.manifest_sha256,
+    is_test: quest.is_test,
+    verdict, reason,
+    reexecution: !reexec.ok ? { error: reexec.reason }
+      : quorum ? { claim_sha256: reexec.claim_sha256, sealed_output: reexec.sealed_output }
+      : { claim_sha256: reexec.claim_sha256, sealed_output_withheld: true },
+    seals_considered: per.length,
+    seals_valid: validInd.length + validHouse.length,
+    independent_seals_valid: validInd.length,
+    house_seals_valid: validHouse.length,
+    seals: per,
+    house_attestations,
+    disagreements,
+    disagreements_withheld: !revealed,
+    payout_plan,
+    scaling: scaling ? { funded: scaling.funded === true, applied: false, status: "PROPOSAL" } : { funded: false, applied: false, status: "PROPOSAL" },
     settlement_state: SETTLEMENT_STATE,
     automatic_payment: false,
   };

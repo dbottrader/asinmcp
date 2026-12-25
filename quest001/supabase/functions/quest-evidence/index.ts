@@ -9,7 +9,7 @@ import {
   sha256Hex, validateEnvelope, verifyChain, type QuestRow, type Reexec, type Verify,
 } from "./core.ts";
 
-const VERSION = "quest-evidence/1.0.0";
+const VERSION = "quest-evidence/1.1.0-tiers-a"; // branch only, not deployed
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
 });
@@ -38,7 +38,7 @@ async function loadQuest(questId: string): Promise<(QuestRow & { manifest_text: 
 
 async function loadSealsAndChain(questId: string) {
   const [s, c] = await Promise.all([
-    db.from("quest_seals").select("id,quest_id,key_id,pubkey,operator,failure_mode,sealed_output,envelope,envelope_sha256,received_at,chronicle_seq,is_test")
+    db.from("quest_seals").select("id,quest_id,key_id,pubkey,operator,failure_mode,sealed_output,envelope,envelope_sha256,received_at,chronicle_seq,is_test,tier")
       .eq("quest_id", questId).order("chronicle_seq", { ascending: true }),
     db.from("quest_chronicle").select("quest_id,seq,event,payload,prev_hash,record_hash,created_at,is_test")
       .eq("quest_id", questId).order("seq", { ascending: true }),
@@ -77,6 +77,8 @@ async function sealDrop(req: Request) {
   const payload = {
     envelope_sha256, request_id: env.request_id, nonce: env.nonce, key_id: env.key_id,
     operator: env.operator, failure_mode: env.failure_mode, sealed_output: env.sealed_output,
+    // Tier is derived from the pubkey and the manifest house keys (core.ts tierOf).
+    tier: v.tier,
   };
   for (let attempt = 0; attempt < 3; attempt++) {
     const tip = await db.rpc("quest_tip", { p_quest_id: quest!.quest_id });
@@ -93,11 +95,12 @@ async function sealDrop(req: Request) {
         request_id: env.request_id, nonce: env.nonce, key_id: env.key_id, pubkey: env.pubkey,
         operator: env.operator, operator_norm: v.operator_norm, failure_mode: env.failure_mode,
         failure_mode_norm: v.failure_mode_norm, sealed_output: env.sealed_output, envelope: env, envelope_sha256,
+        tier: v.tier,
       },
     });
     if (!error) {
       return json(201, {
-        accepted: true, quest_id: rec.quest_id, is_test: quest!.is_test, envelope_sha256,
+        accepted: true, quest_id: rec.quest_id, is_test: quest!.is_test, envelope_sha256, tier: v.tier,
         chronicle: { ...rec, record_hash }, receipt: data,
         note: "Accepted into the chronicle. Acceptance is not a verdict; see the verdict endpoint. No payment is made by this service.",
       });

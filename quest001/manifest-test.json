@@ -44,7 +44,7 @@
   },
   "spec": {
     "path": "quest001/QUEST-001-SPEC.md",
-    "sha256": "8971ddd88ee2ab28229acef973daa0940a88a3f36ead7f2a50b02c08248a216f"
+    "sha256": "bfce03454dea71c76e7248f98f7bc341340f3a943bb225f7cfc5e838ce8104e6"
   },
   "title": "TEST ONLY - seal-drop negative suite (no reward)",
   "valid_from": "2026-11-14T15:00:00Z",
