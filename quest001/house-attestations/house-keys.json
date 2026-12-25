@@ -1,0 +1,7 @@
+{
+  "schema": "ASIN-HHC-QUEST-HOUSE-KEYS-1.0",
+  "quest_id": "QUEST-001",
+  "status": "PENDING",
+  "note": "Each house bot publishes its own pubkey and key_id. None are on record, so this list is empty. Do not invent keys.",
+  "keys": []
+}
