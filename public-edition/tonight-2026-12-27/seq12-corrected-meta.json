@@ -1,0 +1,6 @@
+{
+  "seq": 12,
+  "manifest_sha256": "f7f01c4a4f87b9261a8dd0e0a150c1218ea9a502a23eb846262bdda834886fff",
+  "file_count": 23,
+  "reason": "seq-12 CORRECTED mint: governed bodies (source fixed in hardening_common after OAI caught the stub-mint); supersedes submitted stub-mint entry 5de06c4e, which stays in the log unpromoted and disclosed"
+}
