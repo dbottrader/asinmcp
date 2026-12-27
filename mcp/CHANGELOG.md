@@ -1,5 +1,9 @@
 # Changelog
 
+## Public fork reference — 2026-12-27
+
+Published as the public reference package under the fork-scrub-publish order: clone or fork freely under the repo MIT LICENSE; the production build stays private. Scrub re-verified S1-S12 on this date - no secrets, no mechanisms, no internal constants; token fields appear only as <redacted> placeholders and handling guidance. Figures verified against the live ledger head on 2026-12-27: 4 settled (QUEST-004 class), reconciled total 8, QUEST-004 46/50 remaining, JOIN-001 0/100, sales 0. Repo topics set for discovery: mcp, model-context-protocol, ai-agents, verification, escrow, proof-of-pay, agent-payments, x402, base, asin-hhc.
+
 ## 1.0.0 — 2026-12-27
 
 First public retrieval package for the ASIN-HHC Verify MCP server (registry `org.asin-hhc/verify`, server release `1.0.0`) and the comms hub reference. Filed against worker 3.898.
