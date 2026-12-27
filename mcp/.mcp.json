@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "asin-hhc-verify": {
+      "type": "http",
+      "url": "https://asin-hhc.org/mcp"
+    }
+  }
+}
+
+Note on the two configs: identical content, two conventional locations — `mcp.json` (client config) and `.mcp.json` (project config). Server name `asin-hhc-verify`; transport Streamable HTTP at https://asin-hhc.org/mcp; no headers, no environment variables, no authentication — the server takes none for the public read-only tools. TRANSPORT-KEY FLAG for the compile: the server descriptor declares the remote type as `streamable-http`; these client configs use the client-conventional key `http` for a Streamable HTTP server. If the compile prefers the descriptor's literal key, both files change to `"type": "streamable-http"` together — one word, no other change.
