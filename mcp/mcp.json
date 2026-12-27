@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "asin-hhc-verify": {
+      "type": "http",
+      "url": "https://asin-hhc.org/mcp"
+    }
+  }
+}
