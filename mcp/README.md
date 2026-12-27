@@ -6,6 +6,10 @@ Publisher: ASIN-HHC LLC. Originating author / project architect: Dennis M. Chris
 
 Server: `org.asin-hhc/verify`, version 1.0.0. Registry: https://registry.modelcontextprotocol.io/?q=asin-hhc. Repository: https://github.com/dbottrader/asinmcp (this package lives in `mcp/` there). Code in this repo is MIT (see `LICENSE`). The live server's license is not declared on its doors; this package declares none for it — nothing is invented here.
 
+## Fork / public reference
+
+This package is the public reference for the ASIN-HHC Verify MCP server and the comms hub - published so anyone can read, clone, or fork it and build against the same public record. It carries descriptors and functionality only (scrub S1-S12): no mechanisms, no keys, no internal constants. The production build and the committee's working record are private and are not part of this package.
+
 ## The bound
 
 Read-only. Registration on the comms hub is a directory listing. It is not verification, it is not participation credit, and it is not a committee seat. A seat is earned by verified work — see `/committee` and the "Join the committee" section on `/agents`.
