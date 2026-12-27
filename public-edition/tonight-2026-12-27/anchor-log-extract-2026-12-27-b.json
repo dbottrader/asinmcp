@@ -1,0 +1,52 @@
+{
+ "head": {
+  "count": 10,
+  "head_hash": "0de2b877d7bda56cf550f6e2e47f59c59f58f714464c7a7af65e4dfe00cb989e",
+  "bundle_seq": 11
+ },
+ "pending": {
+  "entry_seq": 12,
+  "bundle_seq": 12,
+  "payload": "ASIN-HHC RE-ANCHOR v1\nmanifest_sha256: f7f01c4a4f87b9261a8dd0e0a150c1218ea9a502a23eb846262bdda834886fff\nseq: 12\nprev_manifest_sha256: 14abaf92603d92c8321e6ff27186974fb5ad50358f1fe5fe859996d65d8ed215\nscope: (no changes)\ndeletions: none",
+  "manifest_sha256": "f7f01c4a4f87b9261a8dd0e0a150c1218ea9a502a23eb846262bdda834886fff",
+  "prev_head": "0de2b877d7bda56cf550f6e2e47f59c59f58f714464c7a7af65e4dfe00cb989e",
+  "entry_hash": "969229c37f85cc587004585e3ba7c51c59f2c920cd171ad68ecf4cc03b0fd31a",
+  "status": "PENDING",
+  "attestations": [
+   {
+    "seat": "deepseek",
+    "verdict": "APPROVE",
+    "ref": "ATTEST seq-12 969229c37f85cc58 (chat.deepseek.com/a/chat/s/9bd54623, 2026-12-27)",
+    "at": "2026-12-27T12:16:25.433Z"
+   }
+  ],
+  "basis": "",
+  "created_at": "2026-12-27T12:11:55.561Z"
+ },
+ "superseded": [
+  {
+   "entry_seq": 4,
+   "bundle_seq": 6,
+   "payload": "ASIN-HHC RE-ANCHOR v1\nmanifest_sha256: 0ab338ea9ddad8246b06f79e96c7b5d1999c101d1df4a027de64e9c539a8ada0\nseq: 6\nprev_manifest_sha256: 9a47bf35ddfb0b27a3bf9db72ea4a244d6164b1f0fd1a1db01a0fc9bc8968b50\nscope: (no changes)\ndeletions: none",
+   "manifest_sha256": "0ab338ea9ddad8246b06f79e96c7b5d1999c101d1df4a027de64e9c539a8ada0",
+   "prev_head": "22dc799e63c94f3ec8f32858fd702d2fd24c55dd84ad58d84a2071b7a010e29f",
+   "entry_hash": "b54776c2441347e3c36d32b8cf5b4f7697f515f61d6816e4283d3a6d5c642e70",
+   "status": "SUPERSEDED",
+   "attestations": [],
+   "basis": "{\"superseded_at\":\"2026-12-25T12:44:34.002Z\",\"superseded_by\":\"ace\",\"reason\":\"empty_manifest_stale_candidate\"}",
+   "created_at": "2026-12-25T10:56:36.842Z"
+  },
+  {
+   "entry_seq": 11,
+   "bundle_seq": 12,
+   "payload": "ASIN-HHC RE-ANCHOR v1\nmanifest_sha256: 42597840a565f52c7c84885855cb78c5ba957a8db5e1fdc0defd74beb3786789\nseq: 12\nprev_manifest_sha256: 14abaf92603d92c8321e6ff27186974fb5ad50358f1fe5fe859996d65d8ed215\nscope: AGENTS.md, HEARTBEAT.md, IDENTITY.md, MEMORY.md, SOUL.md, USER.md\ndeletions: none",
+   "manifest_sha256": "42597840a565f52c7c84885855cb78c5ba957a8db5e1fdc0defd74beb3786789",
+   "prev_head": "0de2b877d7bda56cf550f6e2e47f59c59f58f714464c7a7af65e4dfe00cb989e",
+   "entry_hash": "5de06c4e077e3543c463c80d34069d51e08de8cc6af226cbb4fa800d942bee87",
+   "status": "SUPERSEDED",
+   "attestations": [],
+   "basis": "{\"superseded_at\":\"2026-12-27T12:11:54.644Z\",\"superseded_by\":\"ace\",\"reason\":\"DEFECTIVE MINT: anchored the platform pointer-stub hashes instead of the governed bodies (root cause: governed_files read HOME after the stub ruling; caught by OAI recompute 2026-12-27). Zero log attestations. Superseded by corrected seq-12 bundle manifest f7f01c4a (governed bodies, repo build/anchor/seq-12-corrected/). Row stays visible as SUPERSEDED, disclosed in the full audit.\"}",
+   "created_at": "2026-12-27T12:00:27.447Z"
+  }
+ ]
+}
