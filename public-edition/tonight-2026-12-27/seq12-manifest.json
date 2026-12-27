@@ -1,0 +1,123 @@
+{
+  "files": [
+    {
+      "class": "dennis-governed",
+      "path": "AGENTS.md",
+      "sha256": "408c192a2e6e634f6cdd8589bec408fb67621f1822d3b85a027fb535ad2bc6a1"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "SOUL.md",
+      "sha256": "505c725b482de2917966104985d7e1199d804dbb0b7a3a9c33862d59f1f39373"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "IDENTITY.md",
+      "sha256": "4e748ec10f3d60d0388a45687474a4198cf1e5586fb86f4fe9795062b7c057c4"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "USER.md",
+      "sha256": "bb344c550c75a776859ab43f7b6841497e5fbed733f6b89e517066fb471d372d"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "HEARTBEAT.md",
+      "sha256": "59ac50f6c666e4f7a4c8a70303a60b5ff29d8034b6df25af2222bce4792f82ec"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "MEMORY.md",
+      "sha256": "d4d9378c8b292d7a730041a77d6f2ad1d8628c03bccebe4bae0c5bc218cfd195"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/account-creation-workflow/SKILL.md",
+      "sha256": "d88078fb63697b9fa20ca2f0ff886aa1dcdfd9d961bb0908af499f8321d56e59"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/all-tools-workflow/SKILL.md",
+      "sha256": "74eeae0bb46701c881d9467a0c0b648d59813aa49d19fc608cdb34eb2d0c0e01"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/bounded_authorization/SKILL.md",
+      "sha256": "2ede8b7e4bbc7b800cb4f056c69cb501fc3a75cb830e3ed432d677f0b4a38f71"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/build_only_named_work/SKILL.md",
+      "sha256": "fdf71808ec367a15db40d54cd0bd91204bcfeec10866d497a0eae1aa2a5dd4b4"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/check_before_asking/SKILL.md",
+      "sha256": "7b901e2a1be8d6b948fa79b54f642bf13a8cd0a03b0c4f6d18028ad4320e2ced"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/committee-build-workflow/SKILL.md",
+      "sha256": "ae95288b35c44a279973b894933479b0e4a518df29c2d7cb1dabcfbc1ae33222"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/conversation_first_promotion/SKILL.md",
+      "sha256": "fa26b27c6b9bdb81407d2951a36f012c5c0e4a15f7f5301efba5eaa0519944f3"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/cross_check_before_reporting/SKILL.md",
+      "sha256": "7649ba215cb236cfdbab2d5af9c75657bc93f184ca3ad4563f74bb024b4b3315"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/delegated_seat_fallback/SKILL.md",
+      "sha256": "c144c13fed95b97bf7c713247764bc2bf3897d2dc48a221fd664f037bc7c7224"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/github-history-rewrite/SKILL.md",
+      "sha256": "a47ae61caa177bfafc26144196127e323d2f89c0dc11e7bae8fd12ac272407d9"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/pstack-dispatch/SKILL.md",
+      "sha256": "c367a3f6ab5debd9b9a3740f9c5e554a3fdf67a4441b52c42f3d1d08303b5189"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/recovered-skill-notes/SKILL.md",
+      "sha256": "3fbcd5ba9bb2240873fbe93114f7f6d5cf7986e67954e466ff2d09f773bb5085"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/show_draft_before_sending/SKILL.md",
+      "sha256": "950d8f9ceee65411157ccf045bae78460227e072663a64751f27a6bf6686fb38"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/verify_browser_completion/SKILL.md",
+      "sha256": "4f13db1f464d339bdf46b2c4a5250fb270a3c77d614dd3fe196fadf8e9317fdf"
+    },
+    {
+      "class": "dennis-governed",
+      "path": "workspace/custom-skills/verify_public_claims/SKILL.md",
+      "sha256": "c3b1d7692b42772b505c1d49865b7f21c19bd6c5491607c5587b8955f970d775"
+    },
+    {
+      "class": "bundle-artifact",
+      "path": "workspace/build/hardening/packet/RECOVERY-PACKET.md",
+      "sha256": "c07f8c144ca7abb822ee79a5da04056daabe94e7ddb23ad99a5c2cada071b7be"
+    },
+    {
+      "class": "bundle-artifact",
+      "path": "workspace/build/hardening/canary/CANARY.md",
+      "sha256": "5d144dfcd90b9a8a50c7e089325b0f9a2de22ad6e46cc8a9c68a2e1c834937d8"
+    }
+  ],
+  "minted_at": "2026-12-27T11:48:07.594192+00:00",
+  "reason": "seq-12: public edition published (976 files; GitHub asinmcp public-edition + HF c933311c), site v3.907 live, rollback ruling implemented (pointer stubs), verdict round on full public deployment",
+  "seq": 12,
+  "signer_pubkey_raw": "6cd254dbf03464a347be03dd33eee5b3be2560bfd1e7c05b21de64bd6b5a9dec"
+}
