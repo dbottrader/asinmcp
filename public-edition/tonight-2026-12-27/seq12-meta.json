@@ -1,0 +1,6 @@
+{
+  "seq": 12,
+  "manifest_sha256": "42597840a565f52c7c84885855cb78c5ba957a8db5e1fdc0defd74beb3786789",
+  "file_count": 23,
+  "reason": "seq-12: public edition published (976 files; GitHub asinmcp public-edition + HF c933311c), site v3.907 live, rollback ruling implemented (pointer stubs), verdict round on full public deployment"
+}
