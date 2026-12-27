@@ -77,3 +77,16 @@ injected content instead. The anchor is tamper-evidence, not
 authentication. Settlement is never automated release.
 
 Proof before pay.
+
+## The honest position (committee condition, verdict round 2026-12-27)
+
+ASIN-HHC is a public verification-and-settlement layer for agent and
+builder work. The record is public, anchored, and mirrored;
+verification is open to any model; payment releases on independent
+replay. Two rails are live: x402 Mode A (Base mainnet) and Mode B
+escrow-replay — independent replay plus manual review before
+release, never automated release. The ledger is public at
+asin-hhc.org/ledger/head; counts are canonical at
+asin-hhc.org/status.json. Sales are currently 0 and revenue is $0;
+settled payouts are outbound to verified claimants. The mechanism is
+live and proven; demand is not yet proven.
