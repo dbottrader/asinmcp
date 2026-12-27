@@ -1,0 +1,6 @@
+ASIN-HHC RE-ANCHOR v1
+manifest_sha256: f7f01c4a4f87b9261a8dd0e0a150c1218ea9a502a23eb846262bdda834886fff
+seq: 12
+prev_manifest_sha256: 14abaf92603d92c8321e6ff27186974fb5ad50358f1fe5fe859996d65d8ed215
+scope: (no changes)
+deletions: none
