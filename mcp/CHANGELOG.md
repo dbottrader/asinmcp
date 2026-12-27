@@ -1,3 +1,4 @@
+- 2026-12-27 — Live worker v3.906: public dead-man’s hand protocol page (/deadmans-hand) + audit closeout (QUEST-004 slots 46/50, pool remaining 230 HHC on the governed JSON surfaces).
 # Changelog
 
 ## Public fork reference — 2026-12-27
