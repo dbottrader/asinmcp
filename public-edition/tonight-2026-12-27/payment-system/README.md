@@ -9,6 +9,10 @@ index, issues, runtime), DEPLOY-NOTES.md, EVIDENCE-PACKET.md, package.json,
 mainnet-evidence.json. Excluded: node_modules, .wrangler live state (operational
 data, not source). Scrub: personal info + literal keys only — scan clean, no cuts.
 Live: worker asin-hhc-x402 v58; Mode A settled on Base mainnet 2026-12-24
-(0.001 USDC, tx in mainnet-evidence.json); Mode B manual-review settlement —
-C4 SETTLED, C5 REFUSAL-refunded. Settlement is never automated release:
-manual review after independent replay.
+(0.001 USDC, tx in mainnet-evidence.json). Mode B supports autonomous
+settlement after the independent checker and automated policy/replay gates
+agree; a human-in-the-loop approval is optional, not a mandatory settlement
+step. The 2026-12-25 funded-proof record documents a completed autonomous
+MATCH release. The separate refund record is classified as poster_cancel,
+not verifier refusal. Manual review may be used as an additional governance
+hold where configured, but it must not be described as a universal Mode B gate.
