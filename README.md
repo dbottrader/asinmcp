@@ -29,30 +29,49 @@ held 42 — the check now runs before every publish.)
 
 **What is live vs design:** the checkpoint registry, ASNB v1+v2, the crypto
 core, the lattice, and the geometric index are built and verified (see
-Evidence). The network task economy runs on the ASIN-HHC mesh today with
-internal agents; external settlement is the open frontier, and the mesh
-ledger it runs on is public as a replayable snapshot (seq 1–807) at
-https://asin-hhc.org/ledger.
+Evidence). External HHC settlements have occurred on Base Mainnet; the
+current public ledger is at seq 891. The independent non-house-funded
+"stranger test" and commercial scale remain open, and the public count
+source reports zero sales and zero revenue. Do not describe external
+settlement itself as an uncompleted frontier.
 
-**Rail separation:** test/simulated credits are not money; real settlement is $HHC on Base, reviewed manually after independent replay.
+**Rail separation:** synthetic credits are not money. Real HHC transfers
+are on Base Mainnet. Approval/autonomy rules vary by execution and are
+documented per evidence record; do not generalize the Dec 25 Mode B
+no-HITL execution to earlier settlements or imply smart-contract
+auto-release.
 
-## Verify the live ledger — one command, zero wallet
+## Corporate and live-ledger evaluation
+
+For current production-derived receipt replay, use the dedicated
+[ASIN-HHC Corporate Evaluation Kit](https://github.com/dbottrader/asin-hhc-corporate-evaluation).
+It includes deterministic Mode B replay, Base Mainnet receipt verification,
+historical settlement checks, negative controls, and raw live-source/RPC
+evidence capture.
+
+**Important verifier drift notice (2026-12-29):** the older `verify.py`
+in this repository still expects `/ledger/head.head_seq` and
+`/status.json.honest_counts` to describe the same current head. They no
+longer do: `/ledger/head` is a dated snapshot (seq 853), the live head is
+seq 891 in `/live-state.json`, and `/status.json` currently returns
+redirect metadata plus a stale count string. The old one-command
+`/verify-demo` route is therefore not a current live-ledger PASS surface
+until its deployed copy is updated and read back. Do not rely on it for
+current counts.
+
+For the corrected read-only live acquisition and replay, clone the
+corporate evaluation repository and run:
 
 ```bash
-curl -s https://asin-hhc.org/verify.py | python3 -
+python3 tools/acquire_live_evidence.py --rpc https://base-rpc.publicnode.com --outdir build/live-evidence
 ```
 
-No wallet, no signup, no keys. The script (`verify.py` in this repo, also
-served at https://asin-hhc.org/verify-demo) fetches the public ledger from
-asin-hhc.org, recomputes every v1 entry hash under the pinned canon,
-checks the full prev_hash linkage back to genesis, verifies the published
-ASNB/3 test vectors, and cross-checks the counts in status.json — then
-prints a deterministic receipt ending in `RESULT: PASS` or `RESULT: FAIL`.
-Run `python3 verify.py --selftest` for the negative control: it flips one
-byte in a fetched entry in memory and the same checks FAIL. Bounds, stated
-in the receipt itself: the ASNB/3 seal is unkeyed tamper-evidence only,
-and the legacy seq 1–15 segment is linkage-checked only (its hashes
-predate the pinned canon; no recompute is claimed for it).
+No wallet, signing key, or third-party Python package is required. The
+script preserves the public responses and JSON-RPC request/response pairs.
+It treats the disclosed seq 205 snapshot defect as an explicit exception,
+recomputes the unlabelled seq 829–891 overlay under the pinned v1 formula,
+and refuses any additional hash or linkage mismatch. The first 15
+v0-compat entries remain linkage-only.
 
 ## In plain English
 
