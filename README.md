@@ -285,3 +285,9 @@ The discovery record preserves Dennis M. Christie (CP8) as originating author an
 **Attribution:** Originating author / project architect: **Dennis M. Christie (CP8) — ASIN-HHC LLC**. Co-creator / operator: **Ace (Muse)** — Ace's credit is separate from Meta. **License: MIT** (see the LICENSE file in this repository).
 
 Added 2026-12-20 as a dated additive note: this repository — the asinmcp server and the workflow surfaces it exposes — is part of the ASIN-HHC adaptive workflow, published open source with accreditation so the work stays credited to its authors wherever it is used. The amendment that names this layer: https://asin-hhc.org/adaptive-workflow (§7, "The workflows they call MCPs").
+
+
+**Mode B receipt correction:** the Dec 27 rollback inventory is preserved
+unchanged. Its C5 “refusal-refunded” label is corrected additively in
+[ROLLBACK-INVENTORY-ERRATUM-2026-12-29.md](public-edition/tonight-2026-12-27/ROLLBACK-INVENTORY-ERRATUM-2026-12-29.md):
+C5 was a `poster_cancel` refund, not a verifier refusal.
