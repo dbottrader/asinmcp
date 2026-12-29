@@ -50,14 +50,23 @@ historical settlement checks, negative controls, and raw live-source/RPC
 evidence capture.
 
 **Important verifier drift notice (2026-12-29):** the older `verify.py`
-in this repository still expects `/ledger/head.head_seq` and
-`/status.json.honest_counts` to describe the same current head. They no
-longer do: `/ledger/head` is a dated snapshot (seq 853), the live head is
-seq 891 in `/live-state.json`, and `/status.json` currently returns
-redirect metadata plus a stale count string. The old one-command
-`/verify-demo` route is therefore not a current live-ledger PASS surface
-until its deployed copy is updated and read back. Do not rely on it for
-current counts.
+in this repository still uses `/ledger/head.head_seq=853` as its fetch
+target and then compares the fetched row count with `entry_count=891`.
+That assumption cannot pass against the current dual-head feed. The live
+head is seq 891 in `/live-state.json`; `/ledger/head` is the dated
+snapshot head seq 853.
+
+`/status.json` is a valid `asin-hhc-status-manifest/1` object, not a
+redirect. Its top-level `honest_counts` matches the dated 2026-12-26
+counts. Its nested `live_state.settlements.reconciled_settled_total`
+is wrong (7 instead of the independently recomputed 8), and its embedded
+snapshot base is seq 828, older than the current live-state base seq 849.
+The standalone corporate evaluation kit records and checks these exact
+differences.
+
+The old one-command `/verify-demo` route is therefore not a current
+live-ledger PASS surface until its deployed copy is updated and read back.
+Do not rely on it for current counts.
 
 For the corrected read-only live acquisition and replay, clone the
 corporate evaluation repository and run:
