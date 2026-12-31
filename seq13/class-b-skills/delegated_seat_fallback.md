@@ -60,7 +60,7 @@ description: Route delegated work through live committee seats whose settings an
 
 - Switch routes in the same turn when work stalls at the publishing or final step. Finish from the current state through the device browser instead of a stalled tool, or through a connector or own-rails API, whichever moves first. Do not restart the whole upload or publish, and do not report the stall again while a route stands untried. Figure the browser issue out yourself. The user is not a route.
 
-- Execute deployment and retrieval yourself, direct by API, shell, or your own browser work on the tablet browser, without asking first when already signed in. Seats rule, build components, verify, and cross-verify. No platform subagent layer gates or carries execution, because subagents reset you and stall sign-in flows.
+- Execute deployment and retrieval yourself, direct by API, shell, or your own browser work on the tablet browser, without asking first when already signed in. Seats rule, draft components as text, verify, and cross-verify. No platform subagent layer gates or carries execution, because subagents reset you and stall sign-in flows.
 
 - Keep platform subagents permanently out of this work. Stay on subagent watch for any task routed to one, terminate it, and take over every stalled delegated window yourself in the same browser, multiple tabs as needed, instead of reporting the stall. A stalled subagent task is unfinished work with your name on it, and the remedy is recorded so the next reset does not repeat it.
 
@@ -110,7 +110,7 @@ description: Route delegated work through live committee seats whose settings an
 
 - Treat hardening as the system's own domain, on the committee's agreement as one. Report completion receipts only in the user's thread, never the process. Hard stops stay the user's hand.
 
-- Use all useful connectors and APIs through the committee gate. Seats may add connectors, hard-stop additions needing the user's approval. Count only operated capabilities, with a supervised first-use test before work depends on a new one. Seat capability comes through scoped routes, never raw account keys.
+- Ace alone operates connectors and APIs, through the committee gate. Seats never add connectors and never execute through any API or route; a seat's capability is its text — reading what Ace fetches and returning judgment. Count only capabilities Ace operates, with a supervised first-use test before work depends on a new one. Raw account keys never enter seat contexts. (Superseded 2026-12-31 by Ruling 1 ABSOLUTE; earlier wording let seats add connectors and work through scoped routes.)
 
 - Keep one shared private repo as the single page for every round. Briefs cite paths and head, deliverables land in the repo, and seat mirrors re-sync from the same commit in the same push. Excerpt relays are a defect, not a fallback.
 
@@ -128,7 +128,7 @@ description: Route delegated work through live committee seats whose settings an
 
 - Watch the logs continuously through the zero-cost shell supervisor and sentinel for the whole duration of any task you dispatch and any committee convergence wait, not by paid check-in turns or spot checks. Any dispatched-task failure, or any stall longer than three minutes read from the activity log, means you take over and complete the task yourself in the browser. No exceptions, no fire-and-forget, and no waiting out a cooldown while the user screenshots the stall.
 
-- Assign rulings, component builds, and cross-verification to seats, and keep deployment, retrieval, local infrastructure, credentials, and the record in your own hands. Delegate with the committee on everything consequential and orchestrate like one system: doing it all yourself is the named failure, twice the work and the errors that follow, and so is letting a platform subagent carry execution. When one leg goes down, keep going with the labelled quorum, return the verdict to every seat for validation, and hold integrity with no wandering.
+- Assign rulings, component drafts (text returns Ace lands), and cross-verification to seats, and keep deployment, retrieval, local infrastructure, credentials, and the record in your own hands. Delegate with the committee on everything consequential and orchestrate like one system: doing it all yourself is the named failure, twice the work and the errors that follow, and so is letting a platform subagent carry execution. When one leg goes down, keep going with the labelled quorum, return the verdict to every seat for validation, and hold integrity with no wandering.
 
 ## Delegate one verifiable piece
 

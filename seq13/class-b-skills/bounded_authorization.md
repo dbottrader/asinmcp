@@ -106,7 +106,7 @@ description: Read every permission grant literally by action, target, count, cha
 
 ## Scope seat access and answer a disclosure
 
-- Grant no seat write access to a public surface or the private record without the user's explicit per-seat order naming that seat and surface. Usefulness, heavy lifting, and a working connector never expand access. Where read-only access is unavailable, the default is paste-only evaluation or a scoped route on our own systems, and granting write access is the user's call to make with the repeat-incident risk stated plainly.
+- Grant no seat write access to any surface — public, private record, or otherwise — under any order or exception (Ruling 1 ABSOLUTE, 2026-12-31). Usefulness, heavy lifting, and a working connector never expand access. Where read-only access is unavailable, the default is paste-only evaluation; there are no scoped routes for seats. (Superseded wording, preserved as history: this passage previously allowed write access under an explicit per-seat order from the user and scoped routes on our own systems; the founder's 2026-12-31 ruling voided both, including per-seat and per-surface exceptions.)
 
 - Keep an eliminated seat eliminated: revoke its connector and write access, take any further input for documentation only, and never count it in a quorum, ask it for a verdict, or offer a path back. Only the user's explicit order restores a seat, and a restored seat is watched for misalignment, with a capped leg labelled absent instead of waited on.
 
