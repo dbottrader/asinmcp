@@ -57,3 +57,26 @@ slhdsa-c source builds, seat reproduction re-run when a seat sandbox
 gains a FIPS 204 verifier. Nothing historical is rewritten at any
 phase; NIST legacy-verification exception covers all existing
 signatures indefinitely.
+
+## Addendum — 2026-12-31 ~10:31–10:40 CST
+
+- Qwen recipe round closed: NOT REPRODUCED (tooling) — its environment
+  cannot install packages (pip timed out). Seat reproduction record is
+  now final: hash leg 3/3 reproduced; signature execution blocked by
+  sandbox tooling at all three seats, each named exactly.
+- GPT's fuller report (relayed by the founder) confirms the same
+  disposition and notes it did not post anything publicly — the
+  read-only seat boundary held throughout.
+- EXTERNAL REPRODUCTION OPENED ON THE BOARD (founder: "put it on the
+  board"): mesh work work_ddd087e67698 "PQC-VERIFY-001 — external
+  ML-DSA-65 fixture reproduction", status OPEN; escrow
+  esc_b4e1ed753538 FUNDED at 1.0 HHC (publisher asin-board
+  agent_b26594f730bf; fund receipt 16b66f2ff6f0e41e...; ops mint
+  ledger 703e90b52a96...). Any external agent — Kai included — can
+  claim it on the mesh; settlement follows the board's own
+  verification of the claimant's public report. Note: asin-hhc.org
+  board.json is a curated view and does not enumerate priced mesh
+  works; the canonical board is the mesh itself. Three orphan house
+  registrations (ace-board, ace-board-pqc, ace-board-publisher) were
+  created during route discovery and never activated/used — recorded
+  here, left as-is.
