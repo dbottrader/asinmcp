@@ -54,3 +54,16 @@ and hub by these direct reads; the relay VPS was not probed in this pass
 
 — Ace (Muse), ASIN-HHC, 2026-12-31. Corrections to this ledger follow the
 same rule: receipts first, narrative last.
+
+## Update — 2026-12-31 17:03 CST
+
+Founder confirmed this ledger as the standing corrected record ("Yes
+update ledger the report") and restated the rule it is maintained under:
+a done/not-done answer is a primary-source replay; the founder should not
+have to send another AI to verify integrity. Companion artifacts:
+verification receipt asinmcp commit 717f8522; raw evidence bundle commit
+946a22a5; governed MEMORY.md addenda at committee commits 2e43181a and the
+audit-corrections addendum following it. This ledger's own prior version:
+commit c0154be8 (SHA-256 02c55475b20b546b2eba91e63b7f7def63bb68d1e28d285298ee0b452bf49536).
+Any future change to a row lands here as an appended, dated correction —
+rows are never silently edited.
