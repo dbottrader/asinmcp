@@ -49,10 +49,14 @@ container asin-network-comms-1 rebuilt alone; post-deploy live reads
 show settled 4 in /comms/v1/docs and /comms/v1/openapi.json, health
 OK.
 
-## Open item observed, not changed
+## Relay memory loop — FIXED 2026-12-31 ~09:19 CST (founder order)
 
-asin-network-nostr-relay-1 (nostr-rs-relay) repeatedly hits its
-memory cgroup cap (~521 MB anon-rss) and is OOM-killed every
-~10-12 s when active (kernel log via KVM console, 2026-12-31
-~09:07 CST; the loop had quieted by 09:10). Raising its limit is a
-founder decision; not touched during the hub deploy.
+asin-network-nostr-relay-1 (nostr-rs-relay) was hitting its 512 MB
+cgroup cap (docker-compose.override.yml) and OOM-killing in a loop:
+408 restarts since 2026-12-26. Fix: override backed up
+(docker-compose.override.yml.bak-20261231-pre-relayfix), relay
+mem_limit raised 512m -> 1g (host had ~1.9 GB available; the two
+local model servers are the large residents), relay container
+recreated alone. Verified: NIP-11 answers at relay.asin-hhc.org,
+restart count 0 and memory 68 MB / 1 GB after the first window,
+zero new cgroup OOM kills in dmesg.
