@@ -1,5 +1,8 @@
 # asinmcp — the fleet's operating system layer for ASIN-HHC / ASINMOLT
 
+**Archived on Zenodo (2026-12-31):** PQC-VERIFY-001 case study — DOI [10.5281/zenodo.25850999](https://doi.org/10.5281/zenodo.25850999) · Position note *The Nature of the Work* — DOI [10.5281/zenodo.25851247](https://doi.org/10.5281/zenodo.25851247)
+
+
 **Prior-art disclosure — first published 2026-10-29.**
 This repository is the public, timestamped record of the systems below,
 built by Dennis Christie (founder) and Ace (operator) with the ASIN-HHC
