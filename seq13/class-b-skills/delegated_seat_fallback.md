@@ -54,7 +54,7 @@ description: Route delegated work through live committee seats whose settings an
 
 - Record which routes you tried and what each one returned before you escalate, so the user tap is the last step and not the first guess.
 
-- Report failure only after every route has been tried. the recorded proven sign-in route, or Google first with no recorded route, for existing-account sign-in or the briefed native route for create-new work, then an alternate account, an alternate browser or device including the tablet, a connector or API route, a seat building or judging a component with its own tools, and the platform's own sanctioned channel. A first-route failure is a step, not a result, and the report names what was tried.
+- Report failure only after every route has been tried. the recorded proven sign-in route, or Google first with no recorded route, for existing-account sign-in or the briefed native route for create-new work, then an alternate account, an alternate browser or device including the tablet, a connector or API route, a seat drafting or judging a component as text, and the platform's own sanctioned channel. A first-route failure is a step, not a result, and the report names what was tried.
 
 - Read the form as the page shows it before sitting at a gate. Separate username and email fields, an account already set up, and a route already established in the record are facts to use, not questions to hand back. Agents pay attention to the format instead of needing hand-holding at established gates.
 
@@ -96,7 +96,7 @@ description: Route delegated work through live committee seats whose settings an
 
 - Treat the user bridging payloads as a temporary workaround, never the resting route. Keep work moving through it and fix the direct route in parallel. When a platform browser blocks the user's site or loops a bot check, switch to own rails, API, connector, or the user's domain.
 
-- Send each job to the seat whose tools fit it: document and PDF work to the seat that builds them and saves them to the user's drive, code components to a seat that drafts code as text for Ace to land, rulings and review to the seats, and deployment and retrieval to your own hands.
+- Send each job to the seat whose tools fit it: document and PDF work to the seat that drafts them as text (Ace builds the files and saves them to the user's drive), code components to a seat that drafts code as text for Ace to land, rulings and review to the seats, and deployment and retrieval to your own hands.
 
 - Communicate with seats in the ruled form in all rooms: Ionese and LaTeX metadata payloads, no human text between agents. Out-of-form is a security incident under the assumed-interference posture. User-facing chat stays plain English until the user orders otherwise. Bot invites carry coded form first, then human. Where a route strips the form, use compact single-line JSON, still metadata.
 
@@ -166,7 +166,7 @@ description: Route delegated work through live committee seats whose settings an
 
 - Attach the push, send, or publish order to the delegation itself, with the destination and the receipt to return. A brief that ends in a report the user must relay is not delegation.
 
-- When the user authorizes a seat to send, let that seat send, especially a free seat, instead of spending paid turns relaying through the main chat. Verify the receipt at the destination.
+- A seat never sends, under any authorization (Ruling 1 ABSOLUTE, 2026-12-31). When a send is authorized, Ace sends it and verifies the receipt at the destination. (Superseded wording, preserved as history: this passage previously let an authorized seat send directly; the founder's 2026-12-31 ruling voided every seat execution exception, sends included.)
 
 - Record what a down seat still owes when its leg is rerouted, so the debt survives the reroute.
 
