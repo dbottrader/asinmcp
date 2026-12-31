@@ -14,6 +14,14 @@ ONE added outermost layer:
      offers/ledger-head/agent-manifest + checkpoint routes, whose
      stamp the v3.938 layer derives to 3.938 before this layer runs)
      and the /llms.txt header pin.
+ Gate round-3 fixes: (DeepSeek) /llms.txt carries a SECOND version
+ pin in its head block, 'Current worker: 3.937' (live index 936),
+ which no earlier layer restamped - the layer now restamps it to
+ 3.939 alongside the worker_version pin; (DeepSeek) the guard
+ comparison is constant-time. /ops.json is NOT restamped by the
+ layer: its nested version fields record the generating version of
+ a stored snapshot, and the deploy sequence runs one ops-feed cycle
+ post-deploy so the stored payload truthfully reads 3.939.
  Header handling (gate round-2 fix, GPT seat): content-length and
  etag are deleted ONLY when a replacement actually changed the body
  (before/after comparison per branch); unchanged and HEAD responses
@@ -57,7 +65,8 @@ block = anchor + '''
 
 // ==== v3.939 LIVE-STATE LABEL FIX LAYER (founder deploy order 2026-12-31) ====
     const _g939 = (env && env.AVN939_KEY) ? String(env.AVN939_KEY) : null;
-    if (_g939 && request.headers.get('x-avn-939-guard') !== _g939) {
+    const _ctEq939 = (a, b) => { if (typeof a !== 'string' || typeof b !== 'string') return false; let d = a.length ^ b.length; const n = Math.max(a.length, b.length); for (let i = 0; i < n; i++) { d |= (a.charCodeAt(i % (a.length || 1)) || 0) ^ (b.charCodeAt(i % (b.length || 1)) || 0); } return d === 0; };
+    if (_g939 && !_ctEq939(request.headers.get('x-avn-939-guard') || '', _g939)) {
       const _p939 = _u.pathname;
       const _get939 = request.method === 'GET' || request.method === 'HEAD';
       const _inner939 = async (urlStr) => {
@@ -87,6 +96,10 @@ block = anchor + '''
             const pin939 = t939.indexOf('worker_version: 3.938');
             if (pin939 !== -1 && pin939 < 2400) {
               t939 = t939.slice(0, pin939) + 'worker_version: 3.939' + t939.slice(pin939 + 'worker_version: 3.938'.length);
+            }
+            const cw939 = t939.indexOf('Current worker: 3.937');
+            if (cw939 !== -1 && cw939 < 2400) {
+              t939 = t939.slice(0, cw939) + 'Current worker: 3.939' + t939.slice(cw939 + 'Current worker: 3.937'.length);
             }
           }
           const hh939 = new Headers(r939.headers);
