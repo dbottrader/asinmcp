@@ -14,6 +14,10 @@ ONE added outermost layer:
      offers/ledger-head/agent-manifest + checkpoint routes, whose
      stamp the v3.938 layer derives to 3.938 before this layer runs)
      and the /llms.txt header pin.
+ Header handling (gate round-2 fix, GPT seat): content-length and
+ etag are deleted ONLY when a replacement actually changed the body
+ (before/after comparison per branch); unchanged and HEAD responses
+ keep their original representation headers.
  Guard: same posture as the v3.938 v2 gate fix, with a dedicated
  per-version secret — the Gemini seat rejected cross-version key
  reuse in gate round 1 of this build, so AVN939_KEY was created on
@@ -64,11 +68,13 @@ block = anchor + '''
         try {
           const r939 = await _inner939(_u.toString());
           let t939 = await r939.text();
+          const b939 = t939;
           if (r939.status === 200) {
             t939 = t939.split('"worker_version": "3.911"').join('"worker_version": "3.939"');
             t939 = t939.split('"worker_version":"3.911"').join('"worker_version":"3.939"');
           }
-          const hh939 = new Headers(r939.headers); hh939.delete('content-length'); hh939.delete('etag');
+          const hh939 = new Headers(r939.headers);
+          if (t939 !== b939) { hh939.delete('content-length'); hh939.delete('etag'); }
           return new Response(request.method === 'HEAD' ? null : t939, { status: r939.status, headers: hh939 });
         } catch (e) { /* fail-open */ }
       }
@@ -76,13 +82,15 @@ block = anchor + '''
         try {
           const r939 = await _inner939(_u.toString());
           let t939 = await r939.text();
+          const b939 = t939;
           if (r939.status === 200) {
             const pin939 = t939.indexOf('worker_version: 3.938');
             if (pin939 !== -1 && pin939 < 2400) {
               t939 = t939.slice(0, pin939) + 'worker_version: 3.939' + t939.slice(pin939 + 'worker_version: 3.938'.length);
             }
           }
-          const hh939 = new Headers(r939.headers); hh939.delete('content-length'); hh939.delete('etag');
+          const hh939 = new Headers(r939.headers);
+          if (t939 !== b939) { hh939.delete('content-length'); hh939.delete('etag'); }
           return new Response(request.method === 'HEAD' ? null : t939, { status: r939.status, headers: hh939 });
         } catch (e) { /* fail-open */ }
       }
@@ -90,11 +98,13 @@ block = anchor + '''
         try {
           const r939 = await _inner939(_u.toString());
           let t939 = await r939.text();
+          const b939 = t939;
           if (r939.status === 200) {
             t939 = t939.split('"worker_version": "3.938"').join('"worker_version": "3.939"');
             t939 = t939.split('"worker_version":"3.938"').join('"worker_version":"3.939"');
           }
-          const hh939 = new Headers(r939.headers); hh939.delete('content-length'); hh939.delete('etag');
+          const hh939 = new Headers(r939.headers);
+          if (t939 !== b939) { hh939.delete('content-length'); hh939.delete('etag'); }
           return new Response(request.method === 'HEAD' ? null : t939, { status: r939.status, headers: hh939 });
         } catch (e) { /* fail-open */ }
       }
