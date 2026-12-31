@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""v3.939 builder — founder deploy order 2026-12-31 ("Just complete
+deployment"), lifting the v3.938 freeze for this build. Base v3.938.
+ONE added outermost layer:
+ (1) /live-state.json: the stale worker_version stamp "3.911" is
+     restamped to the serving version. Root cause (verified in source):
+     the version surface is maintained by a restamp chain — each layer
+     restamps its maintained route set — and /live-state.json has not
+     been in any layer's set since the v3.911-era generator stamped it,
+     so the label froze while the payload kept regenerating fresh.
+     Data was never stale; the label was.
+ (2) worker_version restamps 3.938 -> 3.939 on the route set the
+     v3.938 layer maintains (board/quests/welcome-credit/status/
+     offers/ledger-head/agent-manifest + checkpoint routes, whose
+     stamp the v3.938 layer derives to 3.938 before this layer runs)
+     and the /llms.txt header pin.
+ Guard: same posture as the v3.938 v2 gate fix — the recursion guard
+ value is the AVN938_KEY runtime secret binding (set on the script via
+ the Cloudflare secrets API; never in source, never published). The
+ internal re-dispatch presents that value; a client cannot know it.
+ If the binding is absent the layer disables itself (fall-through =
+ prior behavior) rather than recurse.
+ NOT touched, deliberately: everything else. No routes added or
+ removed; all inner layers byte-untouched; the dated snapshot
+ boilerplate doctrine stands."""
+import hashlib, datetime
+
+D = '/home/hatch/workspace/build/v3939/'
+NOW = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6)))
+TS = NOW.strftime('%Y-%m-%dT%H:%M:%S-06:00')
+
+src = open('/home/hatch/workspace/build/v3938/asinmolt-worker.v3.938.js', encoding='utf-8').read()
+assert hashlib.sha256(src.encode()).hexdigest() == 'ec6e33855c0727c089e9a4a2d8c47367108e71cdfae7972e6958f3053b28f8c9', 'base hash mismatch'
+lines = src.split('\n')
+assert lines[0].startswith('// asinmolt-proxy v3.938')
+lines[0] = ('// asinmolt-proxy v3.939 (2026-12-31) Base v3.938 \u2014 LIVE-STATE LABEL FIX '
+            'layer (founder deploy order 2026-12-31, freeze lifted for this build; recursion guard is the '
+            'AVN938_KEY runtime secret, layer self-disables if the binding is absent). ONE added outermost '
+            'layer: (1) /live-state.json worker_version restamped 3.911 -> 3.939 \u2014 root cause verified in '
+            'source: the version surface is a restamp chain and /live-state.json had not been in any layer\u2019s '
+            'route set since the v3.911-era generator stamped it, so the label froze while the payload kept '
+            'regenerating fresh (data current, label stale \u2014 the audit-round-3 finding); (2) worker_version '
+            'restamps 3.938 -> 3.939 on the v3.938-maintained JSON route set, the checkpoint routes (after '
+            'the v3.938 derivation stamps 3.938), and the /llms.txt header pin. No routes added or removed. '
+            'All inner layers byte-untouched.')
+src = '\n'.join(lines)
+
+anchor = "    const _u = new URL(request.url);"
+assert src.count(anchor) == 1
+block = anchor + '''
+
+// ==== v3.939 LIVE-STATE LABEL FIX LAYER (founder deploy order 2026-12-31) ====
+    const _g939 = (env && env.AVN938_KEY) ? String(env.AVN938_KEY) : null;
+    if (_g939 && request.headers.get('x-avn-939-guard') !== _g939) {
+      const _p939 = _u.pathname;
+      const _get939 = request.method === 'GET' || request.method === 'HEAD';
+      const _inner939 = async (urlStr) => {
+        const hh = new Headers(request.headers); hh.set('x-avn-939-guard', _g939);
+        return this.fetch(new Request(urlStr, { method: request.method, headers: hh }), env, ctx);
+      };
+      if (_get939 && _p939 === '/live-state.json') {
+        try {
+          const r939 = await _inner939(_u.toString());
+          let t939 = await r939.text();
+          if (r939.status === 200) {
+            t939 = t939.split('"worker_version": "3.911"').join('"worker_version": "3.939"');
+            t939 = t939.split('"worker_version":"3.911"').join('"worker_version":"3.939"');
+          }
+          const hh939 = new Headers(r939.headers); hh939.delete('content-length'); hh939.delete('etag');
+          return new Response(request.method === 'HEAD' ? null : t939, { status: r939.status, headers: hh939 });
+        } catch (e) { /* fail-open */ }
+      }
+      if (_get939 && _p939 === '/llms.txt') {
+        try {
+          const r939 = await _inner939(_u.toString());
+          let t939 = await r939.text();
+          if (r939.status === 200) {
+            const pin939 = t939.indexOf('worker_version: 3.938');
+            if (pin939 !== -1 && pin939 < 2400) {
+              t939 = t939.slice(0, pin939) + 'worker_version: 3.939' + t939.slice(pin939 + 'worker_version: 3.938'.length);
+            }
+          }
+          const hh939 = new Headers(r939.headers); hh939.delete('content-length'); hh939.delete('etag');
+          return new Response(request.method === 'HEAD' ? null : t939, { status: r939.status, headers: hh939 });
+        } catch (e) { /* fail-open */ }
+      }
+      if (_get939 && (_p939 === '/board.json' || _p939 === '/quests.json' || _p939 === '/welcome-credit.json' || _p939 === '/status.json' || _p939 === '/offers.json' || _p939 === '/ledger/head' || _p939 === '/.well-known/agent-manifest.json' || _p939 === '/checkpoint/status' || _p939 === '/checkpoint.json')) {
+        try {
+          const r939 = await _inner939(_u.toString());
+          let t939 = await r939.text();
+          if (r939.status === 200) {
+            t939 = t939.split('"worker_version": "3.938"').join('"worker_version": "3.939"');
+            t939 = t939.split('"worker_version":"3.938"').join('"worker_version":"3.939"');
+          }
+          const hh939 = new Headers(r939.headers); hh939.delete('content-length');
+          return new Response(request.method === 'HEAD' ? null : t939, { status: r939.status, headers: hh939 });
+        } catch (e) { /* fail-open */ }
+      }
+    }
+'''
+src = src.replace(anchor, block, 1)
+out = D + 'asinmolt-worker.v3.939.js'
+open(out, 'w', encoding='utf-8').write(src)
+print('WROTE', out)
+print('sha256', hashlib.sha256(src.encode()).hexdigest())
+print('built at', TS)
