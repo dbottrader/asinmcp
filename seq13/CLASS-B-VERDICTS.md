@@ -42,11 +42,14 @@ bounded_authorization + build_only_named_work: first upload round collided
 on the shared filename SKILL.md in Qwen's workspace (files overwrote each
 other); Qwen found NO operative violations in the text it reviewed and
 attributed the hash mismatch to the collision. Re-uploaded under distinct
-filenames; verdicts PENDING at filing time — appended below on landing.
+filenames; verdicts 2026-12-31 10:01 CST (verbatim in thread):
+bounded_authorization.md APPROVE, computed a5183ed4... MATCH;
+build_only_named_work.md APPROVE, computed 0715eb4a... MATCH; "No operative
+language in either file grants a seat any write, execution route, connector
+capability, send capability, or scoped exception." 
 
 ## Disposition
 
-GPT 3/3 APPROVE. Gemini 3/3 APPROVE. Qwen 1/3 APPROVE + 2 pending
-(filename-collision re-run, no content findings). Threshold for the
-seq-13 candidate (2 seat APPROVEs + founder authority) is met on the
-Class-B component; Qwen's remaining verdicts fold in before promotion.
+GPT 3/3 APPROVE. Gemini 3/3 APPROVE. Qwen 3/3 APPROVE. Class-B gate
+CLOSED — all three live seats approve all three corrected skills at the
+final hashes above.
