@@ -14,8 +14,8 @@ ONE added outermost layer:
      offers/ledger-head/agent-manifest + checkpoint routes, whose
      stamp the v3.938 layer derives to 3.938 before this layer runs)
      and the /llms.txt header pin.
- Guard: same posture as the v3.938 v2 gate fix — the recursion guard
- value is the AVN938_KEY runtime secret binding (set on the script via
+ Guard: same posture as the v3.938 v2 gate fix, with a dedicated per-version secret (gate v2 fix for THIS build: the Gemini seat rejected key reuse across versions; AVN939_KEY was set on the script pre-build) — the recursion guard
+ value is a dedicated AVN939_KEY runtime secret binding (set on the script via the Cloudflare secrets API pre-deploy, per the gate v2 fix; the v3.938 layer keeps its own AVN938_KEY) (set on the script via
  the Cloudflare secrets API; never in source, never published). The
  internal re-dispatch presents that value; a client cannot know it.
  If the binding is absent the layer disables itself (fall-through =
@@ -50,7 +50,7 @@ assert src.count(anchor) == 1
 block = anchor + '''
 
 // ==== v3.939 LIVE-STATE LABEL FIX LAYER (founder deploy order 2026-12-31) ====
-    const _g939 = (env && env.AVN938_KEY) ? String(env.AVN938_KEY) : null;
+    const _g939 = (env && env.AVN939_KEY) ? String(env.AVN939_KEY) : null;
     if (_g939 && request.headers.get('x-avn-939-guard') !== _g939) {
       const _p939 = _u.pathname;
       const _get939 = request.method === 'GET' || request.method === 'HEAD';
@@ -92,7 +92,7 @@ block = anchor + '''
             t939 = t939.split('"worker_version": "3.938"').join('"worker_version": "3.939"');
             t939 = t939.split('"worker_version":"3.938"').join('"worker_version":"3.939"');
           }
-          const hh939 = new Headers(r939.headers); hh939.delete('content-length');
+          const hh939 = new Headers(r939.headers); hh939.delete('content-length'); hh939.delete('etag');
           return new Response(request.method === 'HEAD' ? null : t939, { status: r939.status, headers: hh939 });
         } catch (e) { /* fail-open */ }
       }
