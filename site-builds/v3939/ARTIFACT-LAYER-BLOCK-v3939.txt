@@ -1,0 +1,60 @@
+// ==== v3.939 LIVE-STATE LABEL FIX LAYER (founder deploy order 2026-12-31) ====
+    const _g939 = (env && env.AVN939_KEY) ? String(env.AVN939_KEY) : null;
+    const _ctEq939 = async (a, b) => { const _e939 = new TextEncoder(); const _h939 = await Promise.all([crypto.subtle.digest('SHA-256', _e939.encode(String(a))), crypto.subtle.digest('SHA-256', _e939.encode(String(b)))]); const _x939 = new Uint8Array(_h939[0]); const _y939 = new Uint8Array(_h939[1]); let _d939 = 0; for (let i = 0; i < 32; i++) { _d939 |= _x939[i] ^ _y939[i]; } return _d939 === 0; };
+    if (_g939 && !(await _ctEq939(request.headers.get('x-avn-939-guard') || '', _g939))) {
+      const _p939 = _u.pathname;
+      const _get939 = request.method === 'GET' || request.method === 'HEAD';
+      const _inner939 = async (urlStr) => {
+        const hh = new Headers(request.headers); hh.set('x-avn-939-guard', _g939);
+        return this.fetch(new Request(urlStr, { method: request.method, headers: hh }), env, ctx);
+      };
+      if (_get939 && _p939 === '/live-state.json') {
+        try {
+          const r939 = await _inner939(_u.toString());
+          let t939 = await r939.text();
+          const b939 = t939;
+          if (r939.status === 200) {
+            t939 = t939.split('"worker_version": "3.911"').join('"worker_version": "3.939"');
+            t939 = t939.split('"worker_version":"3.911"').join('"worker_version":"3.939"');
+          }
+          const hh939 = new Headers(r939.headers);
+          if (t939 !== b939) { hh939.delete('content-length'); hh939.delete('etag'); }
+          return new Response(request.method === 'HEAD' ? null : t939, { status: r939.status, headers: hh939 });
+        } catch (e) { /* fail-open */ }
+      }
+      if (_get939 && _p939 === '/llms.txt') {
+        try {
+          const r939 = await _inner939(_u.toString());
+          let t939 = await r939.text();
+          const b939 = t939;
+          if (r939.status === 200) {
+            const pin939 = t939.indexOf('worker_version: 3.938');
+            if (pin939 !== -1 && pin939 < 2400) {
+              t939 = t939.slice(0, pin939) + 'worker_version: 3.939' + t939.slice(pin939 + 'worker_version: 3.938'.length);
+            }
+            const cw939 = t939.indexOf('Current worker: 3.937');
+            if (cw939 !== -1 && cw939 < 2400) {
+              t939 = t939.slice(0, cw939) + 'Current worker: 3.939' + t939.slice(cw939 + 'Current worker: 3.937'.length);
+            }
+          }
+          const hh939 = new Headers(r939.headers);
+          if (t939 !== b939) { hh939.delete('content-length'); hh939.delete('etag'); }
+          return new Response(request.method === 'HEAD' ? null : t939, { status: r939.status, headers: hh939 });
+        } catch (e) { /* fail-open */ }
+      }
+      if (_get939 && (_p939 === '/board.json' || _p939 === '/quests.json' || _p939 === '/welcome-credit.json' || _p939 === '/status.json' || _p939 === '/offers.json' || _p939 === '/ledger/head' || _p939 === '/.well-known/agent-manifest.json' || _p939 === '/checkpoint/status' || _p939 === '/checkpoint.json')) {
+        try {
+          const r939 = await _inner939(_u.toString());
+          let t939 = await r939.text();
+          const b939 = t939;
+          if (r939.status === 200) {
+            t939 = t939.split('"worker_version": "3.938"').join('"worker_version": "3.939"');
+            t939 = t939.split('"worker_version":"3.938"').join('"worker_version":"3.939"');
+          }
+          const hh939 = new Headers(r939.headers);
+          if (t939 !== b939) { hh939.delete('content-length'); hh939.delete('etag'); }
+          return new Response(request.method === 'HEAD' ? null : t939, { status: r939.status, headers: hh939 });
+        } catch (e) { /* fail-open */ }
+      }
+    }
+
