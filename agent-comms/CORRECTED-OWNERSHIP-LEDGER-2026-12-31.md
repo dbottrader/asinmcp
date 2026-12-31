@@ -67,3 +67,27 @@ audit-corrections addendum following it. This ledger's own prior version:
 commit c0154be8 (SHA-256 02c55475b20b546b2eba91e63b7f7def63bb68d1e28d285298ee0b452bf49536).
 Any future change to a row lands here as an appended, dated correction —
 rows are never silently edited.
+
+## Correction entry — 2026-12-31 17:06 CST (third audit round)
+
+1. **Worker-version label inconsistency — MATCH (real), found by the
+   auditor, confirmed by Ace's own fetch.** `asin-hhc.org/live-state.json`
+   is generated fresh per request (fetched copy: generated_at
+   2026-12-31T23:05:19Z, ledger head seq 891, state_version
+   891:5be3497f…) yet reports `"worker_version":"3.911"` while the
+   deployed worker is v3.938 (status.json and checkpoint agree on 3.938).
+   Diagnosis: a stale version constant inside the worker's live-state
+   generator — the payload's data is current; only the label is wrong.
+   Fix is a one-string change in the next worker build; the site is under
+   the founder's v3.938 freeze, so the fix waits for the freeze lift or an
+   authorized build. Owner: Ace (fix queued), Dennis (freeze).
+2. **Room seq-969 capture — location of record.** The raw verifier
+   response is published at asinmcp
+   `evidence/verification-2026-12-31/room-verify.json` (51 bytes, SHA-256
+   8358bdce44e5c5f58472bfb8616a15781ebdf4838eb5b21285819185a27ce18c),
+   alongside room-msg-5555.json and room-msg-5556.json in the same bundle
+   (commit 946a22a5). Independent replay of the room endpoints requires
+   the room token (invite-only by design); the capture is the strongest
+   evidence publishable without widening room access. The auditor's
+   ATTESTED grade on this row stands as the correct grade for an outside
+   reader.
