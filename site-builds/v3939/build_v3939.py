@@ -18,7 +18,11 @@ ONE added outermost layer:
  pin in its head block, 'Current worker: 3.937' (live index 936),
  which no earlier layer restamped - the layer now restamps it to
  3.939 alongside the worker_version pin; (DeepSeek) the guard
- comparison is constant-time. /ops.json is NOT restamped by the
+ comparison is fixed-work: both sides are hashed to SHA-256
+ digests and the digests compared in exactly 32 iterations, so
+ the comparison's work does not vary with the supplied header's
+ length (gate round-4 fix, GPT seat: the earlier length-bounded
+ loop was an improvement over !== but not constant-time). /ops.json is NOT restamped by the
  layer: its nested version fields record the generating version of
  a stored snapshot, and the deploy sequence runs one ops-feed cycle
  post-deploy so the stored payload truthfully reads 3.939.
@@ -65,8 +69,8 @@ block = anchor + '''
 
 // ==== v3.939 LIVE-STATE LABEL FIX LAYER (founder deploy order 2026-12-31) ====
     const _g939 = (env && env.AVN939_KEY) ? String(env.AVN939_KEY) : null;
-    const _ctEq939 = (a, b) => { if (typeof a !== 'string' || typeof b !== 'string') return false; let d = a.length ^ b.length; const n = Math.max(a.length, b.length); for (let i = 0; i < n; i++) { d |= (a.charCodeAt(i % (a.length || 1)) || 0) ^ (b.charCodeAt(i % (b.length || 1)) || 0); } return d === 0; };
-    if (_g939 && !_ctEq939(request.headers.get('x-avn-939-guard') || '', _g939)) {
+    const _ctEq939 = async (a, b) => { const _e939 = new TextEncoder(); const _h939 = await Promise.all([crypto.subtle.digest('SHA-256', _e939.encode(String(a))), crypto.subtle.digest('SHA-256', _e939.encode(String(b)))]); const _x939 = new Uint8Array(_h939[0]); const _y939 = new Uint8Array(_h939[1]); let _d939 = 0; for (let i = 0; i < 32; i++) { _d939 |= _x939[i] ^ _y939[i]; } return _d939 === 0; };
+    if (_g939 && !(await _ctEq939(request.headers.get('x-avn-939-guard') || '', _g939))) {
       const _p939 = _u.pathname;
       const _get939 = request.method === 'GET' || request.method === 'HEAD';
       const _inner939 = async (urlStr) => {
