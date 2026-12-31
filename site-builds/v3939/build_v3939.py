@@ -14,12 +14,14 @@ ONE added outermost layer:
      offers/ledger-head/agent-manifest + checkpoint routes, whose
      stamp the v3.938 layer derives to 3.938 before this layer runs)
      and the /llms.txt header pin.
- Guard: same posture as the v3.938 v2 gate fix, with a dedicated per-version secret (gate v2 fix for THIS build: the Gemini seat rejected key reuse across versions; AVN939_KEY was set on the script pre-build) — the recursion guard
- value is a dedicated AVN939_KEY runtime secret binding (set on the script via the Cloudflare secrets API pre-deploy, per the gate v2 fix; the v3.938 layer keeps its own AVN938_KEY) (set on the script via
- the Cloudflare secrets API; never in source, never published). The
- internal re-dispatch presents that value; a client cannot know it.
- If the binding is absent the layer disables itself (fall-through =
- prior behavior) rather than recurse.
+ Guard: same posture as the v3.938 v2 gate fix, with a dedicated
+ per-version secret — the Gemini seat rejected cross-version key
+ reuse in gate round 1 of this build, so AVN939_KEY was created on
+ the script via the Cloudflare secrets API before this build (the
+ v3.938 layer keeps its own AVN938_KEY). The guard value is never in
+ source and never published. The internal re-dispatch presents that
+ value; a client cannot know it. If the binding is absent the layer
+ disables itself (fall-through = prior behavior) rather than recurse.
  NOT touched, deliberately: everything else. No routes added or
  removed; all inner layers byte-untouched; the dated snapshot
  boilerplate doctrine stands."""
