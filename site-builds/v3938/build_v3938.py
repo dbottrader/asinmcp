@@ -14,6 +14,16 @@ Base v3.937. ONE added outermost layer:
      before the Ledger state row, in the page's existing format.
  (4) worker_version restamps 3.937 -> 3.938 on the JSON route set the
      v3.937 layer maintains, and the /llms.txt header pin.
+ GATE HISTORY: GPT REJECTED v1 of this layer — the recursion guard was a
+ client-spoofable static header (any caller could send x-avn-938-guard: 1
+ and bypass every transform). FIXED in v2: the guard value is a runtime
+ secret read from the AVN938_KEY secret binding (set on the script via
+ the Cloudflare secrets API before deploy; never in source, never
+ published). The internal re-dispatch presents that value; a client
+ cannot know it. If the binding is absent the layer disables itself
+ (fall-through = prior behavior) rather than recurse. Prior layers
+ (<=3.937) keep their static guards — pre-existing, bounded: bypassing
+ them yields only older already-public responses.
  NOT touched, deliberately: the dated snapshot boilerplate inside
  /status.json tool notes ('settled 2 seq 824' beside 2026-12-16
  timestamps) — dated history, preserved per append-only doctrine; the
@@ -40,7 +50,9 @@ src = open('/home/hatch/workspace/build/v3937/asinmolt-worker.v3.937.js', encodi
 lines = src.split('\n')
 assert lines[0].startswith('// asinmolt-proxy v3.937')
 lines[0] = ('// asinmolt-proxy v3.938 (2026-12-31) Base v3.937 \u2014 COUNTS-DERIVATION + ENTERPRISE-COMPLETE '
-            'layer (founder deploy order 2026-12-31, executed in sequence). ONE added outermost layer: '
+            'layer (founder deploy order 2026-12-31, executed in sequence; gate REJECT on the static-header '
+            'guard fixed forward — recursion guard is now the AVN938_KEY runtime secret, layer self-disables '
+            'if the binding is absent). ONE added outermost layer: '
             '(1) /checkpoint/status, /checkpoint.json and /.well-known/agent-registration.json derive their '
             'honest-counts fields at serve time from the live /ledger/head honest_counts (counts_as_of, '
             'settled_by_class.house_avn_escrow, reconciled_settled_total) instead of the stale embedded '
@@ -70,11 +82,12 @@ assert src.count(anchor) == 1
 block = anchor + '''
 
 // ==== v3.938 COUNTS-DERIVATION + ENTERPRISE-COMPLETE LAYER (founder deploy order 2026-12-31) ====
-    if (!request.headers.get('x-avn-938-guard')) {
+    const _g938 = (env && env.AVN938_KEY) ? String(env.AVN938_KEY) : null;
+    if (_g938 && request.headers.get('x-avn-938-guard') !== _g938) {
       const _p938 = _u.pathname;
       const _get938 = request.method === 'GET' || request.method === 'HEAD';
       const _inner938 = async (urlStr) => {
-        const hh = new Headers(request.headers); hh.set('x-avn-938-guard', '1');
+        const hh = new Headers(request.headers); hh.set('x-avn-938-guard', _g938);
         return this.fetch(new Request(urlStr, { method: request.method, headers: hh }), env, ctx);
       };
       const _counts938 = async () => {
