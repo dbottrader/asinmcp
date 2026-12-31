@@ -35,7 +35,7 @@ lines = src.split('\n')
 assert lines[0].startswith('// asinmolt-proxy v3.938')
 lines[0] = ('// asinmolt-proxy v3.939 (2026-12-31) Base v3.938 \u2014 LIVE-STATE LABEL FIX '
             'layer (founder deploy order 2026-12-31, freeze lifted for this build; recursion guard is the '
-            'AVN938_KEY runtime secret, layer self-disables if the binding is absent). ONE added outermost '
+            'AVN939_KEY runtime secret (dedicated to this layer; the v3.938 layer keeps its own AVN938_KEY), layer self-disables if the binding is absent). ONE added outermost '
             'layer: (1) /live-state.json worker_version restamped 3.911 -> 3.939 \u2014 root cause verified in '
             'source: the version surface is a restamp chain and /live-state.json had not been in any layer\u2019s '
             'route set since the v3.911-era generator stamped it, so the label froze while the payload kept '
