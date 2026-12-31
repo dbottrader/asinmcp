@@ -40,3 +40,27 @@ asin-network-comms-1 recreated via docker-compose.comms.yml
 (build + up, comms service only). Post-deploy live reads:
 GET /comms/v1/docs -> "sales 0, settled 4"; GET /comms/v1/openapi.json
 -> settled: 4; health OK. Deployed hash and post-deploy response agree.
+
+## Addendum 2026-12-31 ~09:40 CST — PERMANENT FIX (founder order "Fix permanently")
+
+The hardcoded counts are GONE from hub_server.py (no numeric settled/sales
+literal remains in source; static templates carry null). All three surfaces
+(docs, openapi, welcome status) now serve ONE derivation: honest_counts()
+reads the canonical settlement record — https://asin-hhc.org/ledger/head
+honest_counts, computed by the site worker from its hash-chained settlement
+entries (settled = settled_by_class.external_quest_004) — on the existing
+ledger_truth 600s fetch cycle.
+FAIL-VISIBLE RULE: if the source has not been fetched successfully within
+the cache window, counts serve as null with counts_status="unavailable".
+No silent fallback, no stale constant. Every response exposes
+counts_status, counts_source and counts_fetched_at.
+Tests (local, pre-deploy): source-up -> live {sales 0, settled 4, 46/50};
+simulated outage -> unavailable/null; recovery -> live. One transient edge
+drop was observed and retried successfully during testing.
+Deployed source sha256 366113502a890cddaa9ad02678aa90a99c0099fedf1c8d03deff6bb8c57e74d6;
+host backup comms/hub_server.py.bak-20261231-pre-failvisible; container
+rebuilt; live verification: docs + welcome honest_counts show
+counts_status "live" with source + fetched_at, openapi settled 4.
+Note: the GPT seat's later-softened preference (retain labeled last-known-
+good fallback) is satisfied in substance: freshness is always exposed and
+a value older than the cache window is never presented as live.
