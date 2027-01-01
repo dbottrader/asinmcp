@@ -25,6 +25,12 @@ ONE added outermost layer:
  Header handling: content-length and etag are deleted ONLY when a
  replacement actually changed the body (per-branch before/after
  comparison) — the gate round-2 rule from the v3.939 build, carried.
+ Gate round-2 fix (GPT + DeepSeek seats, independently): the branch
+ reads the body from r940.clone().text(), never from r940 itself —
+ Response.text() consumes the body, so the round-1 early return of
+ r940 would have returned a consumed response (Body has already been
+ used) on every unchanged or non-200 response. With the clone read,
+ the early return hands back a response whose body is still unread.
  Gate round-1 fix (GPT seat): when a branch's replacements do not
  change the body, the layer returns the ORIGINAL response object
  untouched; a replacement Response is constructed only on an actual
@@ -81,7 +87,7 @@ block = anchor + '''
       if (_get940 && _p940 === '/checkpoint.json') {
         try {
           const r940 = await _inner940(_u.toString());
-          let t940 = await r940.text();
+          let t940 = await r940.clone().text();
           const b940 = t940;
           if (r940.status === 200) {
             t940 = t940.split('"worker_version": "3.911"').join('"worker_version": "3.940"');
@@ -98,7 +104,7 @@ block = anchor + '''
       if (_get940 && _p940 === '/live-state.json') {
         try {
           const r940 = await _inner940(_u.toString());
-          let t940 = await r940.text();
+          let t940 = await r940.clone().text();
           const b940 = t940;
           if (r940.status === 200) {
             t940 = t940.split('"worker_version": "3.939"').join('"worker_version": "3.940"');
@@ -115,7 +121,7 @@ block = anchor + '''
       if (_get940 && _p940 === '/llms.txt') {
         try {
           const r940 = await _inner940(_u.toString());
-          let t940 = await r940.text();
+          let t940 = await r940.clone().text();
           const b940 = t940;
           if (r940.status === 200) {
             const pin940 = t940.indexOf('worker_version: 3.939');
@@ -136,7 +142,7 @@ block = anchor + '''
       if (_get940 && (_p940 === '/board.json' || _p940 === '/quests.json' || _p940 === '/welcome-credit.json' || _p940 === '/status.json' || _p940 === '/offers.json' || _p940 === '/ledger/head' || _p940 === '/.well-known/agent-manifest.json' || _p940 === '/checkpoint/status')) {
         try {
           const r940 = await _inner940(_u.toString());
-          let t940 = await r940.text();
+          let t940 = await r940.clone().text();
           const b940 = t940;
           if (r940.status === 200) {
             t940 = t940.split('"worker_version": "3.939"').join('"worker_version": "3.940"');
