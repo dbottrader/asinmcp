@@ -1,0 +1,78 @@
+, env, ctx) {
+    const _u = new URL(request.url);
+
+// ==== v3.940 CHECKPOINT LABEL FIX LAYER (v3.939 sweep fix-forward, 2026-12-31) ====
+    const _g940 = (env && env.AVN940_KEY) ? String(env.AVN940_KEY) : null;
+    const _ctEq940 = async (a, b) => { const _e940 = new TextEncoder(); const _h940 = await Promise.all([crypto.subtle.digest('SHA-256', _e940.encode(String(a))), crypto.subtle.digest('SHA-256', _e940.encode(String(b)))]); const _x940 = new Uint8Array(_h940[0]); const _y940 = new Uint8Array(_h940[1]); let _d940 = 0; for (let i = 0; i < 32; i++) { _d940 |= _x940[i] ^ _y940[i]; } return _d940 === 0; };
+    if (_g940 && !(await _ctEq940(request.headers.get('x-avn-940-guard') || '', _g940))) {
+      const _p940 = _u.pathname;
+      const _get940 = request.method === 'GET' || request.method === 'HEAD';
+      const _inner940 = async (urlStr) => {
+        const hh = new Headers(request.headers); hh.set('x-avn-940-guard', _g940);
+        return this.fetch(new Request(urlStr, { method: request.method, headers: hh }), env, ctx);
+      };
+      if (_get940 && _p940 === '/checkpoint.json') {
+        try {
+          const r940 = await _inner940(_u.toString());
+          let t940 = await r940.text();
+          const b940 = t940;
+          if (r940.status === 200) {
+            t940 = t940.split('"worker_version": "3.911"').join('"worker_version": "3.940"');
+            t940 = t940.split('"worker_version":"3.911"').join('"worker_version":"3.940"');
+            t940 = t940.split('"worker_version": "3.939"').join('"worker_version": "3.940"');
+            t940 = t940.split('"worker_version":"3.939"').join('"worker_version":"3.940"');
+          }
+          const hh940 = new Headers(r940.headers);
+          if (t940 !== b940) { hh940.delete('content-length'); hh940.delete('etag'); }
+          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, headers: hh940 });
+        } catch (e) { /* fail-open */ }
+      }
+      if (_get940 && _p940 === '/live-state.json') {
+        try {
+          const r940 = await _inner940(_u.toString());
+          let t940 = await r940.text();
+          const b940 = t940;
+          if (r940.status === 200) {
+            t940 = t940.split('"worker_version": "3.939"').join('"worker_version": "3.940"');
+            t940 = t940.split('"worker_version":"3.939"').join('"worker_version":"3.940"');
+            t940 = t940.split('"worker_version": "3.911"').join('"worker_version": "3.940"');
+            t940 = t940.split('"worker_version":"3.911"').join('"worker_version":"3.940"');
+          }
+          const hh940 = new Headers(r940.headers);
+          if (t940 !== b940) { hh940.delete('content-length'); hh940.delete('etag'); }
+          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, headers: hh940 });
+        } catch (e) { /* fail-open */ }
+      }
+      if (_get940 && _p940 === '/llms.txt') {
+        try {
+          const r940 = await _inner940(_u.toString());
+          let t940 = await r940.text();
+          const b940 = t940;
+          if (r940.status === 200) {
+            const pin940 = t940.indexOf('worker_version: 3.939');
+            if (pin940 !== -1 && pin940 < 2400) {
+              t940 = t940.slice(0, pin940) + 'worker_version: 3.940' + t940.slice(pin940 + 'worker_version: 3.939'.length);
+            }
+            const cw940 = t940.indexOf('Current worker: 3.939');
+            if (cw940 !== -1 && cw940 < 2400) {
+              t940 = t940.slice(0, cw940) + 'Current worker: 3.940' + t940.slice(cw940 + 'Current worker: 3.939'.length);
+            }
+          }
+          const hh940 = new Headers(r940.headers);
+          if (t940 !== b940) { hh940.delete('content-length'); hh940.delete('etag'); }
+          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, headers: hh940 });
+        } catch (e) { /* fail-open */ }
+      }
+      if (_get940 && (_p940 === '/board.json' || _p940 === '/quests.json' || _p940 === '/welcome-credit.json' || _p940 === '/status.json' || _p940 === '/offers.json' || _p940 === '/ledger/head' || _p940 === '/.well-known/agent-manifest.json' || _p940 === '/checkpoint/status')) {
+        try {
+          const r940 = await _inner940(_u.toString());
+          let t940 = await r940.text();
+          const b940 = t940;
+          if (r940.status === 200) {
+            t940 = t940.split('"worker_version": "3.939"').join('"worker_version": "3.940"');
+            t940 = t940.split('"worker_version":"3.939"').join('"worker_version":"3.940"');
+          }
+          const hh940 = new Headers(r940.headers);
+          if (t940 !== b940) { hh940.delete('content-length'); hh940.delete('etag'); }
+          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, headers: hh940 });
+    
