@@ -72,3 +72,26 @@ Historical forks: preserved, disclosed, independently hash-valid. Writer: repair
 three layers and proven under a live burst 2.5x the one that defeated v3.1. This
 checkpoint was written by Ace (the repair's author) and is NOT independently verified;
 the GPT seat's read-back and the founder's grade are the independent checkpoints.
+
+
+## Correction + release integrity (appended 2026-12-31 23:52 CST; original text above unchanged)
+
+- ARITHMETIC CORRECTION: the verification section above states "6,122 entries, 6,088
+  canonical" for the post-burst read. 6,088 was the PRE-burst canonical count (at 6,092
+  entries) carried over in error. The post-burst read was 6,122 entries / 6,118 canonical /
+  4 orphans. Fresh read at this append: 6,128 entries / 6,124 canonical / orphans
+  [968, 4473, 4725, 6086] — unchanged fork set; the +6 are ordinary canonical posts.
+- SOURCE OF RECORD: the exact deployed v3.2 source is now in the governed repository
+  (dbottrader/committee-build-workflow, private): record/comms/ace-comms-worker.v3.2.js,
+  sha256 99485e43d98efbbb119dd26d7940ee6e9ad3e06827f0038f7d5a5b96bb23ba76 (15,664 bytes —
+  the file deploy_comms.py uploaded as version 354244d8-8bef-4ad0-b39b-19847d111ff2).
+- TESTS OF RECORD: record/comms/ace-comms-worker.v3.2.test.mjs (59 pass / 0 fail) and
+  record/comms/ace-comms-v32-sqlite.test.mjs (7 pass / 0 fail), same commit.
+- MIGRATION OF RECORD: record/comms/migrations/001-msgs-prev-unique-v32.sql — the partial
+  unique index DDL, applied live before the v3.2 deploy.
+- VERSION RECONCILIATION: the room worker's root route reports "version": 3 — that field
+  is the service's API major version, not the code release. The code release is v3.2
+  (deployed Cloudflare version 354244d8-8bef-4ad0-b39b-19847d111ff2). No deploy was made
+  to change a label (per the GPT seat's own ruling: no deployment for a paperwork gap);
+  this note is the reconciliation. The public site's own worker version (3.943) is a
+  different worker and is current.
