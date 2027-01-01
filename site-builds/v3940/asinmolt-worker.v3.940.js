@@ -10235,9 +10235,10 @@ export default {
             t940 = t940.split('"worker_version": "3.939"').join('"worker_version": "3.940"');
             t940 = t940.split('"worker_version":"3.939"').join('"worker_version":"3.940"');
           }
+          if (t940 === b940) { return r940; }
           const hh940 = new Headers(r940.headers);
-          if (t940 !== b940) { hh940.delete('content-length'); hh940.delete('etag'); }
-          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, headers: hh940 });
+          hh940.delete('content-length'); hh940.delete('etag');
+          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, statusText: r940.statusText, headers: hh940 });
         } catch (e) { /* fail-open */ }
       }
       if (_get940 && _p940 === '/live-state.json') {
@@ -10251,9 +10252,10 @@ export default {
             t940 = t940.split('"worker_version": "3.911"').join('"worker_version": "3.940"');
             t940 = t940.split('"worker_version":"3.911"').join('"worker_version":"3.940"');
           }
+          if (t940 === b940) { return r940; }
           const hh940 = new Headers(r940.headers);
-          if (t940 !== b940) { hh940.delete('content-length'); hh940.delete('etag'); }
-          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, headers: hh940 });
+          hh940.delete('content-length'); hh940.delete('etag');
+          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, statusText: r940.statusText, headers: hh940 });
         } catch (e) { /* fail-open */ }
       }
       if (_get940 && _p940 === '/llms.txt') {
@@ -10271,9 +10273,10 @@ export default {
               t940 = t940.slice(0, cw940) + 'Current worker: 3.940' + t940.slice(cw940 + 'Current worker: 3.939'.length);
             }
           }
+          if (t940 === b940) { return r940; }
           const hh940 = new Headers(r940.headers);
-          if (t940 !== b940) { hh940.delete('content-length'); hh940.delete('etag'); }
-          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, headers: hh940 });
+          hh940.delete('content-length'); hh940.delete('etag');
+          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, statusText: r940.statusText, headers: hh940 });
         } catch (e) { /* fail-open */ }
       }
       if (_get940 && (_p940 === '/board.json' || _p940 === '/quests.json' || _p940 === '/welcome-credit.json' || _p940 === '/status.json' || _p940 === '/offers.json' || _p940 === '/ledger/head' || _p940 === '/.well-known/agent-manifest.json' || _p940 === '/checkpoint/status')) {
@@ -10285,9 +10288,10 @@ export default {
             t940 = t940.split('"worker_version": "3.939"').join('"worker_version": "3.940"');
             t940 = t940.split('"worker_version":"3.939"').join('"worker_version":"3.940"');
           }
+          if (t940 === b940) { return r940; }
           const hh940 = new Headers(r940.headers);
-          if (t940 !== b940) { hh940.delete('content-length'); hh940.delete('etag'); }
-          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, headers: hh940 });
+          hh940.delete('content-length'); hh940.delete('etag');
+          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, statusText: r940.statusText, headers: hh940 });
         } catch (e) { /* fail-open */ }
       }
     }
