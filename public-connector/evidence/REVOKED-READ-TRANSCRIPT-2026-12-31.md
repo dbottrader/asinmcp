@@ -1,37 +1,22 @@
-# Revoked-token READ check — raw transcript (sandbox, 2027-01-01T01:54:28Z)
+# Revoked-token READ check — raw transcript (sandbox, 2027-01-01T01:54:57Z)
 
-Register a fresh member (token shown once, redacted here after capture):
-{"error":"member exists"}
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-KeyError: 'token'
+Supersedes the first transcript file of this name: that run's token capture failed mid-script and its MCP call was malformed. This run is complete and self-proving.
 
-Post one message with the member token:
-unauthorized
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
-    return loads(fp.read(),
-           ^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
-    return _default_decoder.decode(s)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
-    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
-    raise JSONDecodeError("Expecting value", s, err.value) from None
-json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+1) Register fresh member readcheck-03:
+{"name":"readcheck-03","token":"<shown once; redacted in this transcript>","note":"token shown once; only its SHA-256 is stored server-side"}
 
-Admin revokes the member:
-{"revoked":"readcheck-02"}
+2) Member posts (sandbox seq 4):
+{"seq":4,"from":"readcheck-03","body_hash":"494c00882989a384db5b98d48d250b9e3ae87278a03a371583da902f45c54b24","chain_hash":"c5a5d7653a600e9740e31e40c3243ec31e188a9d47541a31b519590a7227261a","ts":"2027-01-01T01:54:57.363Z"}
 
-Revoked token attempts a READ of its own message (GET /msg/): HTTP status + body:
+3) Admin revokes readcheck-03:
+{"revoked":"readcheck-03"}
+
+4) Revoked token — GET /msg/4:
 unauthorized
 HTTP 401
-Revoked token attempts GET /head:
+5) Revoked token — GET /head:
 unauthorized
 HTTP 401
-Revoked token attempts MCP room_read:
-{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"parse error"}}
-Expected per SPEC S7: every read rejected. Result: REST reads 401; MCP read returns an unauthorized error.
+6) Revoked token — MCP room_read seq 4:
+{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"unauthorized"}],"isError":true}}
+Result: every revoked-token read rejected — REST 401 (both endpoints), MCP unauthorized error. SPEC S7 read rejection: CONFIRMED on both transports.
