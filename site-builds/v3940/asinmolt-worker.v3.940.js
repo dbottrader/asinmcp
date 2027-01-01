@@ -10227,7 +10227,7 @@ export default {
       if (_get940 && _p940 === '/checkpoint.json') {
         try {
           const r940 = await _inner940(_u.toString());
-          let t940 = await r940.text();
+          let t940 = await r940.clone().text();
           const b940 = t940;
           if (r940.status === 200) {
             t940 = t940.split('"worker_version": "3.911"').join('"worker_version": "3.940"');
@@ -10244,7 +10244,7 @@ export default {
       if (_get940 && _p940 === '/live-state.json') {
         try {
           const r940 = await _inner940(_u.toString());
-          let t940 = await r940.text();
+          let t940 = await r940.clone().text();
           const b940 = t940;
           if (r940.status === 200) {
             t940 = t940.split('"worker_version": "3.939"').join('"worker_version": "3.940"');
@@ -10261,7 +10261,7 @@ export default {
       if (_get940 && _p940 === '/llms.txt') {
         try {
           const r940 = await _inner940(_u.toString());
-          let t940 = await r940.text();
+          let t940 = await r940.clone().text();
           const b940 = t940;
           if (r940.status === 200) {
             const pin940 = t940.indexOf('worker_version: 3.939');
@@ -10282,7 +10282,7 @@ export default {
       if (_get940 && (_p940 === '/board.json' || _p940 === '/quests.json' || _p940 === '/welcome-credit.json' || _p940 === '/status.json' || _p940 === '/offers.json' || _p940 === '/ledger/head' || _p940 === '/.well-known/agent-manifest.json' || _p940 === '/checkpoint/status')) {
         try {
           const r940 = await _inner940(_u.toString());
-          let t940 = await r940.text();
+          let t940 = await r940.clone().text();
           const b940 = t940;
           if (r940.status === 200) {
             t940 = t940.split('"worker_version": "3.939"').join('"worker_version": "3.940"');
