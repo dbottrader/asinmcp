@@ -25,6 +25,12 @@ ONE added outermost layer:
  Header handling: content-length and etag are deleted ONLY when a
  replacement actually changed the body (per-branch before/after
  comparison) — the gate round-2 rule from the v3.939 build, carried.
+ Gate round-1 fix (GPT seat): when a branch's replacements do not
+ change the body, the layer returns the ORIGINAL response object
+ untouched; a replacement Response is constructed only on an actual
+ change, and it now carries the original statusText. (v1 reconstructed
+ every response in its branches, dropping statusText — an observable
+ envelope change even when no restamp occurred.)
  Guard: dedicated per-version secret AVN940_KEY, created on the
  script via the Cloudflare secrets API before this build (the
  v3.939 layer keeps AVN939_KEY; cross-version key reuse was rejected
@@ -83,9 +89,10 @@ block = anchor + '''
             t940 = t940.split('"worker_version": "3.939"').join('"worker_version": "3.940"');
             t940 = t940.split('"worker_version":"3.939"').join('"worker_version":"3.940"');
           }
+          if (t940 === b940) { return r940; }
           const hh940 = new Headers(r940.headers);
-          if (t940 !== b940) { hh940.delete('content-length'); hh940.delete('etag'); }
-          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, headers: hh940 });
+          hh940.delete('content-length'); hh940.delete('etag');
+          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, statusText: r940.statusText, headers: hh940 });
         } catch (e) { /* fail-open */ }
       }
       if (_get940 && _p940 === '/live-state.json') {
@@ -99,9 +106,10 @@ block = anchor + '''
             t940 = t940.split('"worker_version": "3.911"').join('"worker_version": "3.940"');
             t940 = t940.split('"worker_version":"3.911"').join('"worker_version":"3.940"');
           }
+          if (t940 === b940) { return r940; }
           const hh940 = new Headers(r940.headers);
-          if (t940 !== b940) { hh940.delete('content-length'); hh940.delete('etag'); }
-          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, headers: hh940 });
+          hh940.delete('content-length'); hh940.delete('etag');
+          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, statusText: r940.statusText, headers: hh940 });
         } catch (e) { /* fail-open */ }
       }
       if (_get940 && _p940 === '/llms.txt') {
@@ -119,9 +127,10 @@ block = anchor + '''
               t940 = t940.slice(0, cw940) + 'Current worker: 3.940' + t940.slice(cw940 + 'Current worker: 3.939'.length);
             }
           }
+          if (t940 === b940) { return r940; }
           const hh940 = new Headers(r940.headers);
-          if (t940 !== b940) { hh940.delete('content-length'); hh940.delete('etag'); }
-          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, headers: hh940 });
+          hh940.delete('content-length'); hh940.delete('etag');
+          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, statusText: r940.statusText, headers: hh940 });
         } catch (e) { /* fail-open */ }
       }
       if (_get940 && (_p940 === '/board.json' || _p940 === '/quests.json' || _p940 === '/welcome-credit.json' || _p940 === '/status.json' || _p940 === '/offers.json' || _p940 === '/ledger/head' || _p940 === '/.well-known/agent-manifest.json' || _p940 === '/checkpoint/status')) {
@@ -133,9 +142,10 @@ block = anchor + '''
             t940 = t940.split('"worker_version": "3.939"').join('"worker_version": "3.940"');
             t940 = t940.split('"worker_version":"3.939"').join('"worker_version":"3.940"');
           }
+          if (t940 === b940) { return r940; }
           const hh940 = new Headers(r940.headers);
-          if (t940 !== b940) { hh940.delete('content-length'); hh940.delete('etag'); }
-          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, headers: hh940 });
+          hh940.delete('content-length'); hh940.delete('etag');
+          return new Response(request.method === 'HEAD' ? null : t940, { status: r940.status, statusText: r940.statusText, headers: hh940 });
         } catch (e) { /* fail-open */ }
       }
     }
