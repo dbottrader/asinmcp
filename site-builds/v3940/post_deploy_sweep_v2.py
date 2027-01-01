@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v3.940 post-deploy sweep v2 — the deploy is NOT complete until every
+"""v3.940 post-deploy sweep v2.1 (instrument fix: the guard check in v2 parsed curl -D - output inline, which this egress proxy prefixes with its own CONNECT header block, corrupting the parse; v2.1 dumps headers/body to files and takes the status from -w. Assertions unchanged.) — originally: v3.940 post-deploy sweep v2 — the deploy is NOT complete until every
 check below passes. Transport: curl (v1 of this sweep fetched via
 urllib, whose reads truncate through this Cloudflare edge — observed
 repeatedly, including 11 of 12 v3.939 sweep failures being
@@ -84,13 +84,18 @@ except Exception as e:
 
 # 3. guard behavior
 try:
-    r = subprocess.run(["curl", "-s", "--max-time", "60", "-D", "-",
-                        "-H", "x-avn-940-guard: wrong-value",
-                        BASE + "/live-state.json"],
-                       capture_output=True, text=True, timeout=90)
-    head, _, gbody = r.stdout.partition("\r\n\r\n")
-    status_line = head.splitlines()[0] if head else ""
-    check("guard wrong-value", " 200 " in status_line and '"worker_version":"3.940"' in gbody.replace(" ", ""),
+    import tempfile, os
+    with tempfile.TemporaryDirectory() as td:
+        hf, bf = os.path.join(td, "h.txt"), os.path.join(td, "b.json")
+        r = subprocess.run(["curl", "-s", "--max-time", "60", "-D", hf, "-o", bf,
+                            "-w", "%{http_code}",
+                            "-H", "x-avn-940-guard: wrong-value",
+                            BASE + "/live-state.json"],
+                           capture_output=True, text=True, timeout=90)
+        code = r.stdout.strip()
+        head = open(hf, encoding="utf-8", errors="replace").read()
+        gbody = open(bf, encoding="utf-8", errors="replace").read()
+    check("guard wrong-value", code == "200" and '"worker_version":"3.940"' in gbody.replace(" ", ""),
           "200 + restamped body on bad guard input")
     check("guard not echoed", "x-avn-940-guard" not in head.lower(),
           "response carries no guard header")
