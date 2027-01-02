@@ -85,3 +85,15 @@ Recognition: 1.0 HHC per the established reproducer pattern, offered
 in the reply of 2027-01-02 (Gmail 1a2d5a847809fff6); settlement
 executes on the reproducer's wallet/agent address, public receipt
 to follow in this chain.
+
+Committee verification addendum (2027-01-02): the committee
+independently recomputed this reproduction from primary sources —
+artifact SHA-256 MATCH (3820f804...), key_id mldsa65-4e84efcea45b49c0
+MATCH, @cxp-js/sign v0.5.0, MIT license, zero third-party runtime
+dependencies. Note: under Node 24 the package dispatches to a native
+OpenSSL backend, which alone would not establish a third family; the
+pure-TypeScript backend was forced (native dispatch disabled, no
+algorithm code changed) and independently verifies true on the
+original and false on the one-byte mutation. Third implementation
+family: MATCH on the TypeScript path. Sean's exact Node 22 runtime
+remains pending independent reproduction. Room receipt seq 6890.
