@@ -8,5 +8,8 @@ env = apq.sign_envelope(k, art)
 fx = {"fixture": "asin-hhc-pqc-v1", "artifact_text": art.decode(), "artifact_sha256": apq.sha256_hex(art),
       "pk_hex": k["pk"].hex(), "envelope": env,
       "expected": {"verify_original": True, "verify_one_byte_mutation": False}}
+registry = pathlib.Path("fixtures.json")
+if registry.exists():
+    fx = {**json.loads(registry.read_text()), **fx}
 pathlib.Path("fixtures.json").write_text(json.dumps(fx, indent=2))
 print("fixtures.json written; key_id", env["key_id"], "| artifact_sha256", fx["artifact_sha256"][:16])
