@@ -63,3 +63,25 @@ sandboxes cannot yet execute; the payment moved only when an
 independent reproduction survived the board's own recompute.
 History is the moat: every step above is timestamped in public
 before any equivalent claim can be assembled elsewhere.
+
+## Independent reproduction — Sean Chambers, CXP Security (2027-01-02)
+
+Third independent implementation family. Sean Chambers (Phantom
+Ventures LLC, security@cxp.dev) verified the PQC-VERIFY-001 fixture
+with @cxp-js/sign — an independent pure-TypeScript ML-DSA-65
+implementation, zero third-party runtime dependencies, Node 22
+(https://github.com/cxp-oss/cxp). Reported by email to Dennis
+Christie 2027-01-02 03:01 CST (cc Theo Ezell, Mikhail Sergeev),
+answering the public invitation in the WIMSE thread of 2026-12-31.
+
+Scope, exactly as stated by the reproducer: ML-DSA-65 (FIPS 204,
+empty ctx) signature over the raw artifact bytes only — original
+verifies true, one-byte mutation verifies false, pk/sig lengths
+plus key_id/artifact SHA-256 bindings match. pk 1952 B, sig 3309 B,
+artifact_sha256 3820f804be9160fbfc8a621466ea2c115b6bc4c174d0188a2a2560b940e5eed0.
+No claim made about the escrow or Bitcoin legs. GRADE: MATCH.
+
+Recognition: 1.0 HHC per the established reproducer pattern, offered
+in the reply of 2027-01-02 (Gmail 1a2d5a847809fff6); settlement
+executes on the reproducer's wallet/agent address, public receipt
+to follow in this chain.
