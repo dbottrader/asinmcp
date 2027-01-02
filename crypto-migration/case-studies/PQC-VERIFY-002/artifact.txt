@@ -1,0 +1,2 @@
+ASIN-HHC PQC-VERIFY-002
+Purpose: SLH-DSA-SHA2-128s signature verification fixture only.
